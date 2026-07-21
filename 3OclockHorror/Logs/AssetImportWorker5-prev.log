@@ -1,0 +1,1907 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.3/respin/6000.3.5f1-a1ec4b2f2d19' branch; Version is '6000.3.5f2 (3fa8bc678cb0) revision 4171964'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) Professional' Language: 'en' Physical Memory: 32604 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-gsall" at "2026-07-21T04:00:06.791612Z"
+System  architecture: x64
+Process architecture: x64
+Date: 2026-07-21T04:00:06Z
+
+COMMAND LINE ARGUMENTS:
+D:\Unity\6000.3.5f2\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker5
+-projectPath
+D:/3OclockHorror-Fresh/3OclockHorror
+-logFile
+Logs/AssetImportWorker5.log
+-srvPort
+61967
+-licensingIpc
+LicenseClient-gsall
+-job-worker-count
+11
+-background-job-worker-count
+8
+-gc-helper-count
+1
+-name
+AssetImport
+Successfully changed project path to: D:/3OclockHorror-Fresh/3OclockHorror
+D:/3OclockHorror-Fresh/3OclockHorror
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+Player connection [11900]  Target information:
+
+Player connection [11900]  * "[IP] 192.168.40.95 [Port] 0 [Flags] 2 [Guid] 4048438307 [EditorId] 4048438307 [Version] 1048832 [Id] WindowsEditor(7,Night_Runner) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [11900]  * "[IP] 172.24.240.1 [Port] 0 [Flags] 2 [Guid] 4048438307 [EditorId] 4048438307 [Version] 1048832 [Id] WindowsEditor(7,Night_Runner) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [11900] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [11900] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 11
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 1.32 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.3.5f2 (3fa8bc678cb0)
+[Subsystems] Discovering subsystems at path D:/Unity/6000.3.5f2/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/3OclockHorror-Fresh/3OclockHorror/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon RX 6800 XT (ID=0x73bf)
+    Vendor:   ATI
+    VRAM:     16337 MB
+    Driver:   32.0.21043.19003
+Initialize mono
+Mono path[0] = 'D:/Unity/6000.3.5f2/Editor/Data/Managed'
+Mono path[1] = 'D:/Unity/6000.3.5f2/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/Unity/6000.3.5f2/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56576
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: D:/Unity/6000.3.5f2/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.17.4+4293ba1
+  Session Id:              c0422e0f8646489abb5650b4d6634e19
+  Correlation Id:          b1122c5eee2198276f8443886dd5447a
+  External correlation Id: 1889440641552580643
+  Machine Id:              6VQ0Zy7mP5uFuc4RRGNCqYAxk2E=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-gsall" (connect: 0.00s, validation: 0.00s, handshake: 1.20s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-gsall-notifications" at "2026-07-21T04:00:07.9956785Z"
+[Licensing::Module] Licensing Background thread has ended after 1.20s
+[Licensing::Module] Licensing is initialized (took 0.19s).
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-QPZG-N76Q-PEPA-9ZU8-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 1374476740956-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Register platform support module: D:/Unity/6000.3.5f2/Editor/Data/PlaybackEngines/MetroSupport/UnityEditor.UWP.Extensions.dll
+Registered in 0.197551 seconds.
+- Loaded All Assemblies, in  0.801 seconds
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.472 seconds
+Domain Reload Profiling: 1273ms
+	BeginReloadAssembly (326ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (56ms)
+	RebuildNativeTypeToScriptingClass (15ms)
+	initialDomainReloadingComplete (248ms)
+	LoadAllAssembliesAndSetupDomain (155ms)
+		LoadAssemblies (325ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (152ms)
+			TypeCache.Refresh (150ms)
+				TypeCache.ScanAssembly (139ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (472ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (429ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (44ms)
+			SetLoadedEditorAssemblies (6ms)
+			BeforeProcessingInitializeOnLoad (107ms)
+			ProcessInitializeOnLoadAttributes (185ms)
+			ProcessInitializeOnLoadMethodAttributes (87ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+========================================================================
+Worker process is ready to serve import requests
+Import Worker Mode flag is 0x00
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-QPZG-N76Q-PEPA-9ZU8-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 1374476740956-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+- Loaded All Assemblies, in  0.853 seconds
+Refreshing native plugins compatible for Editor in 0.44 ms, found 2 plugins.
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.779 seconds
+Domain Reload Profiling: 1631ms
+	BeginReloadAssembly (257ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (4ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (28ms)
+	RebuildCommonClasses (35ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (32ms)
+	LoadAllAssembliesAndSetupDomain (517ms)
+		LoadAssemblies (438ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (267ms)
+			TypeCache.Refresh (181ms)
+				TypeCache.ScanAssembly (162ms)
+			BuildScriptInfoCaches (71ms)
+			ResolveRequiredComponents (11ms)
+	FinalizeReload (780ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (644ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (2ms)
+			SetLoadedEditorAssemblies (4ms)
+			BeforeProcessingInitializeOnLoad (144ms)
+			ProcessInitializeOnLoadAttributes (376ms)
+			ProcessInitializeOnLoadMethodAttributes (117ms)
+			AfterProcessingInitializeOnLoad (1ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (5ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Refreshing native plugins compatible for Editor in 0.47 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 29 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5623 unused Assets / (6.0 MB). Loaded Objects now: 6450.
+Memory consumption went from 156.1 MB to 150.1 MB.
+Total: 21.802600 ms (FindLiveObjects: 0.513500 ms CreateObjectMapping: 0.376600 ms MarkObjects: 19.085100 ms  DeleteObjects: 1.826000 ms)
+
+========================================================================
+Received Import Request.
+  Time since last request: 208541.792397 seconds.
+  path: Assets/AstarPathfindingProject/Utilities/DotNetReplacements.cs
+  artifactKey: Guid(c306b1bfc824f40909c5a91e06e4090f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Utilities/DotNetReplacements.cs using Guid(c306b1bfc824f40909c5a91e06e4090f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '25fc3e6a28ac7b1fc4ac04cd0f87b546') in 0.0990886 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader
+  artifactKey: Guid(c8d12adcee749c344b8117cf7c7eb912) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader using Guid(c8d12adcee749c344b8117cf7c7eb912) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3e628dfaca36240706bcddbd18f0f8df') in 0.0192568 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader
+  artifactKey: Guid(85187c2149c549c5b33f0cdb02836b17) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader using Guid(85187c2149c549c5b33f0cdb02836b17) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4af050378faf396dc97c9793d765fbd7') in 0.0395251 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Material/Wax.mat
+  artifactKey: Guid(5495cea25a156504abcadcc7d1d3709d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Material/Wax.mat using Guid(5495cea25a156504abcadcc7d1d3709d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd9e45a4ce835ccc2267d25c8ad22c105') in 0.0259355 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Alpha Test/VolumeMixer/Volume.mixer
+  artifactKey: Guid(3262c371270662645a89abbeadf05f9b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/VolumeMixer/Volume.mixer using Guid(3262c371270662645a89abbeadf05f9b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter)Refreshing native plugins compatible for Editor in 1.06 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+ -> (artifact id: '39bac7c6acb2645da0d83262a71f615f') in 0.3533567 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 5
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Audio/Background/Clock_6.mp3
+  artifactKey: Guid(b0045b7ca2f308f43b469c4456c1632e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Background/Clock_6.mp3 using Guid(b0045b7ca2f308f43b469c4456c1632e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2cd6bc844354e9c1fe093a841ab9ae53') in 0.0918481 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Alpha Test/Audio/Cues/BC_Wander.pkf
+  artifactKey: Guid(85786dbcb53707f429eeba53f0695132) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Cues/BC_Wander.pkf using Guid(85786dbcb53707f429eeba53f0695132) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f482d9489c54f2e7881c617f58f1a199') in 0.0121296 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Audio/Cues/Candle_Blow_out.mp3
+  artifactKey: Guid(bbd22c84871fbc942b895f0a46bab6c9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Cues/Candle_Blow_out.mp3 using Guid(bbd22c84871fbc942b895f0a46bab6c9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3bf8bf08ea306f7f8dde267fe2a7d05c') in 0.0203627 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Audio/Cues/FinalRoom.pkf
+  artifactKey: Guid(122127ddd02abfe49b63b08aeb2e4676) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Cues/FinalRoom.pkf using Guid(122127ddd02abfe49b63b08aeb2e4676) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a39379d4bac472fb7a73e46fb27efbec') in 0.0108329 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Audio/Cues/Watcher_Scream.mp3
+  artifactKey: Guid(10e617080cfbd2c408a18861933393b0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Cues/Watcher_Scream.mp3 using Guid(10e617080cfbd2c408a18861933393b0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '476c1e09bdf40a44b5e742da44b2b012') in 0.0430162 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Audio/Background/door-open-2_f1zclzVd.mp3
+  artifactKey: Guid(ab90edea3595ed24c803e5e6b05754c3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Background/door-open-2_f1zclzVd.mp3 using Guid(ab90edea3595ed24c803e5e6b05754c3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b558644d369c2ed7b7461b6ba22c5493') in 0.0284713 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Alpha Test/Audio/Background/Clock_5.mp3
+  artifactKey: Guid(b3c45ab52f59ca84cac78b8c6d3719f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Background/Clock_5.mp3 using Guid(b3c45ab52f59ca84cac78b8c6d3719f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'caa06da8a6651004181ba0b166906b89') in 0.0705582 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Alpha Test/Audio/Cues/completed_01.mp3
+  artifactKey: Guid(243203fb20472fa4985db739c25ac67f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Cues/completed_01.mp3 using Guid(243203fb20472fa4985db739c25ac67f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2998ed8347137517433f747c512387ae') in 0.0282036 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Audio/Cues/BC_Wander.wav
+  artifactKey: Guid(fabb47d2ff1c3d0409df6305622eefbd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Cues/BC_Wander.wav using Guid(fabb47d2ff1c3d0409df6305622eefbd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '10b087b73e1fa10a2f748a130146ecac') in 0.1113735 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Audio/Background/536365__kostas17__creaking-floor.wav
+  artifactKey: Guid(155d85f131e97d44280e42943a8c6dea) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Background/536365__kostas17__creaking-floor.wav using Guid(155d85f131e97d44280e42943a8c6dea) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5f34a2b24e9bc9c797b24b0a695869ae') in 0.06368 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Alpha Test/Audio/Background/Book_success.mp3
+  artifactKey: Guid(c24d2466746b8954cb8fad061e720420) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Background/Book_success.mp3 using Guid(c24d2466746b8954cb8fad061e720420) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '56f1d2f470884c640f5b0e330447951e') in 0.0298988 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/Alpha Test/Audio/Background/Hunter.mp3
+  artifactKey: Guid(f4ed0c436c626534db88ea36d4e0223d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Audio/Background/Hunter.mp3 using Guid(f4ed0c436c626534db88ea36d4e0223d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '44796f4d204032dbf1a3b9f8b6f317cb') in 0.0492563 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Scripts/Containers/HideContainerItems.cs
+  artifactKey: Guid(3ac3c101f3316a94f9963981802bb29f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Containers/HideContainerItems.cs using Guid(3ac3c101f3316a94f9963981802bb29f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ee136003b49f2ec03706045433386f78') in 0.0106354 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Scripts/Blind Creep/BCKnockoutPlayer.cs
+  artifactKey: Guid(297bb269ec59d1e4996f3ac5d833d1aa) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Blind Creep/BCKnockoutPlayer.cs using Guid(297bb269ec59d1e4996f3ac5d833d1aa) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bc17b26879dca2ddabdfd1241e6fde38') in 0.0130311 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Scripts/Game Managers/NPC.cs
+  artifactKey: Guid(fe1358479cf7db6489a7b9dfc64996c7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Game Managers/NPC.cs using Guid(fe1358479cf7db6489a7b9dfc64996c7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '985a2ce2ea5517bfddf42177d3fa2fdc') in 0.016039 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Scripts/InGame Actions/ST_Cntrl.cs
+  artifactKey: Guid(99730a3ce9fccae448e8980f802d128d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/InGame Actions/ST_Cntrl.cs using Guid(99730a3ce9fccae448e8980f802d128d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '04ac9ddcb174a19cb0fb38cfa76da970') in 0.0115101 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Scripts/FSM/FiniteStateMachine.cs
+  artifactKey: Guid(cca9fea4d26f39349abca9496070e68b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/FSM/FiniteStateMachine.cs using Guid(cca9fea4d26f39349abca9496070e68b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c6475ec6b88cd75dc91c7c7d900f2317') in 0.0143513 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Alpha Test/Scripts/Containers/ContainerUI.cs
+  artifactKey: Guid(3b71f78850878f744835e53fd185ebd7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Containers/ContainerUI.cs using Guid(3b71f78850878f744835e53fd185ebd7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0d9e0109ed254548fd15620577860862') in 0.0107016 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Scripts/InGame Actions/journalCntrl.cs
+  artifactKey: Guid(150b64ddedba98c46982524967c1db74) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/InGame Actions/journalCntrl.cs using Guid(150b64ddedba98c46982524967c1db74) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0bad5f5306e094d690ac9ae74c5b9a0e') in 0.010199 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Scripts/Game Managers/ArrayLayout.cs
+  artifactKey: Guid(1fe1bbf68a241cb4fb4c4ce6c1850681) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Game Managers/ArrayLayout.cs using Guid(1fe1bbf68a241cb4fb4c4ce6c1850681) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '348c19f94d660c66a663e423ce9acfeb') in 0.0132998 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Scripts/InGame Actions/AltarCntrl.cs
+  artifactKey: Guid(568d18e0ae335e44c8e0661b542a90cf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/InGame Actions/AltarCntrl.cs using Guid(568d18e0ae335e44c8e0661b542a90cf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a8708132c97829a95b61c9d2ac2fc2b6') in 0.0098265 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Input System/oldSystem/InputTouch.cs
+  artifactKey: Guid(6f25822cc7774e249aaaa2e11145796a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Input System/oldSystem/InputTouch.cs using Guid(6f25822cc7774e249aaaa2e11145796a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c62fe12840fba05888d1164e400261dc') in 0.0139466 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Scripts/Game Managers/ScreenMode.cs
+  artifactKey: Guid(a40755230449174448e1873616968178) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Game Managers/ScreenMode.cs using Guid(a40755230449174448e1873616968178) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8b446d30b6cdf6ac66ed9e051d54458c') in 0.0097104 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Scripts/Action Scripts/OpenBenchGA.cs
+  artifactKey: Guid(ecf504c89d8a8554c82d242aed05d9ea) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Action Scripts/OpenBenchGA.cs using Guid(ecf504c89d8a8554c82d242aed05d9ea) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '46aa7020d2746f92319137603fbbae82') in 0.0104207 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/slideShowCntrl.cs
+  artifactKey: Guid(bd5c8b9edae9db343969ffce61c218a4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/slideShowCntrl.cs using Guid(bd5c8b9edae9db343969ffce61c218a4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd88c59e3a67c559ec3979cc500205053') in 0.0121697 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/AstarPathfindingProject/Utilities/AstarParallel.cs
+  artifactKey: Guid(fa95ccba91f5c4ab8922aa7859f0a300) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Utilities/AstarParallel.cs using Guid(fa95ccba91f5c4ab8922aa7859f0a300) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3640dbe76d7c3b1eafc1f40ab513ff5f') in 0.0101595 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Alpha Test/Scripts/FloorChanger.cs
+  artifactKey: Guid(de9a55e5a002d65409acb2491628371e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/FloorChanger.cs using Guid(de9a55e5a002d65409acb2491628371e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5881f699f194490d2a47d4b7417b71c0') in 0.0139471 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader
+  artifactKey: Guid(dd89cf5b9246416f84610a006f916af7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader using Guid(dd89cf5b9246416f84610a006f916af7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '02eda9c4349ca08533a436423a274719') in 0.0121875 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Input System/UniversalControls.inputactions
+  artifactKey: Guid(5ba9317ab9a00374ebf8a3c72751044f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Input System/UniversalControls.inputactions using Guid(5ba9317ab9a00374ebf8a3c72751044f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '56990ee5a9e7e9a200a30350fb1d3723') in 0.1398722 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 13
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.094633 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/ContainerControl.cs
+  artifactKey: Guid(2f486057f1906804990c575f186ade89) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/ContainerControl.cs using Guid(2f486057f1906804990c575f186ade89) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '41548bc38fb282d59fe6d37de0c7f2d0') in 0.0134056 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Scripts/Puzzles and UI/GearRotation.cs
+  artifactKey: Guid(201f2cb33ecc21c40821a9ab414a33ce) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Puzzles and UI/GearRotation.cs using Guid(201f2cb33ecc21c40821a9ab414a33ce) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f926cde394ba16f101c79854268ce422') in 0.0127665 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Alpha Test/Scripts/Puzzles and UI/photoTracker.cs
+  artifactKey: Guid(7ba527985a9ee2f48897b3404b1eb526) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Puzzles and UI/photoTracker.cs using Guid(7ba527985a9ee2f48897b3404b1eb526) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2a4c014bdf91b08c62e404f705e9681c') in 0.0130375 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Scripts/Test/InteractibleTrigger.cs
+  artifactKey: Guid(c743e7388e722e045a85516fcc200429) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Test/InteractibleTrigger.cs using Guid(c743e7388e722e045a85516fcc200429) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '92693bc86980a1595dc466738e5a9ed4') in 0.0155037 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Alpha Test/Scripts/Inventory/WorkbenchDrawer.cs
+  artifactKey: Guid(373e33b0fc7e722489292af052344e17) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inventory/WorkbenchDrawer.cs using Guid(373e33b0fc7e722489292af052344e17) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '23d052af02b8d89466312ad688e3d316') in 0.0093904 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Scripts/References for Prefabs/WorkbenchGO.cs
+  artifactKey: Guid(f102acd6f22268d499d7dcb049fe3510) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/References for Prefabs/WorkbenchGO.cs using Guid(f102acd6f22268d499d7dcb049fe3510) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bae9b4557eeff3b38f4a23f0593d1dca') in 0.0097418 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/Alpha Test/Scripts/Inventory/ItemOld.cs
+  artifactKey: Guid(a5d4a025adce4464fb835308735f3210) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inventory/ItemOld.cs using Guid(a5d4a025adce4464fb835308735f3210) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '45afc671a3f261d7d92957a419d6a651') in 0.0114866 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Light Masks and Lights/windowsLightSymbol.png
+  artifactKey: Guid(fdae560bcba0815498291f65b5fdb533) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Light Masks and Lights/windowsLightSymbol.png using Guid(fdae560bcba0815498291f65b5fdb533) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '51e164994f9202cd443cf03017cecb00') in 0.0413113 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Alpha Test/Scripts/Puzzles and UI/PhotoPuzzle.cs
+  artifactKey: Guid(2853aa8e2445c3246919fe2fd245784a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Puzzles and UI/PhotoPuzzle.cs using Guid(2853aa8e2445c3246919fe2fd245784a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ac7101b915a3e535fd5c2e639b9161f0') in 0.0099404 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/RecipieHolder.cs
+  artifactKey: Guid(2dbe0a509d3a91b409d34913470a9a18) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/RecipieHolder.cs using Guid(2dbe0a509d3a91b409d34913470a9a18) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '560dfc85d4139fbdf43ce5d519bf1cc1') in 0.0107015 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Alpha Test/Sprites/Item Sprites/Broken_Latter_Icon.png
+  artifactKey: Guid(04d80922cf0e6d741890f36ab3f2642c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Item Sprites/Broken_Latter_Icon.png using Guid(04d80922cf0e6d741890f36ab3f2642c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0fad2aa831365c503f0ad7fe1da946d4') in 0.022878 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Scripts/Puzzles and UI/drawingPuzzle.cs
+  artifactKey: Guid(2a1585516fb31e0438ae56782fc6c302) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Puzzles and UI/drawingPuzzle.cs using Guid(2a1585516fb31e0438ae56782fc6c302) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e2127fafa8f3555af46a9b8449292c38') in 0.0100876 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Closet.png
+  artifactKey: Guid(19c198c78bb75984e8a26e12d3a17b8e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/Closet.png using Guid(19c198c78bb75984e8a26e12d3a17b8e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '062bc6014887f08806196e2ce655a99f') in 0.0134631 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/BackDoorRight.png
+  artifactKey: Guid(20d04b6930871fa45b04a3fc72c702cd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/BackDoorRight.png using Guid(20d04b6930871fa45b04a3fc72c702cd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f26ca8ea44f312fbc0f6470d042259ed') in 0.0161663 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Alpha Test/Sprites/Jump Scare/ShortJump2.mp4
+  artifactKey: Guid(5a776e4fde8284f458d19bebbf87afbd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Jump Scare/ShortJump2.mp4 using Guid(5a776e4fde8284f458d19bebbf87afbd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0e44bb48f4a94bc54a3354f8d6217e3f') in 0.0150597 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Closet_east.png
+  artifactKey: Guid(696c7bb2b2cafb14f8bf19dd44a509f4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/Closet_east.png using Guid(696c7bb2b2cafb14f8bf19dd44a509f4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '71b468c540347839725d9c10e3288f2f') in 0.0148108 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.272963 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Kitchen_front.png
+  artifactKey: Guid(eaa9aca198eeff04db54437c7c96e38d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/Kitchen_front.png using Guid(eaa9aca198eeff04db54437c7c96e38d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'dc87f1266b8e2c9b99d7f3e11d371727') in 0.0155929 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Master_Bedroom.png
+  artifactKey: Guid(b6ffa8a2d8d92fc438e8aa8a68392a8f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/Master_Bedroom.png using Guid(b6ffa8a2d8d92fc438e8aa8a68392a8f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '337508f37fc91d8ac42cc0af8af43bae') in 0.0133894 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/DeadGuyColor1.png
+  artifactKey: Guid(1a3c2fbaef39e1a46b15b25183f9b1ef) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/DeadGuyColor1.png using Guid(1a3c2fbaef39e1a46b15b25183f9b1ef) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c61ffd9eef220f4011343bd68479f40d') in 0.0136805 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Alpha Test/Sprites/Puzzle Amulet/Hunter1.png
+  artifactKey: Guid(30719e8cee29f914aba142e9be8fd41e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Puzzle Amulet/Hunter1.png using Guid(30719e8cee29f914aba142e9be8fd41e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8fe566fafd8040e3738ee04070d97282') in 0.0113521 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/TransparentBackground.png
+  artifactKey: Guid(f0d5f0f0c6ea5c542b9eeefb53151567) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/TransparentBackground.png using Guid(f0d5f0f0c6ea5c542b9eeefb53151567) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '94998f58207514679a105e8e52fba32c') in 0.0212104 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Analog Touch.png
+  artifactKey: Guid(8a535cb02660b1248985d89041c1602b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Analog Touch.png using Guid(8a535cb02660b1248985d89041c1602b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8b6a68a3a95191ed4b0a77f644e841ef') in 0.0152353 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/AstarEditorSkinLight.guiskin
+  artifactKey: Guid(66428235a3cda4584bd90de6998ad4d2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/AstarEditorSkinLight.guiskin using Guid(66428235a3cda4584bd90de6998ad4d2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'eacbe0e8b717edbde940f3dca8023dc9') in 0.0471233 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/unknown_back.png
+  artifactKey: Guid(71e4d59f3a54f6d458b70e5ef10fbff6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/unknown_back.png using Guid(71e4d59f3a54f6d458b70e5ef10fbff6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6dab716be2b316ae8b2c1bf43c9f98e4') in 0.0165937 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/DeadGuyWhite3.png
+  artifactKey: Guid(6d6c2eb309be25a44afe2b245a27fdc7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/DeadGuyWhite3.png using Guid(6d6c2eb309be25a44afe2b245a27fdc7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0ecfc8eacbb1ae070faf1d47260675e0') in 0.0175739 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/DeadGuyColor3.png
+  artifactKey: Guid(4b887bc959f1dd8468a3a544f71ca268) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/DeadGuyColor3.png using Guid(4b887bc959f1dd8468a3a544f71ca268) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '76645f433b2dacf69b87729b6c3ad2c9') in 0.0136674 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/Sprites/Puzzle Amulet/Player3.png
+  artifactKey: Guid(87df48e846e68ee4d908cd3f1b76dfb9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Puzzle Amulet/Player3.png using Guid(87df48e846e68ee4d908cd3f1b76dfb9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '432caf46fc8705c423920ecc768e9390') in 0.0130793 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/AstarPathfindingProject/Core/Misc/EditorResourceHelper.cs
+  artifactKey: Guid(8127bc49e9e2d42dfa7a4e057842f165) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Core/Misc/EditorResourceHelper.cs using Guid(8127bc49e9e2d42dfa7a4e057842f165) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1da2084fad4f47cdfcdc38b4a0fd57d5') in 0.0088509 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/RightDoor.png
+  artifactKey: Guid(25b2354fe92c9c442a1781f74910b090) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/RightDoor.png using Guid(25b2354fe92c9c442a1781f74910b090) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e53434e9d81816fee169e4c81338fb28') in 0.0195792 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Sprites/Puzzle Amulet/Watcher1.png
+  artifactKey: Guid(eeda2f47dd378684984c97ea3b44c7e5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Puzzle Amulet/Watcher1.png using Guid(eeda2f47dd378684984c97ea3b44c7e5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7c6dc607f6f652bb2243c78d9477340c') in 0.0213832 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Special_Room_front.png
+  artifactKey: Guid(d658169abc371684ca0a76bf5b54fedf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/Special_Room_front.png using Guid(d658169abc371684ca0a76bf5b54fedf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e903732b8a85a00005a27484197f77c3') in 0.0135631 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/pixelBox3_separator.png
+  artifactKey: Guid(e101da2dcb7a14fa2aed1a65c384a99b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/pixelBox3_separator.png using Guid(e101da2dcb7a14fa2aed1a65c384a99b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3587148fe3bdd324378ec1f8ce635a37') in 0.0146971 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/AstarPathfindingProject/Core/Misc/Int3.cs
+  artifactKey: Guid(5826dd4a1809b448291582cd06deadc1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Core/Misc/Int3.cs using Guid(5826dd4a1809b448291582cd06deadc1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7a6167f961eb5fd9d298e4236b532244') in 0.0097122 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/unknown_front.png
+  artifactKey: Guid(ed7eb59b8747b5048a49a89dd6e2bcd8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/unknown_front.png using Guid(ed7eb59b8747b5048a49a89dd6e2bcd8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '869f8c6a8e6d17dd84a260345363ebd6') in 0.0119893 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Sprites/Puzzle Amulet/Inward.png
+  artifactKey: Guid(5a929ced66393ed478b95f5c52b9fbaf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Puzzle Amulet/Inward.png using Guid(5a929ced66393ed478b95f5c52b9fbaf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1c43653271f5355b67b088c83484151a') in 0.0130193 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Study.png
+  artifactKey: Guid(84d7db9e0345a084fb54bf094080e48b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Not used/Study.png using Guid(84d7db9e0345a084fb54bf094080e48b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4bf707bc5d966819a9a1f7d2e9005394') in 0.0129326 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/AstarPathfindingProject/Editor/ModifierEditors/SmoothModifierEditor.cs
+  artifactKey: Guid(1b6748a8c87024ddd9cc5f3c5e19ab60) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/ModifierEditors/SmoothModifierEditor.cs using Guid(1b6748a8c87024ddd9cc5f3c5e19ab60) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '40db5d968ca713d1fda68aabdf4c1b72') in 0.0103758 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Alpha Test/Scripts/FSM/States/idleState.cs
+  artifactKey: Guid(9a59c070cb9e4e24a94b065c51fbbd51) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/FSM/States/idleState.cs using Guid(9a59c070cb9e4e24a94b065c51fbbd51) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a5848d7da273a281cbe2766c5ba94d9d') in 0.0116575 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/scenes/Test Scenes/Amulet/Amulet Scene.unity
+  artifactKey: Guid(47b6c0a37f24ba644b013aa3ceb6e0af) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/scenes/Test Scenes/Amulet/Amulet Scene.unity using Guid(47b6c0a37f24ba644b013aa3ceb6e0af) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd9772d83546ff5ca474de00c0e47165b') in 0.0139658 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/Scripts/Action Scripts/Puzzle calls/PuzzleOpenerGA.cs
+  artifactKey: Guid(39d73754d4193b740b075a10cd9471d2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Action Scripts/Puzzle calls/PuzzleOpenerGA.cs using Guid(39d73754d4193b740b075a10cd9471d2) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '703c8a24d5c38653d721daf5273cc754') in 0.0110988 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/TheBlindCreep.controller
+  artifactKey: Guid(a230e9e9f97cc1b4a82baed79fc44ecf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/TheBlindCreep.controller using Guid(a230e9e9f97cc1b4a82baed79fc44ecf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '650339e78a0273b25761314329337c65') in 0.0161979 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 20
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/LeanTween/Examples/Scripts/GeneralUISpace.cs
+  artifactKey: Guid(b92eb3b6fb8a9b14a9e07edc131ca2ea) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/LeanTween/Examples/Scripts/GeneralUISpace.cs using Guid(b92eb3b6fb8a9b14a9e07edc131ca2ea) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e62c1750bdc374945be455d0e9ab97b0') in 0.1145417 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/BlindCreepWalkLeft.png
+  artifactKey: Guid(1141fff616af1174eb1fc6bda491f44c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/BlindCreepWalkLeft.png using Guid(1141fff616af1174eb1fc6bda491f44c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ae5fe515c8fad3dc055d4e23c78536e6') in 0.1278569 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 6
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/Alpha Test/Scripts/Action Scripts/UI Animations/HideInteractionGA.cs
+  artifactKey: Guid(d481430d932714543af74df9d4852f42) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Action Scripts/UI Animations/HideInteractionGA.cs using Guid(d481430d932714543af74df9d4852f42) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0973c45bec4ff7463815aca9ed1c0b41') in 0.0100402 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Scripts/Action Scripts/UI Animations/JournalToggle.cs
+  artifactKey: Guid(969b1eae3814c1a429778004617a5a2b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Action Scripts/UI Animations/JournalToggle.cs using Guid(969b1eae3814c1a429778004617a5a2b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '56daefed1ed023e2349fe581a1a84ed0') in 0.0096217 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/LeanTween/Documentation/classes/LTSeq.html
+  artifactKey: Guid(c2208e3213ef84ee28cb1745e7eb9b26) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/LeanTween/Documentation/classes/LTSeq.html using Guid(c2208e3213ef84ee28cb1745e7eb9b26) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c812c62961c5363664c756ad426fbf28') in 0.0118129 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Alpha Test/Scripts/FSM/States/chaseState.cs
+  artifactKey: Guid(5ddbda9fec2a8854d9cb3f93489da17f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/FSM/States/chaseState.cs using Guid(5ddbda9fec2a8854d9cb3f93489da17f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2d8c0130ad8afebaec603a27466fffc5') in 0.010792 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Anxiety/SmallStraightRight.png
+  artifactKey: Guid(c17bea7e0df9a1640ba7fbe853698331) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Anxiety/SmallStraightRight.png using Guid(c17bea7e0df9a1640ba7fbe853698331) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd470354605d2cab111cac298b039a085') in 0.0137039 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Transition animation/Crossfade.controller
+  artifactKey: Guid(efa8affd239b5e340b96d07fc1f547cc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Transition animation/Crossfade.controller using Guid(efa8affd239b5e340b96d07fc1f547cc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8a987731061d5d8c41c2302f7cb887a9') in 0.0106576 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Player Animations/RightIdle.anim
+  artifactKey: Guid(ff0184daf3a738644848cdfcf3607e6e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Player Animations/RightIdle.anim using Guid(ff0184daf3a738644848cdfcf3607e6e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd09a0f6c4c988b22255538022375224f') in 0.0184071 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Padlock/PadlockOpen.anim
+  artifactKey: Guid(190b048feb4479047991de98bc2f3ce4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Padlock/PadlockOpen.anim using Guid(190b048feb4479047991de98bc2f3ce4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9dbcd2baf9db615d2aca0f696588ec11') in 0.011286 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Transition animation/TransitionDoor.png
+  artifactKey: Guid(98818a44116dc484f86bb44201bec153) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Transition animation/TransitionDoor.png using Guid(98818a44116dc484f86bb44201bec153) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a987d8c4affb82dc9b3561fc96c2fdae') in 0.0138996 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Player Animations/frame_3_delay-0.15s.png
+  artifactKey: Guid(ba5ce4b29c9b2e64387ba5e53ec4c548) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Player Animations/frame_3_delay-0.15s.png using Guid(ba5ce4b29c9b2e64387ba5e53ec4c548) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a5b35815fa26ce93c72b9f167e92e98c') in 0.0163713 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Player Animations/frame_4_delay-0.15s.png
+  artifactKey: Guid(81ac9a907a556b24eb9ee9b7d74fc8d6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Player Animations/frame_4_delay-0.15s.png using Guid(81ac9a907a556b24eb9ee9b7d74fc8d6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ee1be0fe4ebba508159551698a73807e') in 0.0236129 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/LeanTween/Examples/Scripts/PathBezier2d.cs
+  artifactKey: Guid(2ef188cd143d5504d81b5191e99ef096) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/LeanTween/Examples/Scripts/PathBezier2d.cs using Guid(2ef188cd143d5504d81b5191e99ef096) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2008e331aac0d857d94d7f65db42b1ef') in 0.0127192 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/scenes/Test Scenes/Statues Puzzle/SkullPos1.anim
+  artifactKey: Guid(f5a3d2e621c11364986d3e0ed9cd071d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/scenes/Test Scenes/Statues Puzzle/SkullPos1.anim using Guid(f5a3d2e621c11364986d3e0ed9cd071d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '61cd1d7cc289b73be1674c54d154ee61') in 0.0100773 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Player Animations/LeftWalk.anim
+  artifactKey: Guid(0a88c85a4af190f48a7a9feba6c3c201) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Player Animations/LeftWalk.anim using Guid(0a88c85a4af190f48a7a9feba6c3c201) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bff2615918cb1779e999c7a0b051baf4') in 0.0107853 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/LeanTween/Examples/Scripts/LogoCinematic.cs
+  artifactKey: Guid(4c66d539a1a6149488fe95f2bef02303) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/LeanTween/Examples/Scripts/LogoCinematic.cs using Guid(4c66d539a1a6149488fe95f2bef02303) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '91d438cad9de9248e3ac577315a83f53') in 0.009721 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/LeanTween/Examples/Scripts/GeneralEventsListeners.cs
+  artifactKey: Guid(2a01436b6d8a4274b8b1b5ced610d547) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/LeanTween/Examples/Scripts/GeneralEventsListeners.cs using Guid(2a01436b6d8a4274b8b1b5ced610d547) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '955f2da69d13e842b573bbe4d32828c3') in 0.0101281 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Transition animation/TransitionDoor6.png
+  artifactKey: Guid(38bd08945ea9d2141aec2fc9f6cbbe5d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Transition animation/TransitionDoor6.png using Guid(38bd08945ea9d2141aec2fc9f6cbbe5d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a1d1fc77a76a89a41dce46229396af77') in 0.0157668 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Player Animations/frame_0_delay-0.4s.png
+  artifactKey: Guid(ed193a17a6f9f7345bfc064137a24d92) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Player Animations/frame_0_delay-0.4s.png using Guid(ed193a17a6f9f7345bfc064137a24d92) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a534941f444bbc7ec154c996fa483333') in 0.0117182 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Scripts/Action Scripts/Player Movement Game Action/StopPlayerMovementGA.cs
+  artifactKey: Guid(491783fb97274394fb15e45c536085b1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Action Scripts/Player Movement Game Action/StopPlayerMovementGA.cs using Guid(491783fb97274394fb15e45c536085b1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9296fc13906f40c4ece535f6255137b5') in 0.0108124 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/Alpha Test/scenes/Test Scenes/Statues Puzzle/SkullPos2.anim
+  artifactKey: Guid(b7ca884c5339bcd4aafefc66f8ec6d38) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/scenes/Test Scenes/Statues Puzzle/SkullPos2.anim using Guid(b7ca884c5339bcd4aafefc66f8ec6d38) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd35d8dff4246cde6e5e5b2a074d56938') in 0.0100819 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Anxiety/BigEye.anim
+  artifactKey: Guid(ca1e4bdafbb0bc246b6b53eb3aa0d9e5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Anxiety/BigEye.anim using Guid(ca1e4bdafbb0bc246b6b53eb3aa0d9e5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '244ff227126e271d54a74d4f5e66b678') in 0.0113616 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Basement/TableCuff.png
+  artifactKey: Guid(e691dc2c665e9a94ab954158bda6553f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Basement/TableCuff.png using Guid(e691dc2c665e9a94ab954158bda6553f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bd141f54b0759f4fd6324f5eaa4bb69f') in 0.0134645 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Mobilia/UpdatedFrontLeftDoor.png
+  artifactKey: Guid(8590b422a45f25c40997917b7b8abf36) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Mobilia/UpdatedFrontLeftDoor.png using Guid(8590b422a45f25c40997917b7b8abf36) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ff9fafc88171d9ee2b3cb1b7fb859f85') in 0.0135969 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Bust Room/Candle2.png
+  artifactKey: Guid(0879b89111cf97a4b92059c2fe70493d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Bust Room/Candle2.png using Guid(0879b89111cf97a4b92059c2fe70493d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8e448b69c5d7672354e1e3bb6b5f26ca') in 0.0124233 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Watcher/WatchProx.anim
+  artifactKey: Guid(22c61d50eb3693b4e9d52274eb710cb5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Watcher/WatchProx.anim using Guid(22c61d50eb3693b4e9d52274eb710cb5) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9159fa5bff4e0a5dcae4395c123c9047') in 0.0112879 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Mobilia/Debri1.png
+  artifactKey: Guid(f4b83051fc2b8db43a7bf19289f03fed) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Mobilia/Debri1.png using Guid(f4b83051fc2b8db43a7bf19289f03fed) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f777c22e7674dc0f3e75de67b396e104') in 0.0152343 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Basement/Picture.png
+  artifactKey: Guid(616ae1e2550d6974c9c648ffdbbab8f6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Basement/Picture.png using Guid(616ae1e2550d6974c9c648ffdbbab8f6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '15a400a35f34fe34c2664dacb72950d4') in 0.0131262 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Watcher/WatcherMaskVariante.png
+  artifactKey: Guid(ed8d2faad817db442a5a10004f61df16) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Watcher/WatcherMaskVariante.png using Guid(ed8d2faad817db442a5a10004f61df16) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e94b0e0b6e62e7abbd29dddffc880510') in 0.014098 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Basement/Chain1.png
+  artifactKey: Guid(446553936691c574894369c8ea85a6b9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Basement/Chain1.png using Guid(446553936691c574894369c8ea85a6b9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '228696441c6fbfbc90af12ac2463065a') in 0.014199 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Basement/Holder.png
+  artifactKey: Guid(23bf9a268d263bd469e3a274cea4daaf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Basement/Holder.png using Guid(23bf9a268d263bd469e3a274cea4daaf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bcab80eba0f3075c67669f5010010a66') in 0.0171854 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Containers/Container2_full.png
+  artifactKey: Guid(414ed1b62a130aa4499b9a5808f65832) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Containers/Container2_full.png using Guid(414ed1b62a130aa4499b9a5808f65832) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c493316a7706067f114b568384b44208') in 0.0155467 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Mobilia/Armoire.png
+  artifactKey: Guid(15375186114355d45b4d99cad5249341) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Mobilia/Armoire.png using Guid(15375186114355d45b4d99cad5249341) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd11042e1fc75ab8b4579a22cb28016bb') in 0.012724 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Bust Room/Table.png
+  artifactKey: Guid(f80b0d344177b204e9404c169a277468) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Bust Room/Table.png using Guid(f80b0d344177b204e9404c169a277468) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '666363ef67afc87540cfeb82020b0100') in 0.0133516 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Basement/BasementRitualRoom.png
+  artifactKey: Guid(85d0e05b9e3e1de4bbceb91943428dd0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Basement/BasementRitualRoom.png using Guid(85d0e05b9e3e1de4bbceb91943428dd0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '7d801ea114d5935cabdd046352cec6cb') in 0.0172682 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Mobilia/UpdatedBackRightDoor.png
+  artifactKey: Guid(f96d5604ca57ea04da34b25fcfae9da1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Mobilia/UpdatedBackRightDoor.png using Guid(f96d5604ca57ea04da34b25fcfae9da1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '433a7d14e8367f9f045f377e171c0ea2') in 0.0147249 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Bust Room/Bench1.png
+  artifactKey: Guid(7df217a221b8c1641a9d9f8925ee5788) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Bust Room/Bench1.png using Guid(7df217a221b8c1641a9d9f8925ee5788) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1c46a64ff3449c054d732dafd66177df') in 0.0158334 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Symbols/Watcher2.png
+  artifactKey: Guid(09247be76f5c395469c32626c16fb6df) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Symbols/Watcher2.png using Guid(09247be76f5c395469c32626c16fb6df) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '76ed1099fc8aab63875ad75ca50554fb') in 0.0133394 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/TutorialScene/TreeTop.png
+  artifactKey: Guid(43d3abf8e4c927c4b8ad648a82fb2962) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/TutorialScene/TreeTop.png using Guid(43d3abf8e4c927c4b8ad648a82fb2962) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5eacc2b0a378c9e7a343de2321195488') in 0.0148141 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Second Floor/SecondFloorHub.png
+  artifactKey: Guid(25d33930c4a5f2445a853d68ad30e56f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Second Floor/SecondFloorHub.png using Guid(25d33930c4a5f2445a853d68ad30e56f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5232fa71584a9401cdf48960e5349004') in 0.0145868 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/TutorialScene/Press_e_to_inventory.png
+  artifactKey: Guid(ebf83f289271f0443915e28ce8993774) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/TutorialScene/Press_e_to_inventory.png using Guid(ebf83f289271f0443915e28ce8993774) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '551a1f105b37296b8266e956c9cf57fa') in 0.013805 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Buttons/GearMendingButton.png
+  artifactKey: Guid(2f69fc33d0df16d4884b0398650b3ead) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Buttons/GearMendingButton.png using Guid(2f69fc33d0df16d4884b0398650b3ead) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '83beb32ccb9aa9a7ac61dc96cae6d33f') in 0.0152666 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/TutorialScene/PressQtoLightCandle.png
+  artifactKey: Guid(5dcf9c33f178ec74f91d13768742ebb8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/TutorialScene/PressQtoLightCandle.png using Guid(5dcf9c33f178ec74f91d13768742ebb8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2cd0918547842f42be1005eea803932d') in 0.0164248 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/TutorialScene/Sign.png
+  artifactKey: Guid(1f8e6eaac06373e45ab8f6321c9a1bf9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/TutorialScene/Sign.png using Guid(1f8e6eaac06373e45ab8f6321c9a1bf9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f0872dbe521762dee798cfac06bb21da') in 0.0119283 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Placeholder/door_symbol 1.png
+  artifactKey: Guid(9a2dc629f5a49384883ef7ee1b918014) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Placeholder/door_symbol 1.png using Guid(9a2dc629f5a49384883ef7ee1b918014) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ef9b37789ba56ac269401a1315d2810b') in 0.0233822 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/TutorialScene/NoInteractionWithBackAndWhiteObject.png
+  artifactKey: Guid(dd3bcf992bf970f4aad5114f6e83d444) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/TutorialScene/NoInteractionWithBackAndWhiteObject.png using Guid(dd3bcf992bf970f4aad5114f6e83d444) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '674984d0bca0befb4c97c345844184cd') in 0.024409 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Buttons/LeaveThisAccusedPlaceButton.png
+  artifactKey: Guid(c1e18eefa2cf68e4eacb1463cb91ab06) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Buttons/LeaveThisAccusedPlaceButton.png using Guid(c1e18eefa2cf68e4eacb1463cb91ab06) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f82aefdbbeda200c2fed6598a0c39080') in 0.0374274 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Main Menu Assets/BlackBackground.png
+  artifactKey: Guid(50b82e5c333c5854eb40ca027c8d6f20) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Main Menu Assets/BlackBackground.png using Guid(50b82e5c333c5854eb40ca027c8d6f20) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e840cbc417278a746d01f9113fc99dbe') in 0.0144569 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/RoomAssetPrefabs/RoomLayout.prefab
+  artifactKey: Guid(92a2e8fcaf4cacf439bc3ce3f525f556) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/RoomAssetPrefabs/RoomLayout.prefab using Guid(92a2e8fcaf4cacf439bc3ce3f525f556) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '813efb4230b339bf1a1ece9f4f3831fd') in 0.0328078 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 19
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Ending/DiamondStoneV2.png
+  artifactKey: Guid(3331fda0ae65b8e4e8df85d29fbef77a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Ending/DiamondStoneV2.png using Guid(3331fda0ae65b8e4e8df85d29fbef77a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4c589668c89bd6fd9b697b95249092a6') in 0.0149678 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Symbols/Watcher1.png
+  artifactKey: Guid(3b4f5cc6ba844464f95df24c57388fc0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Symbols/Watcher1.png using Guid(3b4f5cc6ba844464f95df24c57388fc0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2db4940c4eec15cc0af4ab2c093b18df') in 0.0131774 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Game Over Screen/DeathV4.mp4
+  artifactKey: Guid(d7b203f26edf5f44b9460b136a38e411) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Game Over Screen/DeathV4.mp4 using Guid(d7b203f26edf5f44b9460b136a38e411) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '68d4ef9b40f2a50cb5e55ceed0108157') in 0.0127423 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Placeholder/door_symbol_lit_red 1.png
+  artifactKey: Guid(b244509bef819bd4fb13620a6fc4305a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Placeholder/door_symbol_lit_red 1.png using Guid(b244509bef819bd4fb13620a6fc4305a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '059fa5c88706134d0518d72f2c67fe5c') in 0.0130304 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/TutorialScene/Hat.png
+  artifactKey: Guid(53188ab9d169abb489e8d991b6b437fd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/TutorialScene/Hat.png using Guid(53188ab9d169abb489e8d991b6b437fd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '588ff5c1750485e44897f106ce6cbb6e') in 0.0132462 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Placeholder/door_symbol_lit_yello 1.png
+  artifactKey: Guid(24550f91ef18d2045bba8cf0aa9e1059) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Placeholder/door_symbol_lit_yello 1.png using Guid(24550f91ef18d2045bba8cf0aa9e1059) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9dcf5fa12c44d75861088aac87e24f6d') in 0.0174704 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Main Menu Assets/LeaveGameButton.png
+  artifactKey: Guid(52a0e6d6e362aa74282582378176ed74) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Main Menu Assets/LeaveGameButton.png using Guid(52a0e6d6e362aa74282582378176ed74) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c9e8660a81e4a59e1d202a3b6a885d88') in 0.014433 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Game Over Screen/GameOverNoTextV2.png
+  artifactKey: Guid(fd68ff56fe82e994ca8580f1ef340575) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Game Over Screen/GameOverNoTextV2.png using Guid(fd68ff56fe82e994ca8580f1ef340575) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b3bce73af33505da0a068685920c98f3') in 0.015559 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Inventory/Journal_UI.png
+  artifactKey: Guid(dc1e2c328e9af5a44a5351c182b3cff0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Inventory/Journal_UI.png using Guid(dc1e2c328e9af5a44a5351c182b3cff0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '201c4e9e5b43eb67e9b4b31773876b01') in 0.0156254 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Puzzle Coin/coins2Answer.png
+  artifactKey: Guid(b455853900dec8f4d9d3d9878fb410d1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Puzzle Coin/coins2Answer.png using Guid(b455853900dec8f4d9d3d9878fb410d1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '414ce75ea3c6f3e92a6f3f0e0fb90a72') in 0.0355883 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Puzzle Coin/coins3.png
+  artifactKey: Guid(b91e24d8b7589494a910cbd5db6ec4a3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Puzzle Coin/coins3.png using Guid(b91e24d8b7589494a910cbd5db6ec4a3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3c43c328cf6303a14411259d1eac9f8f') in 0.0149585 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/DarkSkin/pixelBox2.png
+  artifactKey: Guid(5d951d0a838a34f40ac2b9ce8968a7d6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/DarkSkin/pixelBox2.png using Guid(5d951d0a838a34f40ac2b9ce8968a7d6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'ceab7279f30cae612b82e19d9fc10fec') in 0.0161379 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Puzzle Coin/coins4.png
+  artifactKey: Guid(9da07fb5128bbf54890e0674d113162e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Puzzle Coin/coins4.png using Guid(9da07fb5128bbf54890e0674d113162e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '029d940c169b54227d3edaf8303077dc') in 0.0628385 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/DarkSkin/gridPivotSelect.png
+  artifactKey: Guid(11b8d44fcb3cf4c048a576df708e0ec6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/DarkSkin/gridPivotSelect.png using Guid(11b8d44fcb3cf4c048a576df708e0ec6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '327c196f2892af572bc92469cc321740') in 0.0167737 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Sprites/UI/RedBookUI/Abandonment 1.png
+  artifactKey: Guid(aabe0781568ba3143b6d3e1b5a123307) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/RedBookUI/Abandonment 1.png using Guid(aabe0781568ba3143b6d3e1b5a123307) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '078e2a19f0dd04a7c6fb6cdc5a991b80') in 0.0137551 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/UI/RedBookUI/Profane.png
+  artifactKey: Guid(9e22c410151902e43910f55c20bd6742) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/RedBookUI/Profane.png using Guid(9e22c410151902e43910f55c20bd6742) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '619b487e58c82babab1f9ae95ef6e2bd') in 0.0164089 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/DarkSkin/colorInterpolationBox.png
+  artifactKey: Guid(0790ee8db18ed49ed8369be285199835) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/DarkSkin/colorInterpolationBox.png using Guid(0790ee8db18ed49ed8369be285199835) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '281471a95cb8c9167972b4951097eb39') in 0.0127449 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Puzzle Pocket watch/BigGear.png
+  artifactKey: Guid(f2dfe795e4350a4448e27ede9b24c613) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Puzzle Pocket watch/BigGear.png using Guid(f2dfe795e4350a4448e27ede9b24c613) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '26090020d89a5f369c868e07e2dbf142') in 0.0179134 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/editButton_active@2x.png
+  artifactKey: Guid(f7ae6f90d33d043c684812513307ec16) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/editButton_active@2x.png using Guid(f7ae6f90d33d043c684812513307ec16) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bb3dc489af9eae4b7d9cad2f654ed414') in 0.0150479 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/images/upDownArrow_01.png
+  artifactKey: Guid(e4a6b67ac365349d8b7c358676aaf022) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/images/upDownArrow_01.png using Guid(e4a6b67ac365349d8b7c358676aaf022) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '529579d2688cadf8048eb1cc2d51afb4') in 0.0127207 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/images/gridPivotSelect.png
+  artifactKey: Guid(b593db43606434498a7200f8281297d8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/images/gridPivotSelect.png using Guid(b593db43606434498a7200f8281297d8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2b654e091ec73729b88eee54ec38aa3a') in 0.0142026 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/infoButton@2x.png
+  artifactKey: Guid(7ef0e648811f14f65b69c2df3f27de11) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/infoButton@2x.png using Guid(7ef0e648811f14f65b69c2df3f27de11) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '56f0f15a92a0ad9bc2f4cedf97a85b87') in 0.0120188 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/lock_closed@2x.png
+  artifactKey: Guid(7b229d059f89d49918aec1466c0c5819) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/lock_closed@2x.png using Guid(7b229d059f89d49918aec1466c0c5819) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6760d56ab66b92bc46ee59c206cc251e') in 0.0130594 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/lock_closed@1x.png
+  artifactKey: Guid(5e0cd84e9d84642ac883c25ca8d667ac) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/lock_closed@1x.png using Guid(5e0cd84e9d84642ac883c25ca8d667ac) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bc88d66fa916d654c34e668ad30efe63') in 0.0148512 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/infoButton_active@2x.png
+  artifactKey: Guid(8acb97c3fcc694bf3b7d33b1ff321337) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/infoButton_active@2x.png using Guid(8acb97c3fcc694bf3b7d33b1ff321337) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '10198cea6c69d516d1e34d99aa7a3593') in 0.0133964 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000010 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/ItemS/Clock Puzzle/SmallGearIcon.png
+  artifactKey: Guid(d099f2d2a7c562e4c8ce9ddab6e9c9d0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/ItemS/Clock Puzzle/SmallGearIcon.png using Guid(d099f2d2a7c562e4c8ce9ddab6e9c9d0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a406f8edd008c91e8a43cf035b30f623') in 0.0143288 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/ItemS/Clock Puzzle/Gear 2.asset
+  artifactKey: Guid(0fdadefcee5406c4c89c54f572df7158) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/ItemS/Clock Puzzle/Gear 2.asset using Guid(0fdadefcee5406c4c89c54f572df7158) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b7390f1c1303fdba0ef3217e85141feb') in 0.0216145 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/editButton@2x.png
+  artifactKey: Guid(7e276a83ed42e4e3584a50b6084eef8d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/editButton@2x.png using Guid(7e276a83ed42e4e3584a50b6084eef8d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '49e643f5774c822f23df0551e0037714') in 0.0124221 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/TutorialScene/WASDtoMove.png
+  artifactKey: Guid(4a449b97b451a9b40941cbc45bfa0b52) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/TutorialScene/WASDtoMove.png using Guid(4a449b97b451a9b40941cbc45bfa0b52) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2c12c1aede75656de260fe63b28fe484') in 0.019884 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/ItemS/Coin Puzzle/Coin3.asset
+  artifactKey: Guid(dc25ec32e2c7c3d49854208511f370e9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/ItemS/Coin Puzzle/Coin3.asset using Guid(dc25ec32e2c7c3d49854208511f370e9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f7aeace0e190be8f019697afd11fec96') in 0.0181014 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Audio/Background/3oclockHorror_01.mp3
+  artifactKey: Guid(33e6adbbcba88f340a30210d53442c76) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Audio/Background/3oclockHorror_01.mp3 using Guid(33e6adbbcba88f340a30210d53442c76) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'e247a2e3dc0dcab28b6f68d7b79755e0') in 0.1670341 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/Audio/Background/Clock_10.mp3
+  artifactKey: Guid(064e15befb776084caa77ae3d0e5bf64) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Audio/Background/Clock_10.mp3 using Guid(064e15befb776084caa77ae3d0e5bf64) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'd758ca4c82f5b7b8ead76229b415cdb3') in 0.0758464 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/Audio/Background/Book_success.mp3
+  artifactKey: Guid(c24d2466746b8954cb8fad061e720420) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Audio/Background/Book_success.mp3 using Guid(c24d2466746b8954cb8fad061e720420) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '471e52c62b5a07806e5a42a3c049b76f') in 0.0238901 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/Left animation/AnimationWalk5Left.png
+  artifactKey: Guid(dc29fd673a4407d459363bada310c620) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/Left animation/AnimationWalk5Left.png using Guid(dc29fd673a4407d459363bada310c620) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '5419a581c0c3b9ddb8f41d55d892710e') in 0.0132453 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/Left animation/AnimationWalk6Left.png
+  artifactKey: Guid(3f751821c4425c344985bcec153ba1b3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/Left animation/AnimationWalk6Left.png using Guid(3f751821c4425c344985bcec153ba1b3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a06d2c5a382adeaf72b48d49726a097e') in 0.0137001 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Audio/Background/door-open-2_f1zclzVd.mp3
+  artifactKey: Guid(ab90edea3595ed24c803e5e6b05754c3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Audio/Background/door-open-2_f1zclzVd.mp3 using Guid(ab90edea3595ed24c803e5e6b05754c3) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '6aaf750ce2d7f7845a513a1a95eec6d8') in 0.0181249 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/Dining room/SmallTable.png
+  artifactKey: Guid(00803f354478365449f652c0efe1a032) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/Dining room/SmallTable.png using Guid(00803f354478365449f652c0efe1a032) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'd0a671d4c7939e18238236ab04d0111b') in 0.0121599 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/right animation/AnimationWalk7.png
+  artifactKey: Guid(51212352b5abc834282dac67d38c5b78) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/right animation/AnimationWalk7.png using Guid(51212352b5abc834282dac67d38c5b78) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '6afa09e64bd8fe45783ab554b8ce7506') in 0.013029 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/Garage/Table.png
+  artifactKey: Guid(6fd2ee2f063c5b54b857577fb7e01aa3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/Garage/Table.png using Guid(6fd2ee2f063c5b54b857577fb7e01aa3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3ee3493e5c2dd8ded1a393133cd8e826') in 0.0157378 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/Collection Room/Bench1.png
+  artifactKey: Guid(d9cf3d5d385eadd4a811e5d4edc055df) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/Collection Room/Bench1.png using Guid(d9cf3d5d385eadd4a811e5d4edc055df) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '11b12d0eb3309d12c61945bad8e4f6d6') in 0.0157051 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/ItemS/Crucifix/CrucifixA.asset
+  artifactKey: Guid(e44c038624dcb304ca19d44bf8ad8d01) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/ItemS/Crucifix/CrucifixA.asset using Guid(e44c038624dcb304ca19d44bf8ad8d01) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e678dec916218f2a5bd9782be4a39f65') in 0.0143064 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/Collection Room/Ladder.png
+  artifactKey: Guid(d078c7e9f69090e4d8f9abf8ee91d3cc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/Collection Room/Ladder.png using Guid(d078c7e9f69090e4d8f9abf8ee91d3cc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '4809480d274c596caf8d429109a71dc8') in 0.0165449 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/ItemS/Russle's Notes/Amulet.asset
+  artifactKey: Guid(ade9d95265c23734e8f28d0a3045294e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/ItemS/Russle's Notes/Amulet.asset using Guid(ade9d95265c23734e8f28d0a3045294e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '11f8d633b00f4f7b23745f3af371c70f') in 0.0140518 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/right animation/AnimationRun3.png
+  artifactKey: Guid(baa38e9e4f2079a4fadadd798709815e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Blind Creep Animations/right animation/AnimationRun3.png using Guid(baa38e9e4f2079a4fadadd798709815e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e4796e014a33e45757fbf054c7ccfcf4') in 0.0141803 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/Collection Room/Buffalo.png
+  artifactKey: Guid(a1fd55851f40f024691c678c3e6c17a4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/Collection Room/Buffalo.png using Guid(a1fd55851f40f024691c678c3e6c17a4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'a1c1246047ce5ae256dfe3ea4648b669') in 0.0159338 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Audio/Background/Coin_rotate.mp3
+  artifactKey: Guid(7a123b8771f9cc3499c336468315f627) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Audio/Background/Coin_rotate.mp3 using Guid(7a123b8771f9cc3499c336468315f627) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '1f6fa808222e45b57dfa89e6e6bf5961') in 0.0135845 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/ItemS/Coin Puzzle/Coin4.asset
+  artifactKey: Guid(6c7fb91a9917f0344a456a3fb10ba204) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/ItemS/Coin Puzzle/Coin4.asset using Guid(6c7fb91a9917f0344a456a3fb10ba204) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9b6e0b42a3c34edaa983ce4c349d4613') in 0.0120356 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Audio/Background/skull_rotate.mp3
+  artifactKey: Guid(2097fe22f1aa2cd4c9561bb268380436) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Audio/Background/skull_rotate.mp3 using Guid(2097fe22f1aa2cd4c9561bb268380436) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '17eeced55466f73110db86ecb3c31e7c') in 0.0157617 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/Library/BooksWhite.png
+  artifactKey: Guid(f804d663920a3554b856918a45a59b9c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/Library/BooksWhite.png using Guid(f804d663920a3554b856918a45a59b9c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2ba0185d7cd49cd24e681c39e7066d9f') in 0.0166281 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Mobilia/Skulls/Pillar3.png
+  artifactKey: Guid(2ab989223e38738409404eb7c2b0e1c3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Mobilia/Skulls/Pillar3.png using Guid(2ab989223e38738409404eb7c2b0e1c3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c69e0d29736e3eae0a7f6f1ba187fa44') in 0.0179661 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/Library/Bookshelf.png
+  artifactKey: Guid(b71a198038208d14bab0ec91a9536e32) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/Library/Bookshelf.png using Guid(b71a198038208d14bab0ec91a9536e32) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b3b13365ef26c39a006a7c1707fa0eb8') in 0.0537965 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/Kitchen/SmallPlant1.png
+  artifactKey: Guid(b7b1e01815c370d4285a1ff91884e56d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/Kitchen/SmallPlant1.png using Guid(b7b1e01815c370d4285a1ff91884e56d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'bac7ca66e78d8c396e50eedaa89ed840') in 0.0151967 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/Library/Library_Room.png
+  artifactKey: Guid(c89fa9ff382003249818b8028f4b6abf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/Library/Library_Room.png using Guid(c89fa9ff382003249818b8028f4b6abf) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'e40d2d0cffd2f9695f08da23c681496b') in 0.0162834 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Mobilia/Skulls/Pillar.png
+  artifactKey: Guid(0a725fdbb3d9b604e8300de2552a8e3a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Mobilia/Skulls/Pillar.png using Guid(0a725fdbb3d9b604e8300de2552a8e3a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3d3036a4717e1efd77a2d53b4019f90e') in 0.0186052 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Second Floor/Second Floor Left/Corner_Rooms_Left_Door.png
+  artifactKey: Guid(6eaffffef1e542241b15de296aecae51) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Second Floor/Second Floor Left/Corner_Rooms_Left_Door.png using Guid(6eaffffef1e542241b15de296aecae51) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c2af5453855595a88f667f49a5acf37b') in 0.0150819 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/First Floor/hub/Center_room_back.png
+  artifactKey: Guid(0b18b3fab9d0b42409eb1236cec2502c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/First Floor/hub/Center_room_back.png using Guid(0b18b3fab9d0b42409eb1236cec2502c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '71c33045b2ca2552f52c7ac14bc3571a') in 0.0172019 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Alpha Test/Audio/Background/Clock_11.mp3
+  artifactKey: Guid(11dc66f5fceda8d43930226271190194) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Audio/Background/Clock_11.mp3 using Guid(11dc66f5fceda8d43930226271190194) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'fb9a6c1f79dad469ae148ff6fddf4de3') in 0.0720814 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Alpha Test/Scripts/Action Scripts/UI Animations/FullyOpenJournal.cs
+  artifactKey: Guid(9d33d5b1677bf974cb1c6e872011d1c8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Action Scripts/UI Animations/FullyOpenJournal.cs using Guid(9d33d5b1677bf974cb1c6e872011d1c8) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b08f28fbc541a57afd30d4d338c6cbfe') in 0.0122571 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/scenes/Test Scenes/Old File Scenes/Depreciated/Main game/SampleScene.unity
+  artifactKey: Guid(9fc0d4010bbf28b4594072e72b8655ab) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/scenes/Test Scenes/Old File Scenes/Depreciated/Main game/SampleScene.unity using Guid(9fc0d4010bbf28b4594072e72b8655ab) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2544a18ad2d51c92c22cfaf80bcfd57c') in 0.0128387 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/scenes/Test Scenes/Old File Scenes/Depreciated/Noah/New Scene.unity
+  artifactKey: Guid(f3ff4d90e54c4eb4098ad4e140bb8869) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/scenes/Test Scenes/Old File Scenes/Depreciated/Noah/New Scene.unity using Guid(f3ff4d90e54c4eb4098ad4e140bb8869) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b9e8b99fbfd04d59f8f430d116f1a51f') in 0.0148897 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Inventory/Items/PicBack.png
+  artifactKey: Guid(fcb572d14141a494ebf7c64f7450de89) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Inventory/Items/PicBack.png using Guid(fcb572d14141a494ebf7c64f7450de89) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c30906a415b44b05d881878b7f23ba31') in 0.014367 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Alpha Test/scenes/Test Scenes/Old File Scenes/Depreciated/Main game/Main Menu.unity
+  artifactKey: Guid(6e7a56608d3f4f5439dfc96630ce12c3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/scenes/Test Scenes/Old File Scenes/Depreciated/Main game/Main Menu.unity using Guid(6e7a56608d3f4f5439dfc96630ce12c3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'c77c50293e6bf119398206cfdb0f73fc') in 0.0114182 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/ItemS/Russle's Notes/Key.asset
+  artifactKey: Guid(fb520a66c35a1af4db2b23e67ea90306) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/ItemS/Russle's Notes/Key.asset using Guid(fb520a66c35a1af4db2b23e67ea90306) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'fc4e6e06a5bdb8d53d82f98780d0f13a') in 0.0154716 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/Anxiety/LittleEye/frame_4_delay-0.1s.gif
+  artifactKey: Guid(ce70893193298a74287ecbe9d6702869) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/Anxiety/LittleEye/frame_4_delay-0.1s.gif using Guid(ce70893193298a74287ecbe9d6702869) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '29e946cb17ccd570b07fdf829eac1dd4') in 0.0135226 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Alpha Test/Audio/Background/Clock_12.mp3
+  artifactKey: Guid(c0cf2a5d098b27d468de416b38bb0d0e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Audio/Background/Clock_12.mp3 using Guid(c0cf2a5d098b27d468de416b38bb0d0e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'c114f287b4f68e79e92ec04317269847') in 0.0858306 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Alpha Test/scenes/Test Scenes/Old File Scenes/Depreciated/Main game/SampleSceneSettings.lighting
+  artifactKey: Guid(ffb133a55c3b8e34094e228e84e1585f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/scenes/Test Scenes/Old File Scenes/Depreciated/Main game/SampleSceneSettings.lighting using Guid(ffb133a55c3b8e34094e228e84e1585f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter)LightingSettings: switching bake backend from 2 to 1.
+ -> (artifact id: 'f76580d4ff2f2a1dea64dbfd69981274') in 0.0310844 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Inventory/Items/Catacombs.png
+  artifactKey: Guid(47578c9b4e1390e4897880b12374cab3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Inventory/Items/Catacombs.png using Guid(47578c9b4e1390e4897880b12374cab3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '50a84eb8f482c3e27f2c996a27b6edd2') in 0.0170208 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Game Over Screen/Ending Assets/Lamp.png
+  artifactKey: Guid(e585f9ea6d509cd4eae5f18147585514) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Game Over Screen/Ending Assets/Lamp.png using Guid(e585f9ea6d509cd4eae5f18147585514) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '736ea53efceecb088f8514d6ab7ef634') in 0.0173892 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000037 seconds.
+  path: Assets/Alpha Test/Scripts/Inv2/ItemS/Russle's Notes/Note 4.asset
+  artifactKey: Guid(c39545ae84ca71c489bba3de6ba67d60) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/Inv2/ItemS/Russle's Notes/Note 4.asset using Guid(c39545ae84ca71c489bba3de6ba67d60) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '92e9638edd2a9ac7e51f05e0a1778c2c') in 0.0130659 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 7
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/DarkSkin/images/gridPivotSelect-03.png
+  artifactKey: Guid(0758c9e42111d4aec99694c875e9badc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/DarkSkin/images/gridPivotSelect-03.png using Guid(0758c9e42111d4aec99694c875e9badc) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'b28c06ee4d79f755278789c5f8f07459') in 0.0148192 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/infoButton@1x.png
+  artifactKey: Guid(efb7b60811b9a4ec7b92ecfcaa9bcd0d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Editor/EditorAssets/LightSkin/infoButton@1x.png using Guid(efb7b60811b9a4ec7b92ecfcaa9bcd0d) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '1e24be1d34e475ad3e6e47978466f77d') in 0.0163415 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/Containers/Container3.png
+  artifactKey: Guid(38141b3a87c4227409b22249543e610a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Room Assets/Containers/Container3.png using Guid(38141b3a87c4227409b22249543e610a) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '929f007e54333885139a54e38c6dd7a4') in 0.0167914 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Lock/pad_lock_Self.png
+  artifactKey: Guid(098753e00c409a744859baed4cf2b0b1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Lock/pad_lock_Self.png using Guid(098753e00c409a744859baed4cf2b0b1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'fc1b48d4ba335e4d4ff839c65e0007d9') in 0.0139633 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Lock/dial_II.png
+  artifactKey: Guid(6f60d2eb41c187a4d95e7cc6f8598a9e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/Lock/dial_II.png using Guid(6f60d2eb41c187a4d95e7cc6f8598a9e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '85118f31fe116c2baad90fb4235a92e0') in 0.0143935 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Alpha Test/scenes/Test Scenes/Statues Puzzle/Statue Puzzle.unity
+  artifactKey: Guid(736c6b69920c1734d9e84b3fcc09e9df) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/scenes/Test Scenes/Statues Puzzle/Statue Puzzle.unity using Guid(736c6b69920c1734d9e84b3fcc09e9df) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '0ec00c2c3ece256aa72ce8a7203d2700') in 0.0110297 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/AstarPathfindingProject/Core/Misc/NodeLink.cs
+  artifactKey: Guid(ca327ce4e754a4597a70fb963758f8bd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Core/Misc/NodeLink.cs using Guid(ca327ce4e754a4597a70fb963758f8bd) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '507efdc4be9b5f5ba8ed928fe338daff') in 0.0094448 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/UI/MatchesUI.png
+  artifactKey: Guid(29227b04faa372349aae53dbdccb127f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/UI/MatchesUI.png using Guid(29227b04faa372349aae53dbdccb127f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '8b9668fc7890e2aa37ee1290d4620b6b') in 0.0603046 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/LeanTween/Examples/Scripts/PathSplines.cs
+  artifactKey: Guid(977572f634b15c4479b0177be3558ab3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/LeanTween/Examples/Scripts/PathSplines.cs using Guid(977572f634b15c4479b0177be3558ab3) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '3b426c444667bf14446df3fa6c2802e7') in 0.0127062 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/AstarPathfindingProject/Generators/Utilities/BBTree.cs
+  artifactKey: Guid(3a20480c673fd40a5bd2a4cc2206dbc4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Generators/Utilities/BBTree.cs using Guid(3a20480c673fd40a5bd2a4cc2206dbc4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '9f6a3c31ec7536c17ebedd7fb508c9e6') in 0.0127301 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/AstarPathfindingProject/Core/Misc/PathReturnQueue.cs
+  artifactKey: Guid(70ca370ae38794366be2fa32880f362e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/AstarPathfindingProject/Core/Misc/PathReturnQueue.cs using Guid(70ca370ae38794366be2fa32880f362e) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '77da930a443c9fe22c436a2480437677') in 0.0133157 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Scripts/FSM/States/transferState.cs
+  artifactKey: Guid(996f603144562f242931bda8b69a38bb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Scripts/FSM/States/transferState.cs using Guid(996f603144562f242931bda8b69a38bb) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '137de3637d9ea7224ed505263b3bd020') in 0.0128744 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/LeanTween/Documentation/classes/LTBezierPath.html
+  artifactKey: Guid(f7b721e4275c14b53a73241b9d0b256f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/LeanTween/Documentation/classes/LTBezierPath.html using Guid(f7b721e4275c14b53a73241b9d0b256f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '21e52e6f3b568cf6b00c99eee4621941') in 0.0124378 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Animations/CandleFlame/Candle.controller
+  artifactKey: Guid(2ff75cdcafbdda14c91721d5b43148b1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Alpha Test/Sprites/Animations/CandleFlame/Candle.controller using Guid(2ff75cdcafbdda14c91721d5b43148b1) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '93bf8f3958eadb8ad6d50e75fc5c3e57') in 0.0135979 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 4
+
+Editor requested this worker to shutdown with reason: Scaling down because of idle timeout
+AssetImportWorker is now disconnected from the server
+Process exiting
+Exiting without the bug reporter. Application will terminate with return code 0

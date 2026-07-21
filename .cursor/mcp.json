@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "godot": {
+      "command": "python",
+      "args": [
+        "D:/3AM Godot/godot_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1",
+        "GODOT_PROJECT_PATH": "D:/3AM Godot/3oCH"
+      }
+    }
+  }
+}

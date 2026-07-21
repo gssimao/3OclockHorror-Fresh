@@ -1,0 +1,404 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.3/respin/6000.3.5f1-a1ec4b2f2d19' branch; Version is '6000.3.5f2 (3fa8bc678cb0) revision 4171964'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-gsall" at "2026-07-21T04:02:45.3153734Z"
+OS: 'Windows 11  (10.0.26200) Professional' Language: 'en' Physical Memory: 32604 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-07-21T04:02:45Z
+
+COMMAND LINE ARGUMENTS:
+D:\Unity\6000.3.5f2\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker9
+-projectPath
+D:/3OclockHorror-Fresh/3OclockHorror
+-logFile
+Logs/AssetImportWorker9.log
+-srvPort
+61967
+-licensingIpc
+LicenseClient-gsall
+-job-worker-count
+11
+-background-job-worker-count
+8
+-gc-helper-count
+1
+-name
+AssetImport
+Successfully changed project path to: D:/3OclockHorror-Fresh/3OclockHorror
+D:/3OclockHorror-Fresh/3OclockHorror
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+Player connection [19424]  Target information:
+
+Player connection [19424]  * "[IP] 192.168.40.95 [Port] 0 [Flags] 2 [Guid] 2430232683 [EditorId] 2430232683 [Version] 1048832 [Id] WindowsEditor(7,Night_Runner) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [19424]  * "[IP] 172.24.240.1 [Port] 0 [Flags] 2 [Guid] 2430232683 [EditorId] 2430232683 [Version] 1048832 [Id] WindowsEditor(7,Night_Runner) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [19424] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [19424] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 11
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 0.79 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.3.5f2 (3fa8bc678cb0)
+[Subsystems] Discovering subsystems at path D:/Unity/6000.3.5f2/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/3OclockHorror-Fresh/3OclockHorror/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon RX 6800 XT (ID=0x73bf)
+    Vendor:   ATI
+    VRAM:     16337 MB
+    Driver:   32.0.21043.19003
+Initialize mono
+Mono path[0] = 'D:/Unity/6000.3.5f2/Editor/Data/Managed'
+Mono path[1] = 'D:/Unity/6000.3.5f2/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/Unity/6000.3.5f2/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56584
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: D:/Unity/6000.3.5f2/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.17.4+4293ba1
+  Session Id:              f0f840ef7f264ef4a7c00ae6cdc22039
+  Correlation Id:          b1122c5eee2198276f8443886dd5447a
+  External correlation Id: 4175176409127870726
+  Machine Id:              6VQ0Zy7mP5uFuc4RRGNCqYAxk2E=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-gsall" (connect: 0.00s, validation: 0.00s, handshake: 0.72s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-gsall-notifications" at "2026-07-21T04:02:46.0360441Z"
+[Licensing::Module] Licensing Background thread has ended after 0.72s
+[Licensing::Module] Licensing is initialized (took 0.12s).
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-QPZG-N76Q-PEPA-9ZU8-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 1374476740956-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Register platform support module: D:/Unity/6000.3.5f2/Editor/Data/PlaybackEngines/MetroSupport/UnityEditor.UWP.Extensions.dll
+Registered in 0.132030 seconds.
+- Loaded All Assemblies, in  0.430 seconds
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.302 seconds
+Domain Reload Profiling: 731ms
+	BeginReloadAssembly (106ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (28ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (161ms)
+	LoadAllAssembliesAndSetupDomain (125ms)
+		LoadAssemblies (105ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (122ms)
+			TypeCache.Refresh (121ms)
+				TypeCache.ScanAssembly (111ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (302ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (269ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (38ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (61ms)
+			ProcessInitializeOnLoadAttributes (110ms)
+			ProcessInitializeOnLoadMethodAttributes (57ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+========================================================================
+Worker process is ready to serve import requests
+Import Worker Mode flag is 0x00
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-QPZG-N76Q-PEPA-9ZU8-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 1374476740956-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+- Loaded All Assemblies, in  0.543 seconds
+Refreshing native plugins compatible for Editor in 0.38 ms, found 2 plugins.
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.589 seconds
+Domain Reload Profiling: 1132ms
+	BeginReloadAssembly (149ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (5ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (24ms)
+	RebuildCommonClasses (28ms)
+	RebuildNativeTypeToScriptingClass (10ms)
+	initialDomainReloadingComplete (25ms)
+	LoadAllAssembliesAndSetupDomain (331ms)
+		LoadAssemblies (248ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (166ms)
+			TypeCache.Refresh (112ms)
+				TypeCache.ScanAssembly (101ms)
+			BuildScriptInfoCaches (41ms)
+			ResolveRequiredComponents (9ms)
+	FinalizeReload (589ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (487ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (1ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (97ms)
+			ProcessInitializeOnLoadAttributes (293ms)
+			ProcessInitializeOnLoadMethodAttributes (91ms)
+			AfterProcessingInitializeOnLoad (1ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (5ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Refreshing native plugins compatible for Editor in 0.55 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 29 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5623 unused Assets / (5.8 MB). Loaded Objects now: 6450.
+Memory consumption went from 156.0 MB to 150.1 MB.
+Total: 6.186300 ms (FindLiveObjects: 0.431100 ms CreateObjectMapping: 0.378000 ms MarkObjects: 3.785500 ms  DeleteObjects: 1.590900 ms)
+
+========================================================================
+Received Import Request.
+  Time since last request: 208698.871418 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Bot_bedroom2.png
+  artifactKey: Guid(9037d914a0b2f3f46806a1fcb321d056) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Not used/Bot_bedroom2.png using Guid(9037d914a0b2f3f46806a1fcb321d056) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '61676fbcb30932e38fc92ee910330be2') in 0.0815716 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Stairs.png
+  artifactKey: Guid(585588c47451bc746bf05510af86713a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Not used/Stairs.png using Guid(585588c47451bc746bf05510af86713a) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'e049f62e41e27e442815c4bf4871bc47') in 0.0135263 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Mirror_Room_Trees_Behind_window.png
+  artifactKey: Guid(dbfe205cec463eb488c19fba2963611d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Not used/Mirror_Room_Trees_Behind_window.png using Guid(dbfe205cec463eb488c19fba2963611d) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'fe09e9130d9a9af3b36b88ed7cff62db') in 0.0138142 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Kitchen_front.png
+  artifactKey: Guid(eaa9aca198eeff04db54437c7c96e38d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Not used/Kitchen_front.png using Guid(eaa9aca198eeff04db54437c7c96e38d) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '38674e57e815b9ee2a0782420e026c37') in 0.0120927 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Top_Bedroom_front.png
+  artifactKey: Guid(6d79a772478bfd747a80be418d757de7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Not used/Top_Bedroom_front.png using Guid(6d79a772478bfd747a80be418d757de7) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '070c81d4a16208635547e66c5167388b') in 0.0141596 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Hallway 1.png
+  artifactKey: Guid(2cb3c7b89de10b34b8e53a02892397dc) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Not used/Hallway 1.png using Guid(2cb3c7b89de10b34b8e53a02892397dc) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'e8faa0c8385eace04a2fa1f2dfe8581b') in 0.0145075 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Alpha Test/Sprites/Not used/Closet.png
+  artifactKey: Guid(19c198c78bb75984e8a26e12d3a17b8e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Not used/Closet.png using Guid(19c198c78bb75984e8a26e12d3a17b8e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'bec197f88d98e54103f9d3a4086c1775') in 0.0146774 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 3.693974 seconds.
+  path: Assets/Alpha Test/Sprites/Puzzle Amulet/Hunter1.png
+  artifactKey: Guid(30719e8cee29f914aba142e9be8fd41e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Puzzle Amulet/Hunter1.png using Guid(30719e8cee29f914aba142e9be8fd41e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'd1ce7589d1b60e0c0c666c801cffcd0f') in 0.0235373 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Alpha Test/Sprites/Puzzle Amulet/Watcher1.png
+  artifactKey: Guid(eeda2f47dd378684984c97ea3b44c7e5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Puzzle Amulet/Watcher1.png using Guid(eeda2f47dd378684984c97ea3b44c7e5) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '48f096831f2e561be1a5254d35897e5d') in 0.0123317 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Alpha Test/Sprites/Puzzle Amulet/Watcher2.png
+  artifactKey: Guid(80f93de9f110efa40b6f80b157b7aaed) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Puzzle Amulet/Watcher2.png using Guid(80f93de9f110efa40b6f80b157b7aaed) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'fcdb1b9848a56e5cb84e3f6eb3977d9d') in 0.0168782 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 2.008194 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/DeadGuyWhite2.png
+  artifactKey: Guid(44b7f01505719c047bdae5dae7f737b7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Room Assets/DeadGuyWhite2.png using Guid(44b7f01505719c047bdae5dae7f737b7) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '020a58243d3468b75bc9a7f285de9eef') in 0.0190589 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Alpha Test/Sprites/Room Assets/LeftTree.prefab
+  artifactKey: Guid(47e66263b12cda548b1dc78a8654d433) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/Room Assets/LeftTree.prefab using Guid(47e66263b12cda548b1dc78a8654d433) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'afe9dbebeb58b2295bab715a15df1a24') in 0.2704763 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 15
+
+========================================================================
+Received Import Request.
+  Time since last request: 3.091645 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Cursor_32x32.png
+  artifactKey: Guid(4e5e6cf582c49ec40aa8bddd04469675) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/UI/Cursor_32x32.png using Guid(4e5e6cf582c49ec40aa8bddd04469675) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '6153b91b939ce56f36c054971486c991') in 0.012648 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Alpha Test/Sprites/UI/unknown (2).png
+  artifactKey: Guid(197817f834fdf2e43a8b2d8370d62d91) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/UI/unknown (2).png using Guid(197817f834fdf2e43a8b2d8370d62d91) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '221188945ebabfd8664024b16a0411c6') in 0.0143727 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/Alpha Test/Sprites/UI/MouseGlow.png
+  artifactKey: Guid(c679d5852ca96c7488f433b3f7c56f2c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/UI/MouseGlow.png using Guid(c679d5852ca96c7488f433b3f7c56f2c) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'ff2b130f952c95d0cbd1ba4ae9ec7605') in 0.0156438 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 10.962223 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Ending/StoneInHandV2.png
+  artifactKey: Guid(db1b25d3cb829c44db5d24192783c0a3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/UI/Ending/StoneInHandV2.png using Guid(db1b25d3cb829c44db5d24192783c0a3) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'b1098d0f06c865dcd31fdd38e61d1d89') in 0.0231209 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 7.815998 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Game Over Screen/Main Menu.png
+  artifactKey: Guid(1599805be497f0d46b327b927d3cc02c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/UI/Game Over Screen/Main Menu.png using Guid(1599805be497f0d46b327b927d3cc02c) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'fb2b6c68fda3de211438b98df7bf5976') in 0.0349843 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 10.960004 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Lock/dial_IV.png
+  artifactKey: Guid(3f5076c2b9ee04948a30655a868ecdd7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/UI/Lock/dial_IV.png using Guid(3f5076c2b9ee04948a30655a868ecdd7) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '2aeb571db3cea0003fe1ea4d10a65b69') in 0.0185846 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Lock/pad_lock_Body_Self.png
+  artifactKey: Guid(e1cfb28a04827454eb66b6e42951759d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/UI/Lock/pad_lock_Body_Self.png using Guid(e1cfb28a04827454eb66b6e42951759d) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '8ee7caf5582a1efcdef486e1219e7364') in 0.0144137 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 3.046502 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Main Menu Assets/LeaveGameButton.png
+  artifactKey: Guid(52a0e6d6e362aa74282582378176ed74) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/UI/Main Menu Assets/LeaveGameButton.png using Guid(52a0e6d6e362aa74282582378176ed74) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '70ecc38d045b641bb5f4ec19069bcb72') in 0.0231855 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Alpha Test/Sprites/UI/Main Menu Assets/LightWaveMaterial.mat
+  artifactKey: Guid(1694c0eff3ca10840b1aff7b6bb6462e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Alpha Test/Sprites/UI/Main Menu Assets/LightWaveMaterial.mat using Guid(1694c0eff3ca10840b1aff7b6bb6462e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'c9a5280a32c53265490ca35dab13b111') in 0.1460763 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+

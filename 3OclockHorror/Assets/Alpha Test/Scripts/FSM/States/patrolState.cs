@@ -44,7 +44,7 @@ public class patrolState : abstractFSMState
         {
             executor.pTime += Time.deltaTime;
             bool cnt = executor.move(speed);
-            if (!cnt && executor.rb.velocity.magnitude < 0.1 )
+            if (!cnt && executor.rb.linearVelocity.magnitude < 0.1 )
             {
                 fsm.enterState(FSMStateType.IDLE);
             }
