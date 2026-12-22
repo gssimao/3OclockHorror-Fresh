@@ -1,0 +1,897 @@
+[
+  {
+    "scene": "End_Scene_Alpha.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/End_Scene_Alpha.unity",
+    "go_name": "GameOverMessage3",
+    "go_id": "272000042",
+    "comp_id": "272000044",
+    "nameID": "GameOverMessage3",
+    "messages": [
+      "I need time to gather my thoughts, I\\u2019ll try again another time. "
+    ],
+    "instaPlay": true,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "End_Scene_Alpha.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/End_Scene_Alpha.unity",
+    "go_name": "GameOverMessage4",
+    "go_id": "1141131072",
+    "comp_id": "1141131073",
+    "nameID": "GameOverMessage4",
+    "messages": [
+      "I do not think in my right mind the order of events were right, I shall stop and try again later."
+    ],
+    "instaPlay": true,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "End_Scene_Alpha.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/End_Scene_Alpha.unity",
+    "go_name": "GameOverMessage1",
+    "go_id": "1404342639",
+    "comp_id": "1404342641",
+    "nameID": "GameOverMessage1",
+    "messages": [
+      "I have failed again trying to remember that night."
+    ],
+    "instaPlay": true,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "End_Scene_Alpha.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/End_Scene_Alpha.unity",
+    "go_name": "GameOverMessage2",
+    "go_id": "1991448117",
+    "comp_id": "1991448119",
+    "nameID": "GameOverMessage2",
+    "messages": [
+      "With my forgetfulness I am doomed to not know what happened. "
+    ],
+    "instaPlay": true,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "Ending.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/Ending.unity",
+    "go_name": "Ending 1 message",
+    "go_id": "488429146",
+    "comp_id": "488429148",
+    "nameID": "Ending Message1",
+    "messages": [
+      "Greed, an excessive desire to acquire or possess more than one needs or deserves. There are things out there that can turn even the most upstanding individuals into abominations. I  found the heirloom and made it my own. '",
+      "Though it was selfish of me, I found it and it is mine. There is little reason for it to collect dust in that accursed place when it could be lining my pockets with riches.",
+      "Father, you left me and mother to fend for ourselves. I value mothers life and my own. I know you would understand.. .",
+      "Just being in that place eats away at my sanity. \\nThere was something there, I don\\u2019t know what it is, but walking those halls felt as though something was pulling at me, something else\\u2026 something  malicious.\"",
+      "Even after all this time, even when I completely remember what I did, I feel as if there are pieces of my memory that are missing."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "Ending.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/Ending.unity",
+    "go_name": "Ending 3 message",
+    "go_id": "1112161006",
+    "comp_id": "1112161008",
+    "nameID": "Ending Message3",
+    "messages": [
+      "I solved the mystery of the house and the curse of the family heirloom. The necklace was cursed by this place and lured Russell to protect it.",
+      "I can\\u2019t help but wonder how everything would have been if  I came sooner. Maybe my father would have been alive, maybe this curse would have been lifted.\"",
+      "I do not know how many died trapped in this place, but I do not wish to be one of them.. '",
+      "This final message is to my father. I miss you, and I hope that whatever is left of you is no longer cursed to be in the mansion. Rest in peace father.",
+      "For those reading my notes and contemplating the idea of entering the mansion, know that I found the heirloom and destroyed it. There is no purpose to return to the house anymore.",
+      "Elliott B. Wright"
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "Ending.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/Ending.unity",
+    "go_name": "Ending 2 message",
+    "go_id": "1785115505",
+    "comp_id": "1785115507",
+    "nameID": "Ending Message2",
+    "messages": [
+      "Father, I am sorry I was not able to see it before. The truth was here all along, and I was blind to it.",
+      "I am blessed to spend the rest of my days here in this mansion with all of you. Until the One comes to rest our eyes in the darkness I will serve him. Forever.'",
+      "Fall into darkness the eyes of those who see cannot behold through the veil of immortality'",
+      "it is not for the weak of heart it is not for the sane but I allowed myself be'",
+      "and I was blessed with new eyes I shall not be what I once was I shall be a servant of the one'"
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "Ending.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/Ending.unity",
+    "go_name": "Start Message",
+    "go_id": "2100281980",
+    "comp_id": "2100281982",
+    "nameID": "Ending Start Message",
+    "messages": [
+      "Today I rest with the knowledge of what happened that night."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "1 am",
+    "go_id": "54620865",
+    "comp_id": "54620867",
+    "nameID": "1am",
+    "messages": [
+      "It was 1 A.M when I started feeling sick. I can feel it even now just writing about it.",
+      "My hands are shaking and I know now the lurking horror is coming to greet me in 2 hours."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "7 pm",
+    "go_id": "106332406",
+    "comp_id": "106332408",
+    "nameID": "7pm",
+    "messages": [
+      "At 7 PM I could feel the winter creep in my bones. ",
+      "But that was not all, there was someone in the house with me. I could hear him breathing."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message CoinPuzzle Intro",
+    "go_id": "221214894",
+    "comp_id": "221214896",
+    "nameID": "coinPuzzle into",
+    "messages": [
+      "At the second floor, there was an interesting table with a box and magnet that required 4 unique coins to spin it, but the coins were missing.",
+      "I do not fully remember how I solved that puzzle box, however I know that inside I was repaid with a few pieces of an old ladder that I used later. '"
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Low sanity",
+    "go_id": "291282374",
+    "comp_id": "291282376",
+    "nameID": "LowSanity",
+    "messages": [
+      "I feel numb with the amount of pain I\\u2019m experiencing. My head is on fire and this indescribable sharp pain in my head grows at every minute it passes. I wish I could rip it out of my head.\""
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message intro No Photo",
+    "go_id": "341985074",
+    "comp_id": "341985076",
+    "nameID": "photoPuzzleIntro",
+    "messages": [
+      "I found a photo frame with a missing collection of 6 total photos and only 2 in place. The other photos were hidden in the first floor inside old cabinets and drawers.",
+      "I do not remember where..."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "BCMessage1",
+    "go_id": "510300704",
+    "comp_id": "510300706",
+    "nameID": "BCMessage1",
+    "messages": [
+      "I never should have come here, I miss my family even though they are dead."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "1 am No pocketWatch",
+    "go_id": "520174443",
+    "comp_id": "520174445",
+    "nameID": "3am",
+    "messages": [
+      "I started feeling sick, I can feel it even now remembering that night. My hands are shaking and I know now the lurking horror is coming to greet me soon. '",
+      "I wish I had my pocket watch with me, I just needed to fix the gears in one of those benches."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "10pm",
+    "go_id": "548672955",
+    "comp_id": "548672957",
+    "nameID": "10pm",
+    "messages": [
+      "It was 10 P.M and time was passing by fast.",
+      "At this point I was hastily losing track of time, and I was naive enough to think it could not get worse than what already was.\\r\""
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "WatcherMessages3",
+    "go_id": "677355189",
+    "comp_id": "677355191",
+    "nameID": "WatcherMessage3",
+    "messages": [
+      "Do you like my paintings? I did them myself."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Esc Menu Leave message",
+    "go_id": "693882809",
+    "comp_id": "693882810",
+    "nameID": "Esc Menu Leave",
+    "messages": [
+      "\"It is useless my son, you can''t leave now.\""
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message intro No Photo",
+    "go_id": "706347106",
+    "comp_id": "706347108",
+    "nameID": "photoPuzzleIntro",
+    "messages": [
+      "I found a photo frame with a missing collection of 6 total photos and only 2 in place. The other photos were hidden in the first floor inside old cabinets and drawers.",
+      "I do not remember where..."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message Redbook Intro",
+    "go_id": "714070850",
+    "comp_id": "714070852",
+    "nameID": "RedBookIntro",
+    "messages": [
+      "There was a blasphemous red book in the basement, full of rituals and symbols. I wish I never had touched that thing, but it was the only way to find more answers about my father.  '",
+      "I remember his fate was written on the second page\\u2026 My father\\u2019s fate.\"",
+      "If I wanted to know more about what happened I would have to open the basement door and investigate further."
+    ],
+    "instaPlay": true,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "RedBook Progression Message",
+    "go_id": "726575269",
+    "comp_id": "726575271",
+    "nameID": "RedBookProgressionMessage",
+    "messages": [
+      "It was written on the second page\\u2026 My father\\u2019s fate.",
+      "A part of me wanted to believe he was still alive, however that did not matter, if I wanted to know more about what happened I would have to open the basement door and investigate further."
+    ],
+    "instaPlay": true,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "3 am",
+    "go_id": "732806616",
+    "comp_id": "732806618",
+    "nameID": "3am",
+    "messages": [
+      "I could not see the answers. My mind is accursed, and It comes for me.",
+      "Open my eyes"
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "6 pm",
+    "go_id": "741651434",
+    "comp_id": "741651436",
+    "nameID": "6pm",
+    "messages": [
+      "Time passed fast and it was 6 PM already. ",
+      "I was always paying close attention to my pocket watch to keep track of time. I also kept notes on what I was carrying, so I would not forget."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message FinishPuzzle",
+    "go_id": "746375178",
+    "comp_id": "746375181",
+    "nameID": "FinishPuzzle",
+    "messages": [
+      "It was done. I heard a sound coming from the first floor as if the old furniture squealed and moved. I went to check right away."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Complete Ending Message",
+    "go_id": "874247099",
+    "comp_id": "874247101",
+    "nameID": "CompleteEnding",
+    "messages": [
+      "Father, I have succeeded. With your help, I was able to finally solve the mystery behind the home and the curse of the family heirloom.",
+      "The gem and the diamond were cursed by this place and Russel was the first to be afflicted by the curse.",
+      "This place has taken many unfortunate souls, but now that I have destroyed the source of the curse, maybe these poor souls can be finally laid to rest."
+    ],
+    "instaPlay": true,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Mid sanity",
+    "go_id": "955163003",
+    "comp_id": "955163005",
+    "nameID": "Mid Sanity",
+    "messages": [
+      "I started to feel an uncomfortable pressure in my head, and a slight dizziness. At the time it was nothing major and I could continue on."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Reminder",
+    "go_id": "977026358",
+    "comp_id": "977026360",
+    "nameID": "?",
+    "messages": [
+      "The box required 4 unique coins.",
+      "They were distributed to the rooms in the hallway."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message CoinHint",
+    "go_id": "1006646544",
+    "comp_id": "1006646546",
+    "nameID": "CoinHint",
+    "messages": [
+      "Since the stairs to the third floor collapsed, I needed to be creative to go up. I saw that someone had already made their way up with a ladder, but that one also collapsed.",
+      "With 2 pieces of broken ladder I knew how to mend a full one. That way I could use it to climb to the third floor."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": false,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message intro With Photo",
+    "go_id": "1007381349",
+    "comp_id": "1007381351",
+    "nameID": "photoPuzzleIntro",
+    "messages": [
+      "I found a photo frame with a missing collection of photos. I was lucky to find a few wandering inside the house, but there were some missing.",
+      "I found the other photos hidden on the first floor inside old cabinets and drawers."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Mesage Redbook hint locked Door",
+    "go_id": "1017507630",
+    "comp_id": "1017507632",
+    "nameID": "RedBookHint",
+    "messages": [
+      "There was a connection with the book and door and the symbols around the house was the answer, but that was not all.",
+      "It seems that someone had locked the door and the key looked similar to a crucifix. I knew I would find it somewhere upstairs."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "WatcherMessages1",
+    "go_id": "1024424822",
+    "comp_id": "1024424824",
+    "nameID": "WatcherMessage1",
+    "messages": [
+      "I did not believe it at first, and I regret it father. Forgive me.\\r"
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message All Photo Found",
+    "go_id": "1121016203",
+    "comp_id": "1121016205",
+    "nameID": "photoPuzzleIntro",
+    "messages": [
+      "After checking the missing collection of photos with the photos I had from the mansion I noticed 4 roman numerals that were written in the photos.",
+      "It did not seem important to me at the time, but I have come to use them later."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message Padlock Hint",
+    "go_id": "1124756098",
+    "comp_id": "1124756100",
+    "nameID": "PadlockHint",
+    "messages": [
+      "It was like someone was trying to keep me out of certain rooms. ",
+      "My way to the second floor hallway was locked, however there was an old padlock with roman numerals that had caught my attention"
+    ],
+    "instaPlay": true,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "'Message Enter Statue room '",
+    "go_id": "1126787577",
+    "comp_id": "1126787580",
+    "nameID": "StatueRoomEnterMessage",
+    "messages": [
+      "I found myself in a room that could only be described as the work of an overly protective mad man. I knew by solving these riddles I would have access to the diamond\\r.\""
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "midnight",
+    "go_id": "1332671112",
+    "comp_id": "1332671114",
+    "nameID": "midnight",
+    "messages": [
+      "It was at midnight, yes I remember starting to hear the unsettling sounds of bear traps being set around the mansion.",
+      "I was clearly not invited to be here ,but I never expected to be hunted like an animal.",
+      "If that wasn't enough, my pocket watch decided to break while winding. It was an easy fix, I just had to realign the gears inside it and MEND it together."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Mesage No Diamond final message",
+    "go_id": "1394701796",
+    "comp_id": "1394701798",
+    "nameID": "No Diamond Final",
+    "messages": [
+      "We have been waiting for you my son. We were the ones who gave you hints, we have been watching your progress, and you deserve your reward.",
+      "Only those who are worthy can be in this room. Those who want to join the eyes of the One. '",
+      "There was never an heirloom to be found, the true power lies here. Now, come my son and rest, with your family.'"
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "BCMessage2",
+    "go_id": "1410045805",
+    "comp_id": "1410045807",
+    "nameID": "BCMessage2",
+    "messages": [
+      "I have no use of my eyes anymore, I live inside my head dreaming of them all the time."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message All Photo Found",
+    "go_id": "1466504770",
+    "comp_id": "1466504772",
+    "nameID": "photoPuzzleIntro",
+    "messages": [
+      "After checking the missing collection of photos with the photos I had from the mansion I noticed 4 roman numerals that were written in the photos.",
+      "It did not seem important to me at the time, but I have come to use them later."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Mid low sanity",
+    "go_id": "1533905721",
+    "comp_id": "1533905723",
+    "nameID": "MidLowSanity",
+    "messages": [
+      "I feel sick at every step I take, it is as if  there is something crawling inside my skull moving and going about, eating me from the inside."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "WatcherMessages2",
+    "go_id": "1607796198",
+    "comp_id": "1607796200",
+    "nameID": "WatcherMessage2",
+    "messages": [
+      "I was blind to the truth, but now it does not matter. Because I have 3 eyes and a new face with a smile to contemplate every day.\\r\""
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "With  Diamond Final message",
+    "go_id": "1641868840",
+    "comp_id": "1641868842",
+    "nameID": "With  Diamond Final",
+    "messages": [
+      "This horror is beyond my knowledge and I do not wish to understand it. But if there is one thing I know, the greed of my family would not change. '",
+      "I know the reason why all of you are here.",
+      "You are here for the diamond, so enjoy your new life as you fight for the thing you came to steal.",
+      "I need it no longer."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "5 pm",
+    "go_id": "1657187579",
+    "comp_id": "1657187581",
+    "nameID": "5pm",
+    "messages": [
+      "I arrived at 5 PM in the mansion and I was in the main lobby, the dining room was to the right and the library was to the left."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Trying to leave Father Message",
+    "go_id": "1666583267",
+    "comp_id": "1666583269",
+    "nameID": "RedBookHint",
+    "messages": [
+      "\"Where do you think you''re going my son...",
+      "...you can not leave now.",
+      "Come closer."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Test",
+    "go_id": "1672509648",
+    "comp_id": "1672509650",
+    "nameID": "test",
+    "messages": [
+      "test 1",
+      "test 2"
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "BCMessage3",
+    "go_id": "1745617946",
+    "comp_id": "1745617948",
+    "nameID": "BCMessage3",
+    "messages": [
+      "I see the moon and the moon sees me,",
+      "The moon sees somebody I want to see.",
+      "God bless the moon and God bless me,",
+      "And God bless that somebody I want to see."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Diamond Ending message",
+    "go_id": "1783223993",
+    "comp_id": "1783223995",
+    "nameID": "DiamondEnding",
+    "messages": [
+      "Greed, an excessive desire to acquire or possess more than one needs or deserves. There are things out there that can turn even the most upstanding individuals into abominations. I had found the heirloom and made it my own. '",
+      "Though it was selfish of me, I had found it and now it is mine. There is little reason for it to collect dust in this accursed place when it could be lining my pockets with riches.",
+      "Father, you had left me and mother to fend for ourselves. I value my life and the life of my mother. I know you would understand.. '",
+      "Just being in that place saps away at my sanity. \\r\\nThere is something here, I don\\u2019t know what it is, but walking around those halls It felt as though something was pulling at me, something else\\u2026 something more malicious.\\r\\n\""
+    ],
+    "instaPlay": true,
+    "playOnlyOnce": true,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "2 am No pocketWatch",
+    "go_id": "1816535762",
+    "comp_id": "1816535764",
+    "nameID": "3am",
+    "messages": [
+      "I felt a deep pain inside my eye socket. I swear the pain is still present, I feel it stinging inside my head."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "8 pm",
+    "go_id": "1933118566",
+    "comp_id": "1933118568",
+    "nameID": "8pm",
+    "messages": [
+      "After wandering around the mansion it was about 8 PM when I noticed the place was not as quiet as I wish it was."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "2 am",
+    "go_id": "1986628561",
+    "comp_id": "1986628563",
+    "nameID": "2am",
+    "messages": [
+      "At 2 A.M I felt a deep pain inside my eye socket.",
+      "There was only one hour left before...",
+      "before I..."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Message intro With Photo",
+    "go_id": "2057724690",
+    "comp_id": "2057724692",
+    "nameID": "photoPuzzleIntro",
+    "messages": [
+      "I found the other photos hidden on the first floor, somewhere inside old cabinets and drawers."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "hub.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/hub.unity",
+    "go_name": "Mesage Ending door",
+    "go_id": "2061889036",
+    "comp_id": "2061889038",
+    "nameID": "RedBookHint",
+    "messages": [
+      "I could not bear that cursed room. It was a mistake to ever enter it.",
+      "However, when I tried to leave I heard ...",
+      "...my Father"
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": true,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "Main_Menu_Alpha_(options).unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/Main_Menu_Alpha_(options).unity",
+    "go_name": "Credits",
+    "go_id": "395862744",
+    "comp_id": "395862746",
+    "nameID": "Credits",
+    "messages": [
+      "Here are the names of those who build this Mansion and its foundations.",
+      "Garrett Honeycutt\\r (Artist)",
+      "Drew Wenande (Artist Lead, and Animator)",
+      "Kris Tubbs (Audio)",
+      "Dean Minder (QA, Puzzle Designer)",
+      "Daniel Tonga (Narrative, Puzzle Designer,and Lore)",
+      "Ethan Houchin (Narrative Lead, Level Design, Puzzle Designer, and Lore)",
+      "Ryan Marnette (Programmer)",
+      "Benjamin T Henschen (Programmer, Level Designer, Gameplay Designer)",
+      "Noah Osborn (Programmer Lead, Puzzle Designer, and Gameplay Designer)",
+      "Gabriel Simao (Project Lead)",
+      "From all involved in this project, Thank you for entering the Mansion.'"
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": false,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "Main_Menu_Alpha_(options).unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/Main_Menu_Alpha_(options).unity",
+    "go_name": "StartMessage",
+    "go_id": "1345135570",
+    "comp_id": "1345135572",
+    "nameID": "MenuIntro",
+    "messages": [
+      "Tonight, with a clear mind,  I dive once again into my memories in the hopes of  retelling the happenings of that wintry night. '",
+      "I do not recall exactly what happened that night, and maybe that is for the best. However I seek to know more and uncover the secrets within my mind even if that costs me the rest of my sanity.",
+      "The closer I get to 3 A.M the harder it is to concentrate, forgetfulness strikes my memories, and the horrors from the night arouse in their place.\\r\"",
+      "Years ago, I welcomed myself to my great uncle's daemonic mansion in search of clues to the whereabouts of David Wright, my father, and the treasured diamond left behind in the mansion by my great uncle Russel Wright.",
+      "Let me start again, from my time of arrival."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": false,
+    "destroyMessage": false,
+    "creepyFont": false
+  },
+  {
+    "scene": "StartScene.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/StartScene.unity",
+    "go_name": "Need Key Message",
+    "go_id": "1409563521",
+    "comp_id": "1409563523",
+    "nameID": "needkeymessage",
+    "messages": [
+      "The front of the house was as welcoming as a cemetery.",
+      "I remember the front door was locked. The key, I found in one of the corpses in the front of the house."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": false,
+    "destroyMessage": true,
+    "creepyFont": false
+  },
+  {
+    "scene": "StartScene.unity",
+    "scene_path": "D:/3OclockHorror-Fresh/3OclockHorror/Assets/Alpha Test/scenes/StartScene.unity",
+    "go_name": "Key Hint 2",
+    "go_id": "1550808645",
+    "comp_id": "1550808647",
+    "nameID": "needkeymessage",
+    "messages": [
+      "the front door was locked. The key, I found in one of the corpses in the front of the house."
+    ],
+    "instaPlay": false,
+    "playOnlyOnce": false,
+    "destroyMessage": false,
+    "creepyFont": false
+  }
+]
