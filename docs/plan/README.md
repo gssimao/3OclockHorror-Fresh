@@ -1,0 +1,226 @@
+# 3 O'Clock Horror — Code Guide and Improvement Plan
+
+This folder is the single shared source of truth for every agent (and human) improving the game.
+It says how the code works today, what is wrong with it, what to do next, and who is doing what right now.
+
+If you are an agent starting work: read this file once, then open [BOARD.md](BOARD.md) and follow section 4.
+
+| Document | What it holds | Who edits it |
+|---|---|---|
+| `README.md` (this file) | Purpose, roadmap, rules of engagement, safety rules, templates | Rarely; rule changes only |
+| [BOARD.md](BOARD.md) | Every task with its status and owner. The only place status lives | Every agent, every time status changes |
+| [BASELINE.md](BASELINE.md) | Measured facts about the project and how they were measured | When a measurement is redone |
+| [features/](features/) | One file per feature: files it owns, how it works, findings, task details, work log | The agent working a task in that feature |
+
+## 1. The project in one minute
+
+- Unity **6000.3.5f2**, URP, 2D top-down horror game. Unity project root is `3OclockHorror/`; everything in this plan
+  refers to paths under `3OclockHorror/Assets/` unless stated otherwise.
+- Game code: **196 C# scripts, about 14,100 non-blank lines**, almost all under `Assets/Alpha Test/Scripts/`
+  (23 more sit loose in `Assets/`). Third-party code: `AstarPathfindingProject/`, `LeanTween/`, `TextMesh Pro/`.
+- Scene flow in the build: `Main_Menu_Alpha_(options)` → `hub` (the whole mansion, 1,739 GameObjects) →
+  `End_Scene_Alpha` (game over) or `Ending` (three endings). `StartScene` (outdoor tutorial) is in the build list but disabled.
+- The core loop: the player explores rooms against a clock that runs 5 PM → 3 AM, loses sanity to two enemies
+  (the Watcher and the Blind Creep), collects items, solves puzzles, and reaches one of three endings.
+
+Script file names are unique in this project, so findings cite `File.cs:line`. Each feature file lists the folder of every script it owns.
+
+## 2. Where the plan stands
+
+The plan is being built **feature by feature**. A feature is only fully understood once its audit task is done.
+Until then its file says `Audit: PARTIAL` or `Audit: NOT STARTED`, and its findings are only what has been seen so far.
+Do not treat an unaudited feature file as complete. The audit status of every feature is on the board.
+
+Everything recorded so far comes from reading code and scene files, plus one Unity editor log.
+**Nobody has yet verified any finding by playing the game for this plan.** Each finding carries a confidence label (section 6).
+
+## 3. Roadmap
+
+Work the phases in order. Inside a phase, take the highest priority open task.
+
+| Phase | Goal | Leaves the phase when |
+|---|---|---|
+| 0. Foundations | Clean repository state and a repeatable way to check that the project compiles and runs | T-001 and T-002 are DONE |
+| 1. Stability | Fix defects that crash, throw, or break the core loop | No P0 task is open; a full playthrough throws no exceptions |
+| 2. Feature audits | Read every feature end to end, document it, and turn what is found into tasks | Every feature is `Audit: DONE` and its P1 tasks are closed |
+| 3. Efficiency and structure | Remove bloat and duplicated systems, fix per-frame waste, tidy the layout | Phase 3 tasks are closed; baseline numbers are re-measured |
+| 4. UI and UX | Menus, HUD, journal, inventory, feedback, readability, options | Defined after the F11 audit (T-401) |
+| 5. Release readiness | Build settings, platforms, full QA of all endings | Defined after phase 4 |
+
+Phases 1 and 2 overlap on purpose: auditing a feature is the safest time to fix its known defects.
+Priorities: **P0** blocks play or throws at runtime, **P1** wrong behaviour, **P2** waste or fragile structure, **P3** polish.
+
+## 4. Rules of engagement
+
+### 4.1 The loop every agent follows
+
+1. **Read** this file and [BOARD.md](BOARD.md).
+2. **Pick one task** that is `OPEN` or `INACTIVE`, in the earliest phase, with the highest priority, whose files do not
+   overlap a task that is `IN PROGRESS` (section 4.5).
+3. **Claim it** on the board before touching anything else (section 4.3).
+4. **Work only that task.** Read its block in the feature file first; it names the files, the evidence, and what done means.
+5. **Record the result** in the feature file's work log and update the board (section 4.4).
+6. If you cannot finish, **release it as `INACTIVE`** with a handoff note (section 4.6). Never leave a task `IN PROGRESS` that nobody is working.
+
+### 4.2 Statuses
+
+| Status | Meaning | Who may change it |
+|---|---|---|
+| `OPEN` | Nobody has started | Anyone, by claiming |
+| `IN PROGRESS` | One agent is actively working on it right now | Only its owner |
+| `INACTIVE` | **Work started but not active.** Partly done, the agent stopped, and a handoff note says where things stand. Free to take | Anyone, by claiming |
+| `BLOCKED` | Cannot proceed until something outside the task happens: an owner decision (a `Q-` item) or another task | Whoever clears the blocker |
+| `VERIFY` | Implemented, but needs a check in Unity Play Mode that the agent could not do itself. The test steps are written down | The project owner, or an agent that can run the editor |
+| `DONE` | Finished and verified. The log says what changed and how it was checked | Nobody; reopen with a new task instead |
+
+### 4.3 Claiming a task
+
+- **One task per agent, one agent per task.** Hold at most one `IN PROGRESS` task. Finish or release it before claiming another.
+- To claim: on the task's board row set `Status` to `IN PROGRESS`, `Owner` to your handle, and `Updated` to the current
+  local date and time (`YYYY-MM-DD HH:MM`). Save the board **before** you edit any project file.
+- Your handle is a short name you keep for the whole session: the name you were launched with, or `<model>-<4 random characters>`.
+- The claim must reach the shared branch before you start: commit and push the board change by itself first
+  (section 4.8). If the push is rejected because someone else claimed the task, pick another.
+- Starting a task whose row already says `IN PROGRESS` under another owner is never allowed, except as described in 4.7.
+
+### 4.4 Finishing a task
+
+1. Append an entry to the **Work log** at the bottom of the feature file (template in section 7). It must say what changed,
+   which files, how it was verified, and anything the next person should know.
+2. Set the board row to `DONE`, or to `VERIFY` if Play Mode confirmation is still needed. Update the timestamp. Keep your handle in `Owner`.
+3. If you touched a scene file, release the scene lock on the board.
+4. Anything you noticed but did not fix becomes a **new task row** (section 4.8). Do not fix it in passing.
+
+### 4.5 No overlapping files
+
+Two tasks that edit the same file must not be `IN PROGRESS` at the same time.
+Every task block lists its files. Before claiming, compare that list with the file lists of all `IN PROGRESS` tasks.
+If they overlap, choose a different task.
+
+Scene and prefab files need more care because they cannot be merged by hand:
+`hub.unity` and the other scenes each have a row in the **Scene locks** table on the board.
+Take the lock before editing a scene, release it when you finish or go inactive. One holder per scene.
+
+### 4.6 Stopping before the task is done
+
+Whenever you must stop (out of context, blocked by an error you cannot solve, told to stop, session ending):
+
+1. Leave the project in a state that compiles. If you cannot, say exactly what is broken in the handoff note.
+2. Append a **handoff note** to the feature file's work log (template in section 7): what is finished, what is half done
+   and in which files, what remains, what you learned that is not obvious, and how to check the work so far.
+3. Set the board row to `INACTIVE`, clear nothing else, keep your handle in `Owner` so the history shows who started it, and update the timestamp.
+4. Release any scene lock you hold.
+
+The next agent claims an `INACTIVE` task exactly like an `OPEN` one, reads the handoff note, and continues from that point.
+
+### 4.7 Abandoned claims
+
+An agent that crashes cannot set `INACTIVE` itself. A task that is `IN PROGRESS` with an `Updated` time more than
+**24 hours** old counts as abandoned. Anyone may then set it to `INACTIVE`, write a log entry stating that the claim was
+stale and what state the files were found in, and claim it in the usual way.
+Agents on long tasks should refresh their `Updated` time whenever they add to the log.
+
+### 4.8 Scope discipline
+
+- **Touch only the files your task lists.** If the task cannot be done without another file, add it to the task's file
+  list on the feature page first, and re-check for overlap.
+- **Cleanup tasks do not change gameplay.** Timings, difficulty, text, and balance stay as they are unless the task says otherwise.
+  A change the player could notice needs an owner decision: add a `Q-` row and mark the task `BLOCKED`.
+- **New findings become new tasks.** Add a row to the board in the right phase block with the next free number, status
+  `OPEN`, and a task block in the feature file with evidence. Then carry on with your own task.
+- **Do not reorganise or rewrite the plan while working a task.** Proposals to change rules or the roadmap go in the Owner decisions table.
+- **Commits.** The owner's standing policy (Q-07) is **commit and push, one task per commit**, unless whoever launched you
+  says otherwise. The message starts with the task ID (`T-104: ...`). Stage only the files your task lists plus the board
+  and the feature file: add paths by name, never `git add -A`. Never include `Library/`, `Logs/`, `UserSettings/`, or
+  unrelated files. Pull before you push; if the push is rejected, pull with rebase and try again, and never force-push.
+  A claim is a commit of its own (`T-104: claim`) so other agents see it before the work lands.
+
+## 5. Unity safety rules
+
+Breaking these produces damage that is silent and hard to undo.
+
+1. **Never separate a file from its `.meta`.** Move, rename, and delete them together. Never let a `.meta` be regenerated:
+   its GUID is how every scene and prefab refers to the asset.
+2. **Do not rename or move a `MonoBehaviour` or `ScriptableObject` class, or change its file name, casually.**
+   The file name must match the class name. Renaming a serialized field loses its Inspector value in every scene unless
+   you add `[FormerlySerializedAs("oldName")]`. Changing a field's type loses the value outright.
+3. **Before deleting a script, prove nothing uses it.** Take the GUID from its `.meta` and search every `.unity`, `.prefab`,
+   `.asset`, and `.controller` for `guid: <that guid>`. Then search the code for the class name. Method in [BASELINE.md](BASELINE.md) section 7.
+4. **Prefer code changes to scene changes.** When a fix needs an Inspector change, either describe the exact steps in the
+   log for a human to do in the editor (and set the task to `VERIFY`), or edit the YAML with the scene lock held and list every object changed.
+5. **Do not hand-edit a scene the Unity editor may have open with unsaved changes.** If unsure, ask the owner.
+6. **Leave third-party and generated folders alone:** `AstarPathfindingProject/`, `LeanTween/`, `TextMesh Pro/`, `Library/`,
+   `Logs/`, `UserSettings/`, and `UniversalControls.cs` (regenerated from `UniversalControls.inputactions`).
+7. **`Item` and FSM state assets are ScriptableObjects that hold runtime state.** Values written during Play Mode in the
+   editor are saved into the asset files. Do not commit asset changes that only came from playing.
+8. **Every subscription needs a matching unsubscription in the mirrored callback** (`OnEnable`/`OnDisable`, or `Awake`/`OnDestroy`).
+   Many current defects come from static events and input callbacks that are never released.
+
+## 6. Evidence and verification
+
+Every finding in a feature file carries one label:
+
+| Label | Meaning |
+|---|---|
+| `RUNTIME` | Seen in a Unity log while the game ran. The strongest evidence |
+| `CODE` | Follows unambiguously from the source, but not yet observed while running |
+| `SUSPECT` | Plausible from the source; depends on scene setup or timing. Confirm in Play Mode before fixing |
+
+Rules for agents:
+
+- Cite `File.cs:line` for every claim. Line numbers drift, so re-read the code before acting on a finding.
+- Say plainly what you verified and how. "Compiles" is not "works". If you could not run the game, set the task to `VERIFY` and write the test steps.
+- A `SUSPECT` finding is confirmed or dismissed first, and the result goes in the log either way.
+
+How to check work today:
+
+- **Compile check:** Unity is installed at `D:\Unity\6000.3.5f2\Editor\Unity.exe`. A batch-mode compile command has not
+  been tried yet; establishing and recording it is task T-002. Until then, opening the project in the editor and
+  reading the Console is the compile check. Unity batch mode cannot run while the editor has the same project open.
+- **Runtime errors:** the editor writes to `%LOCALAPPDATA%\Unity\Editor\Editor.log` (and `Editor-prev.log` for the previous
+  session). Search it for `Exception` after a play session. This is where the `RUNTIME` findings came from.
+- **Play Mode smoke test** (the minimum for any gameplay change): start from the main menu, start the game, walk through
+  two doors, open a container and move an item, open and close the journal, open the pause menu, let a typewriter message
+  play to the end. Then check the Console for errors. T-002 will extend this list.
+
+## 7. Templates
+
+### Task block (in a feature file, under `## Tasks`)
+
+```markdown
+### T-000 — Short imperative title
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F03-02, F03-05
+- **Problem:** What is wrong and why it matters, in two or three sentences.
+- **Files:** `A.cs`, `B.cs` (and `hub.unity` if a scene change is unavoidable)
+- **Done when:** Observable conditions, not activities.
+- **Verify:** How to check it, including Play Mode steps.
+- **Notes:** Constraints, dependencies (`needs T-000`, `needs Q-00`), traps.
+```
+
+### Work log entry (appended at the bottom of the feature file)
+
+```markdown
+### 2026-12-22 14:30 · T-000 · handle · DONE
+- **Changed:** What was done, in terms of behaviour.
+- **Files:** `A.cs`, `B.cs`
+- **Verified:** What was checked and how. What was not checked.
+- **Follow-ups:** New tasks created (T-000), or "none".
+```
+
+### Handoff note (same place, when stopping early)
+
+```markdown
+### 2026-12-22 14:30 · T-000 · handle · INACTIVE (handoff)
+- **Finished:** What is complete and safe to rely on.
+- **Half done:** File by file, what state it is in. Say if the project does not compile.
+- **Remaining:** The concrete next steps, in order.
+- **Learned:** Anything non-obvious discovered along the way.
+- **Check so far:** How to confirm that the finished part works.
+```
+
+## 8. Numbering
+
+- Features: `F00` to `F11`. Findings: `F03-01`, `F03-02`, ... numbered within the feature.
+- Tasks: `T-0xx` foundations, `T-1xx` stability, `T-2xx` audits, `T-3xx` efficiency and structure, `T-4xx` UI and UX,
+  `T-5xx` release. Take the next free number in the block. Never reuse or renumber an ID.
+- Owner decisions: `Q-01`, `Q-02`, ... on the board.

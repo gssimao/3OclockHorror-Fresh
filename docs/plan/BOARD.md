@@ -1,0 +1,147 @@
+# Task board
+
+**This file is the only place task status lives.** Rules are in [README.md](README.md) section 4. Task details, evidence,
+and work logs are in the feature file linked from each row.
+
+Before you do anything else: find your task, set `Status`, `Owner`, and `Updated` on its row, and save this file.
+
+- Statuses: `OPEN` · `IN PROGRESS` · `INACTIVE` (work started but not active; free to take, read the handoff note) · `BLOCKED` · `VERIFY` · `DONE`
+- One task per agent. Never start a task that is `IN PROGRESS` under another owner unless its `Updated` time is more than 24 hours old (README 4.7).
+- `Updated` is local time, `YYYY-MM-DD HH:MM`.
+- Keep edits to this file small: change your own row, add new rows at the end of a phase block. Do not reorder or reformat.
+
+## Start here
+
+Recommended order for the first tasks. Each line can be taken by a different agent at the same time; their files do not overlap.
+
+1. **T-001** and **T-002** (foundations), so every later task can be verified.
+2. **T-203**, the inventory audit. It unblocks T-101, the most visible defect in the game.
+3. **T-103**, **T-102**: the other two P0 defects.
+4. Then phase 1 by priority, and the remaining audits.
+
+The owner questions at the bottom block three tasks. Q-01, Q-04, and Q-07 are answered; Q-02 clears the most of what is left.
+
+## Scene locks
+
+Scene files cannot be merged by hand. Take the lock before editing a scene, release it when you finish or go inactive.
+
+| Scene | Held by | Task | Since |
+|---|---|---|---|
+| `hub.unity` | — | — | — |
+| `Main_Menu_Alpha_(options).unity` | — | — | — |
+| `End_Scene_Alpha.unity` | — | — | — |
+| `Ending.unity` | — | — | — |
+| `StartScene.unity` | — | — | — |
+| Prefabs and ScriptableObject assets | — | — | — |
+
+The last row is one lock for any edit to a `.prefab` or `.asset` file. Name the files in the `Task` column.
+
+## Features
+
+| ID | Feature | File | Audit | Audit task |
+|---|---|---|---|---|
+| F00 | Project-wide: repository, structure, cross-cutting cleanup | [F00](features/F00-project-wide.md) | DONE | T-000 |
+| F01 | Input and interaction | [F01](features/F01-input-interaction.md) | PARTIAL | T-201 |
+| F02 | Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | PARTIAL | T-202 |
+| F03 | Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | PARTIAL | T-203 |
+| F04 | Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | PARTIAL | T-204 |
+| F05 | Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | PARTIAL | T-205 |
+| F06 | The Watcher | [F06](features/F06-watcher.md) | PARTIAL | T-206 |
+| F07 | The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | PARTIAL | T-207 |
+| F08 | Puzzles | [F08](features/F08-puzzles.md) | NOT STARTED | T-208 |
+| F09 | Scene flow, pause menu, game over, endings | [F09](features/F09-scene-flow-endings.md) | PARTIAL | T-209 |
+| F10 | Audio | [F10](features/F10-audio.md) | PARTIAL | T-210 |
+| F11 | UI and UX | [F11](features/F11-ui-ux.md) | NOT STARTED | T-401 |
+
+When an audit task is finished, change `Audit` here and at the top of the feature file.
+
+## Phase 0 — Foundations
+
+| ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
+|---|---|---|---|---|---|---|---|
+| T-000 | Create the plan, the rules of engagement, and the baseline | [F00](features/F00-project-wide.md) | P0 | DONE | planning-session | 2026-12-22 15:45 | |
+| T-001 | Stop tracking generated editor files (`Logs/`, `UserSettings/`) | [F00](features/F00-project-wide.md) | P1 | OPEN | — | — | Removes 36 files from git, not from disk |
+| T-002 | Establish how work is verified (compile command, smoke test) | [F00](features/F00-project-wide.md) | P1 | OPEN | — | — | Editor must be closed for batch mode |
+
+## Phase 1 — Stability
+
+| ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
+|---|---|---|---|---|---|---|---|
+| T-101 | Make world containers open and show their items | [F03](features/F03-inventory-containers-crafting.md) | P0 | BLOCKED | — | — | Needs T-203 and Q-02. Runtime exception, 8 times in the log |
+| T-102 | Fix the volume slider | [F10](features/F10-audio.md) | P0 | OPEN | — | — | Runtime exception, 2 times in the log |
+| T-103 | Repair the game-over sequence | [F05](features/F05-clock-sanity-effects.md) | P0 | OPEN | — | — | |
+| T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | Same file as T-103: not at the same time. Easier after T-112 |
+| T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | |
+| T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
+| T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | |
+| T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | Q-04 answered: intended, needs its own key |
+| T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Shares files with T-101: not at the same time |
+| T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
+| T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | |
+| T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104 |
+
+## Phase 2 — Feature audits
+
+Audits read code and write documentation. They do not edit project files, so any number can run at once.
+
+| ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
+|---|---|---|---|---|---|---|---|
+| T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | |
+| T-202 | Audit F02 Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | |
+| T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | OPEN | — | — | **Do first.** Unblocks T-101 and T-308 |
+| T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | |
+| T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | |
+| T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | |
+| T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
+| T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Large: split per puzzle into T-211 onwards before starting |
+| T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
+| T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | OPEN | — | — | |
+
+## Phase 3 — Efficiency and structure
+
+Do not start these until the feature they touch has `Audit: DONE` and its phase 1 tasks are closed.
+
+| ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
+|---|---|---|---|---|---|---|---|
+| T-301 | One shared input instance (replaces about 140 copies) | [F01](features/F01-input-interaction.md) | P2 | OPEN | — | — | Touches 31 scripts: run alone |
+| T-302 | One AudioManager, one sound list, one access point | [F10](features/F10-audio.md) | P2 | OPEN | — | — | Needs T-210 |
+| T-303 | Remove per-frame waste in the most common components | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | After T-301 |
+| T-304 | Replace object lookups by name and type | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Needs T-302 |
+| T-305 | Logging cleanup | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |
+| T-306 | Delete scripts that nothing uses (33 candidates) | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Re-check each by GUID on the day |
+| T-307 | Remove or archive scenes that are not in the build | [F00](features/F00-project-wide.md) | P3 | BLOCKED | — | — | Needs Q-03 and Q-06 |
+| T-308 | Retire the inventory system that is not kept | [F03](features/F03-inventory-containers-crafting.md) | P1 | BLOCKED | — | — | Needs T-203, T-101, and Q-02 |
+| T-309 | Keep runtime state out of `Item` assets | [F03](features/F03-inventory-containers-crafting.md) | P2 | OPEN | — | — | |
+| T-310 | Merge near-duplicate scripts | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | After T-208 |
+| T-311 | Project layout and naming | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | Last in phase 3; run alone |
+| T-312 | Package audit | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |
+| T-313 | Asset import audit (audio is 130.8 MB) | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |
+
+## Phase 4 — UI and UX
+
+| ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
+|---|---|---|---|---|---|---|---|
+| T-401 | UI and UX audit and plan | [F11](features/F11-ui-ux.md) | P1 | OPEN | — | — | Produces the rest of this phase. Needs Q-05 |
+| T-402 | Clean up message text | [F04](features/F04-messages-narrative.md) | P3 | OPEN | — | — | Scene edits |
+
+## Phase 5 — Release readiness
+
+| ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
+|---|---|---|---|---|---|---|---|
+| T-501 | Build and player settings | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Outline only. Needs Q-03 and Q-05 |
+| T-502 | Full QA pass of all endings | [F00](features/F00-project-wide.md) | P1 | OPEN | — | — | Outline only |
+
+## Owner decisions
+
+Questions only the project owner can answer. Agents add rows; the owner fills in `Answer`. When an answer unblocks a
+task, whoever records it sets that task back to `OPEN`.
+
+| ID | Question | Why it matters | Default if unanswered | Blocks | Answer |
+|---|---|---|---|---|---|
+| Q-01 | Which copy of the project is the real one? This repository (last commit 2026-07-21), `D:\3OH\3Oclock` (last commit 2026-01-27, and the copy the Unity editor last had open), or the Godot project at `D:/3AM Godot/3oCH` that `.cursor/mcp.json` points to | Work done on the wrong copy is wasted | This repository | Everything | **This repository.** (owner, 2026-12-22) |
+| Q-02 | Inventory direction: finish the move to the ID-based container system (`ContainerItems`) and retire the slot-based one (`Inv2`), or the reverse? | Two systems are live at once and the container exception sits between them | Recommended: keep the ID-based system. Confirm after T-203 | T-101, T-308 | |
+| Q-03 | `StartScene` (outdoor tutorial) is disabled in the build. Restore it, or delete it with its seven scripts? | Decides whether tutorial code is maintained or removed | Leave untouched | T-307, part of T-306, T-501 | |
+| Q-04 | Holding `E` shrinks the player's light permanently. Intended mechanic, or leftover? | `E` is also Interact, so players trigger it by accident | None: the task waits | — | **Intended mechanic, but move it off `E` to a different key.** The key is not chosen yet; T-108 proposes one. (owner, 2026-12-22) |
+| Q-05 | Target platforms: Windows only, or also Android or others? The input map has touch actions | Decides controller and touch work, and build settings | Windows only | T-401, T-501 | |
+| Q-06 | The Amulet puzzle exists only in a test scene. Cut it or integrate it? | 475 lines kept or deleted | Leave untouched | T-307, part of T-306 | |
+| Q-07 | May agents commit and push on their own, and is 24 hours the right limit before a silent claim counts as abandoned? | Sets how claims are shared between agents working in separate clones | No commits without being told to; 24 hours | — | **Commit and push, one task per commit.** The 24-hour limit stands until changed. (owner, 2026-12-22) |

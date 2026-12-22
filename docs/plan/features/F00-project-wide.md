@@ -1,0 +1,125 @@
+# F00 — Project-wide: repository, structure, cross-cutting cleanup
+
+**Audit:** DONE for repository and structure (2026-12-22). Cross-cutting tasks here draw on every other feature.
+
+This file owns no scripts. It covers the repository, project settings, packages, scenes that are not in the build,
+folder layout, and cleanup work that spans several features. Numbers come from [BASELINE.md](../BASELINE.md).
+
+## Findings
+
+| ID | Pri | Label | Finding | Evidence |
+|---|---|---|---|---|
+| F00-01 | P1 | CODE | Generated editor files are tracked by git: 31 under `3OclockHorror/Logs/`, 5 under `3OclockHorror/UserSettings/`. Opening the editor dirties 30 of them, which hides real changes in `git status` | `.gitignore` has no rule for either folder; `git status` at baseline |
+| F00-02 | P1 | CODE | No repeatable way to check that the project compiles or runs without a person opening the editor | No test assemblies, no build script, `com.unity.test-framework` installed but unused |
+| F00-03 | P2 | CODE | 40 of 196 scripts (20%) have no role in the shipped scene flow | BASELINE section 7 |
+| F00-04 | P3 | CODE | 15 of 20 scenes are not in the build (about 2.3 MB), seven under a folder named `Depreciated` | BASELINE section 3 |
+| F00-05 | P2 | CODE | Roughly 140 live copies of the input map in `hub`; 72 scene-wide object searches by name or type in code; 76 scripts with `Update()` | BASELINE section 4 |
+| F00-06 | P3 | CODE | 145 `Debug.Log*` calls ship in gameplay code, one of them every frame | BASELINE section 4; `FiniteStateMachine.cs:48` |
+| F00-07 | P3 | CODE | Near-duplicate scripts: three gear scripts, four `Turn` actions, eight one-event action classes, two cursor controllers | BASELINE section 8 |
+| F00-08 | P3 | CODE | Layout: 23 scripts loose in `Assets/`; all game content under a folder named `Alpha Test`; folders `Inventory` and `Inv2` for two generations of one system; `Scripts/Test/InteractibleTrigger.cs` is used in production scenes; misspelt folder and file names (`Skull Puzlle Game Actions`, `Depreciated`, `MendTouggle`, `ButtonConttl`, `RecipieHolder`) | Folder listing |
+| F00-09 | P3 | SUSPECT | Packages that may be unused: `com.unity.multiplayer.center`, `com.unity.collab-proxy`, `com.unity.connect.share`, `com.unity.postprocessing` (the project is on URP), `com.unity.ai.navigation` (movement uses A*; only `FiniteStateMachine.cs:24` touches `NavMeshAgent`), and three IDE packages | `Packages/manifest.json` |
+| F00-10 | P3 | CODE | Audio is 130.8 MB of the 176.6 MB of game assets. Import settings have not been looked at | BASELINE section 2 |
+| F00-11 | P3 | CODE | Player settings still say company `DefaultCompany`, version `0.2` | `ProjectSettings/ProjectSettings.asset` |
+| F00-12 | P3 | RUNTIME | `AstarUpdateChecker` throws `InvalidOperationException: Insecure connection not allowed` when the editor starts. Third-party, editor only, harmless | `Editor-prev.log` |
+| F00-13 | P3 | CODE | `README.md` at the repository root is two lines and does not say how to open or run the project | `README.md` |
+
+## Tasks
+
+### T-000 — Create the plan, the rules of engagement, and the baseline
+- **Priority:** P0 · **Phase:** 0
+- **Done when:** `docs/plan/` holds the guide, board, baseline, and one file per feature; `AGENTS.md` points agents to it.
+
+### T-001 — Stop tracking generated editor files
+- **Priority:** P1 · **Phase:** 0 · **Findings:** F00-01
+- **Problem:** `Logs/` and `UserSettings/` are committed, so every editor session produces dozens of meaningless changes.
+- **Files:** `.gitignore`; git index only (`git rm -r --cached 3OclockHorror/Logs 3OclockHorror/UserSettings`). No file is deleted from disk.
+- **Done when:** Both folders are ignored and untracked; `git status` after opening and closing the editor shows no changes under them.
+- **Verify:** `git ls-files 3OclockHorror/Logs 3OclockHorror/UserSettings` prints nothing; `git check-ignore` matches a file in each.
+- **Notes:** This changes the index, so it needs a commit (allowed by Q-07). Also decide whether
+  `3OclockHorror/UpgradeLog.htm`, `.vsconfig`, and `3OclockHorror.slnx` should stay tracked (`*.sln` is ignored, `*.slnx` is not).
+
+### T-002 — Establish how work is verified
+- **Priority:** P1 · **Phase:** 0 · **Findings:** F00-02
+- **Problem:** Agents cannot currently prove a change compiles, and "verified" means nothing without an agreed procedure.
+- **Files:** `docs/plan/README.md` section 6 (documentation only). No project files.
+- **Done when:** (1) A batch-mode command using `D:\Unity\6000.3.5f2\Editor\Unity.exe` that compiles the project and exits
+  with a useful log has been run successfully and is written into README section 6, with its limits (it cannot run while
+  the editor has the project open; first run reimports). (2) The Play Mode smoke test in README section 6 is extended to
+  cover one action per feature. (3) One full smoke run has been done and its exceptions are added to BASELINE section 6.
+- **Verify:** Another agent can follow README section 6 from scratch and get the same result.
+- **Notes:** Item 3 needs someone who can drive the editor. If the agent cannot, finish items 1 and 2 and set `VERIFY`.
+
+### T-303 — Remove per-frame waste in the most common components
+- **Priority:** P2 · **Phase:** 3 · **Findings:** F00-05, F02-04, F02-09, F03-08, F05-07, F07-05
+- **Problem:** A few scripts with many instances do work every frame, or heavy work at load, that is not needed.
+- **Files:** `roomCntrl.cs` (53 instances run `Update`), `ContainerControl.cs` (16 poll distance and input), `FlickLight.cs` (35 write one
+  material), `connectedPatrolPoint.cs` (353 run a tag search at start), `clockCntrl.cs` (`GetComponent` and `SetActive` every frame),
+  `invBlinkController.cs` (15 count a list every frame).
+- **Done when:** Each listed script does no per-frame work when nothing has changed, behaviour is identical, and the before and after are recorded in the log.
+- **Verify:** Unity Profiler capture in `hub` before and after, same spot, 10 seconds. Record scripts' total ms per frame.
+- **Notes:** Do after T-301 (shared input) and after the phase 1 fixes in the same files. Split by file if several agents want to help.
+
+### T-304 — Replace object lookups by name and type
+- **Priority:** P2 · **Phase:** 3 · **Findings:** F00-05, F02-03, F09-03, F09-04, F10-09
+- **Problem:** 31 `GameObject.Find("...")` and 41 `FindObjectOfType` calls tie the code to object names and make scenes fail when opened on their own.
+- **Files:** The 16 and 38 files listed by searching for those calls. Start with `"Player2"` (6), `"BeartrapPuzzle"` (4), `"TransitionPanel"` (4), `"EndScreenController"` (3), `"Listener"` (3), and `FindObjectOfType<AudioManager>()` (36 calls in 34 scripts).
+- **Done when:** No gameplay script finds another object by string name; shared services are reached through one documented access point each.
+- **Verify:** Search shows zero `GameObject.Find(` in project code; smoke test passes; each build scene opens alone in the editor without exceptions.
+- **Notes:** Needs T-302 (audio access point) first. Inspector references need scene edits: take the scene lock.
+
+### T-305 — Logging cleanup
+- **Priority:** P3 · **Phase:** 3 · **Findings:** F00-06
+- **Files:** The 62 files with `Debug.Log*`.
+- **Done when:** No log call runs every frame; remaining logs are warnings or errors that report a real fault, with a message that names the object.
+- **Notes:** The per-frame log in `FiniteStateMachine.cs:48` is fixed earlier by T-106.
+
+### T-306 — Delete scripts that nothing uses
+- **Priority:** P2 · **Phase:** 3 · **Findings:** F00-03
+- **Files:** The candidates in BASELINE section 7, groups A to C (33 scripts), with their `.meta` files. Group D waits for Q-03. `BackImage` and `Combination` wait for Q-06.
+- **Done when:** Each deleted script was re-checked by GUID and by class name on the day it was deleted, the project compiles, and the log lists every file removed.
+- **Verify:** Compile check; open every build scene and confirm no "missing script" components.
+- **Notes:** README section 5 rule 3. Delete in small groups so a mistake is easy to revert.
+
+### T-307 — Remove or archive scenes that are not in the build
+- **Priority:** P3 · **Phase:** 3 · **Findings:** F00-04
+- **Files:** `Alpha Test/scenes/Test Scenes/**`.
+- **Done when:** The owner has said which test scenes to keep (some may be useful puzzle test beds); the rest are deleted with their `.meta` files.
+- **Notes:** `BLOCKED` until the owner answers Q-03 and Q-06, since `StartScene` and the Amulet scene are part of those questions.
+
+### T-310 — Merge near-duplicate scripts
+- **Priority:** P3 · **Phase:** 3 · **Findings:** F00-07
+- **Files:** `RotationBigGear.cs`, `RotationMedGear.cs`, `RotationSmallGear.cs`; `Turn1GA.cs` to `Turn4GA.cs`; `CursorController.cs`, `CursorControl.cs`.
+- **Done when:** One parameterised script replaces each group and every scene object that used the old scripts works as before.
+- **Notes:** Replacing a component type on scene objects loses its serialized values. Plan the scene edit, take the scene lock, and do this only after the F08 audit (T-208).
+
+### T-311 — Project layout and naming
+- **Priority:** P3 · **Phase:** 3 · **Findings:** F00-08
+- **Done when:** Scripts are grouped by feature (the F01 to F11 split is a ready-made layout), no scripts are loose in `Assets/`, and folder names are spelt correctly.
+- **Notes:** Moving files with their `.meta` is safe; renaming classes is not (README section 5 rule 2). Do this last in phase 3, when no other task is in progress, because it touches every path in this plan. Update the scope tables in all feature files in the same task.
+
+### T-312 — Package audit
+- **Priority:** P3 · **Phase:** 3 · **Findings:** F00-09
+- **Files:** `3OclockHorror/Packages/manifest.json`, `packages-lock.json`.
+- **Done when:** Each package in F00-09 is either shown to be used or removed, and the project compiles and plays.
+
+### T-313 — Asset import audit
+- **Priority:** P3 · **Phase:** 3 · **Findings:** F00-10
+- **Done when:** Audio clips have load type and compression suited to their use (music streamed, short effects decompressed), sprite import sizes are justified, and the build size before and after is recorded.
+
+### T-501 — Build and player settings
+- **Priority:** P2 · **Phase:** 5 · **Findings:** F00-11, F00-13
+- **Notes:** Outline only. Company and product name, version, icon, target platforms (Q-05), scene list (Q-03), root `README.md`.
+
+### T-502 — Full QA pass
+- **Priority:** P1 · **Phase:** 5
+- **Notes:** Outline only. Play all three endings and the game-over path from the main menu in a build, with the log open.
+
+## Work log
+
+### 2026-12-22 15:45 · T-000 · planning-session · DONE
+- **Changed:** Created `docs/plan/` (guide, board, baseline, twelve feature files) and `AGENTS.md` at the repository root.
+- **Files:** Documentation only. No project file was modified.
+- **Verified:** Every number in BASELINE was produced by a script run against commit `55dc47a`; every cited line was
+  checked against the source. Scope tables were checked so that each of the 196 scripts belongs to exactly one feature.
+  Nothing was run in Unity; `RUNTIME` findings come from an existing editor log.
+- **Follow-ups:** All tasks on the board.
