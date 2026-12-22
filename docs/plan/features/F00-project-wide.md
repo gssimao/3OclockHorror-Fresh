@@ -9,7 +9,7 @@ folder layout, and cleanup work that spans several features. Numbers come from [
 
 | ID | Pri | Label | Finding | Evidence |
 |---|---|---|---|---|
-| F00-01 | P1 | CODE | Generated editor files are tracked by git: 31 under `3OclockHorror/Logs/`, 5 under `3OclockHorror/UserSettings/`. Opening the editor dirties 30 of them, which hides real changes in `git status` | `.gitignore` has no rule for either folder; `git status` at baseline |
+| F00-01 | P1 | CODE | Generated editor files are tracked by git: 31 under `3OclockHorror/Logs/`, 5 under `3OclockHorror/UserSettings/`. Opening the editor dirties 30 of them, which hides real changes in `git status`. Commit `44889e9` (2026-12-22) committed those deletions, leaving 4 and 5 tracked; the folders are still not ignored, so new logs will be picked up again | `.gitignore` has no rule for either folder; `git status` at baseline |
 | F00-02 | P1 | CODE | No repeatable way to check that the project compiles or runs without a person opening the editor | No test assemblies, no build script, `com.unity.test-framework` installed but unused |
 | F00-03 | P2 | CODE | 40 of 196 scripts (20%) have no role in the shipped scene flow | BASELINE section 7 |
 | F00-04 | P3 | CODE | 15 of 20 scenes are not in the build (about 2.3 MB), seven under a folder named `Depreciated` | BASELINE section 3 |

@@ -19,7 +19,7 @@ scripts, the tutorial scripts, `DisplayTextTimer`, `slideShowCntrl`, `ImagePopUp
 
 **Content inventory.** All narrative lines are data on scene objects, not in code. A full list of the 55 `sendMessage`
 components and their 125 lines, with the script that triggers each, already exists at the repository root:
-`_sendmessage_report.md` (readable) and `_sendmessage_inventory.json` (data). Both are untracked.
+`_sendmessage_report.md` (readable) and `_sendmessage_inventory.json` (data). Both are tracked since commit `44889e9`.
 
 ## How it works today
 
