@@ -13,25 +13,34 @@ public class ContainerItems : GameActions
 
     public bool bJournal; 
 
+    bool clickListening;
+
     private void Awake()
     {
-        PuzzleOpenerGA.ContainerRequest += SendContainer;        
-        TableManager.SendItem += PuzzleReward;
-        ContainerItems.SendItemToContainer += ContainerItemReceive;
-        if(bJournal)
-            ItemSlot.SendItem += ReceiveItem;
         foreach (Item item in ContainerItemList)
         {
             if(item) //null check
                 item.container = this; // Link Container with their items
         }
     }
+
+    private void OnEnable()
+    {
+        PuzzleOpenerGA.ContainerRequest += SendContainer;        
+        TableManager.SendItem += PuzzleReward;
+        ContainerItems.SendItemToContainer += ContainerItemReceive;
+        ContainerUI.StopListening += StopClickListening;
+        if(bJournal)
+            StartClickListening();
+    }
+
     private void OnDisable()
     {
-        ItemSlot.SendItem -= ReceiveItem;
+        UnsubscribeClicks();
         PuzzleOpenerGA.ContainerRequest -= SendContainer;
         ContainerItems.SendItemToContainer -= ContainerItemReceive;
         TableManager.SendItem -= PuzzleReward;
+        ContainerUI.StopListening -= StopClickListening;
     }   
     public void SendContainer(int containerID)
     {
@@ -41,11 +50,11 @@ public class ContainerItems : GameActions
     public override void Action()
     {
         ShowUiSlotItems(ContainerItemList,ID);       
-        ItemSlot.SendItem += ReceiveItem;
+        StartClickListening();
     }
     private void OnTriggerExit(Collider other)
     {
-        ItemSlot.SendItem -= ReceiveItem;
+        StopClickListening();
     }
     public void RefreshUI()
     {
@@ -144,5 +153,28 @@ public class ContainerItems : GameActions
     {
         if(toID == ID)
             ReceiveItem(v, fromID);
+    }
+
+    void StartClickListening()
+    {
+        if (clickListening)
+            return;
+        ItemSlot.SendItem += ReceiveItem;
+        clickListening = true;
+    }
+
+    void StopClickListening()
+    {
+        if (bJournal)
+            return;
+        UnsubscribeClicks();
+    }
+
+    void UnsubscribeClicks()
+    {
+        if (!clickListening)
+            return;
+        ItemSlot.SendItem -= ReceiveItem;
+        clickListening = false;
     }
 }

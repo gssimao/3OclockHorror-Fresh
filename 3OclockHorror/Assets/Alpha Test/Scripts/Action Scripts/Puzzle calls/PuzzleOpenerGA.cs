@@ -45,12 +45,18 @@ public class PuzzleOpenerGA : GameActions
             yield break;
         }
 
+        bRecieved = false;
+        containerItems = null;
         ContainerRequest(1); // sending ID
 
-        while (!bRecieved) //waiting for response from ContainerItems with the correct ID
-            yield return new WaitForEndOfFrame();
+        float waited = 0f;
+        while (!bRecieved && waited < 1f) //waiting for response from ContainerItems with the correct ID
+        {
+            waited += Time.unscaledDeltaTime;
+            yield return null;
+        }
 
-        if(containerItems == null)
+        if(!bRecieved || containerItems == null)
         {
             Debug.LogError("No container received.");
             yield break;
