@@ -68,7 +68,7 @@ panel is opened and how those flags connect. The solve logic of each puzzle is l
 | `RedBook` | `BasementMainRoom` | `redbookOpener` | `RedBook` canvas (starts inactive) | Distance `< 0.25` and `E`; no item check |
 | `Door(HubToWestHall)` | `F2HubRoom` to floor-2 `WestHallway` | auto `GameActionTrigger` → `DoorTeleport` with `RomanNumeralLocker` 1 | `Lock` canvas (starts inactive) | Padlock not yet solved |
 | `Clock` | UI root | `WatchCtrl` | hides HUD `Clock Base` after midnight; does not open the puzzle | `Clock.Clock >= 1680` and watch not solved |
-| `Clock Puzzle` button | journal `Character Panel` / `Puzzle Opener` | `Button` `onClick` | `Pocketwatch Puzzle` | Button starts active; `ButtonConttl.Start` hides it and nothing shows it again |
+| `Clock Puzzle` button | journal `Character Panel` / `Puzzle Opener` | `Button` `onClick` | `Pocketwatch Puzzle` | `WatchCtrl` hides it until `Clock` 1680, then shows it |
 | Beartraps | various | `ActivateBeartrap` → `HuntCheckSolved.Activate` | `BeartrapPuzzle` | Traps enabled by `clockCntrl` (F07, T-217) |
 | Skull statues | statue room | `Turn1GA`–`Turn4GA` | world statues, not a gated panel | T-216 |
 
@@ -299,20 +299,22 @@ Child 0 is the `Clock Base` prefab instance, renamed in `hub`, and starts active
 unassigned, `Gear1`–`Gear3` = the three `Item` assets, `pwcheck` = `Answer check`, `MessageBreakClock`
 unassigned.
 
-`WatchCtrl.Start` clears `solved` and `disabled`. Each frame, if `Clock.Clock >= 1680` and the watch is
-neither solved nor already broken, it shows `Inventory Canvas`, hides child 0 (`Clock Base`), sets
-`disabled`, counts items in `PlyInventory`, and tries to grant the three gears (`WatchCtrl.cs:31-52`).
+`WatchCtrl.Start` clears `solved` and `disabled`, finds journal `Clock Puzzle` even while `Character Panel`
+is inactive, and hides that button. Each frame, if `Clock.Clock >= 1680` and the watch is neither solved
+nor already broken, it hides child 0 (`Clock Base`), sets `disabled`, shows `Clock Puzzle`, counts items
+in `PlyInventory`, and tries to grant the three gears. Midnight no longer opens `Inventory Canvas`.
 `PlyInventory.itemSlots` is empty, so `Count()` is 0 and the three `AddItem` calls run and fail (F03-18).
-The inventory canvas is then hidden again. A later frame with `Clock.Clock > 1680` and `pwcheck.solved`
-shows `Clock Base` again and sets `WatchCtrl.solved` (`:54-58`). `clockCntrl` reads that flag for the 1 AM
-and 2 AM lines (`clockCntrl.cs:213-223`). Nothing else reads `WatchCtrl.solved` or `pwcheck.solved`.
+A later frame with `Clock.Clock > 1680` and `pwcheck.solved` shows `Clock Base` again and sets
+`WatchCtrl.solved`. `clockCntrl` reads that flag for the 1 AM and 2 AM lines (`clockCntrl.cs:213-223`).
+Nothing else reads `WatchCtrl.solved` or `pwcheck.solved`. While the watch is unsolved, `WatchCtrl` keeps
+`Clock Puzzle` hidden before 1680 and shown from 1680 onward.
 
-The repair panel is not opened by `WatchCtrl`. Journal `Character Panel` holds `Puzzle Opener` with three
-buttons: `Coin Puzzle`, `Photo Puzzle`, and `Clock Puzzle`. Each has `ButtonConttl`, which hides the button
-in `Start` (`ButtonConttl.cs:12`). Coin and photo play now open from world objects. `Clock Puzzle` `onClick`
-still activates `Pocketwatch Puzzle` and hides `Inventory Canvas` and `TuitorialPopup` (`hub` around lines
-8571-8609). No other `hub` reference turns `Clock Puzzle` back on (F08-34). The leftover tutorial text on
-`TuitorialPopup` still describes grabbing gears, crafting, and clicking Clock Puzzle.
+The repair panel is opened from journal `Clock Puzzle`. `Character Panel` holds `Puzzle Opener` with three
+buttons: `Coin Puzzle`, `Photo Puzzle`, and `Clock Puzzle`. Each has `ButtonConttl`. Coin and Photo still
+hide in `Start`. `Clock Puzzle` stays under `WatchCtrl`. Coin and photo play now open from world objects.
+`Clock Puzzle` `onClick` still activates `Pocketwatch Puzzle` and hides `Inventory Canvas` and
+`TuitorialPopup` (`hub` around lines 8571-8609). The leftover tutorial text on `TuitorialPopup` still
+describes grabbing gears, crafting, and clicking Clock Puzzle.
 
 `Pocketwatch Puzzle` children: `Solved!` (starts inactive), `Details Front` (arms, screws, rim),
 `BackgroundPocketwatch`, `BigGear`, `SmallGear`, `Medgear`, `Answer check`, `Exit`, inactive `InstaSolve`,
@@ -343,9 +345,8 @@ commented out. Inactive `InstaSolve` would call `startClock` with no match.
 three hunt gears; T-217 owns it.
 
 **How to solve it in Play Mode, from this file.** Reach midnight (`Clock` 1680) and confirm the HUD clock
-hides. Open the journal. On the current wiring the `Clock Puzzle` button is hidden (F08-34); a throwaway
-session can enable that button to continue. Click `Clock Puzzle`. Read the three target numbers. Left-click
-or right-click a gear to step the set, using the table above, until the three slots match answer = displayed
+hides. Open the journal. `Clock Puzzle` should be visible. Click `Clock Puzzle`. Read the three target
+numbers. Left-click or right-click a gear to step the set, using the table above, until the three slots match answer = displayed
 number − 1. `Solved!` should appear and the HUD clock should return. Close with `Exit`. At 1 AM, expect the
 solved line if `WatchCtrl.solved` became true.
 
@@ -535,7 +536,7 @@ audits. Item locations are from F03.
 | Mend `Crucifix` | CrucifixA (NEBedroom1) + CrucifixB (MasterBedroom) | `Crucifix` | basement ending `Door` |
 | Enter ending room | `Crucifix`; T-119 currently throws on unlock | `EndingRoom` | altar / diamond endings |
 | Drawing / red book | reach `BasementMainRoom` and open `RedBook` | four door sprites (`drawingPuzzle.cs:210-260`); three curse effects (F05-15) | leftover `rightendingdoor` (component disabled, F03; checks Symbol 1–3 only); live `DoorTeleport` ignores the symbols; status effects |
-| Pocket watch | midnight (`Clock >= 1680`); journal `Clock Puzzle` button (hidden at Start) | `WatchCtrl.solved`; HUD `Clock Base`; 1 AM / 2 AM lines | `clockCntrl` (F05-05). Scene gears, not the Gear 1–3 items (F03-18, T-115). Open path is F08-34 |
+| Pocket watch | midnight (`Clock >= 1680`); journal `Clock Puzzle` button (shown from 1680) | `WatchCtrl.solved`; HUD `Clock Base`; 1 AM / 2 AM lines | `clockCntrl` (F05-05). Scene gears, not the Gear 1–3 items (F03-18, T-115). Open path is F08-34 |
 | Scavenger hunt | beartrap step-in after trap time | disables that trap; fail teleports to basement | F07 traps. Not on the ending path from this first pass |
 
 Endings, from F09 and the ending-room scripts (full ending audit is T-209):
@@ -590,12 +591,12 @@ that door.
 | F08-31 | P2 | CODE | Disabled `rightendingdoor` checks `symbolUpdater.active` on Symbol 1–3 only. Symbol 4 / Watcher is never required by that leftover. Live `DoorTeleport` reads none of the four | `rightendingdoor.cs:94-99`; `hub` `Door` `symbols` three entries; `DoorTeleport` enabled |
 | F08-32 | P3 | CODE | `checkAnswer` logs `"Correct"` on each door-symbol match, and each live `DrawPoint` logs every line overlap | `drawingPuzzle.cs:218, 231, 244, 257`; `DrawPoint.cs:43` |
 | F08-33 | P2 | CODE | A failed check leaves the drawing. There is no undo for one line; `Reset` is the only clear. Clicking the selected point again does not deselect it | `drawingPuzzle.cs:302-305`; `DrawPoint.cs:29-36` |
-| F08-34 | P0 | CODE | After midnight the HUD clock hides, and the only live opener is journal button `Clock Puzzle`. `ButtonConttl.Start` hides that button, and no script or `hub` event turns it back on. `WatchCtrl` never activates `Pocketwatch Puzzle`. The watch cannot be opened on the current wiring | `ButtonConttl.cs:12`; `hub` `Clock Puzzle` GUID `70d7473b…`; `WatchCtrl.cs:31-52`; GUID / fileID search 2026-12-23 found no `SetActive(true)` for `Clock Puzzle` |
+| F08-34 | P0 | CODE | After midnight the HUD clock hides, and the only live opener is journal button `Clock Puzzle`. T-160 stops `ButtonConttl` hiding that button and has `WatchCtrl` show it from `Clock` 1680. Pending Play Mode | `ButtonConttl.cs`; `WatchCtrl.cs`; `hub` `Clock Puzzle` `onClick` still opens `Pocketwatch Puzzle` |
 | F08-35 | P0 | CODE | `AnswerCheckPocketWatch.Start` requires the three answers to be pairwise different, then rerolls `answerSmall` with `Random.Range(0, 2)`. If big and med already occupy both 0 and 1, that loop never ends. `Start` runs the first time `Pocketwatch Puzzle` is enabled | `AnswerCheckPocketWatch.cs:40-51`; `Pocketwatch Puzzle` starts inactive |
 | F08-36 | P1 | CODE | Each watch gear `OnDisable` disables its `UniversalControls`, and there is no `OnEnable`. `Pocketwatch Puzzle` starts inactive, so the first open works. After `Exit`, a later open leaves the gears deaf | `RotationBigGear.cs:21-28`; `RotationMedGear.cs:19-26`; `RotationSmallGear.cs:19-25`; `hub` `Exit` sets the puzzle inactive |
 | F08-37 | P1 | CODE | While the three gears match, `Update` sets `solved` and calls `Play("Success")` every frame. `solved` is never cleared if the gears later leave the answer. `startClock` also runs from inactive `InstaSolve` and marks the watch solved with no gear check | `AnswerCheckPocketWatch.cs:67-90`; `hub` `InstaSolve` `m_IsActive: 0` |
 | F08-38 | P1 | CODE | `Pocketwatch Puzzle` is not in `PlayerMovement.Canvases`, so the player can walk while it is open. `Exit` hides the puzzle, shows `TuitorialPopup`, and shows `Inventory Canvas` | `PlayerMovement.cs:68-77`; `hub` `Player2` `Canvases`; `hub` `Pocketwatch Puzzle/Exit` `onClick` |
-| F08-39 | P1 | CODE | At midnight `WatchCtrl` opens `Inventory Canvas`, hides `Clock Base`, then closes the inventory. `inv.Count()` on empty `PlyInventory` is 0, so it always takes the `AddItem` branch. The `workbench` branch would throw: `workbench` is `{fileID: 0}` | `WatchCtrl.cs:33-52`; `hub` `WatchCtrl` `inv` / `workbench`; `Inventory.cs:145-156` |
+| F08-39 | P1 | CODE | T-160 stopped the midnight `Inventory Canvas` flash. `inv.Count()` on empty `PlyInventory` is still 0, so the grant still takes the `AddItem` branch. The `workbench` branch would throw: `workbench` is `{fileID: 0}`. T-115 still owns the grant | `WatchCtrl.cs`; `hub` `WatchCtrl` `inv` / `workbench`; `Inventory.cs:145-156` |
 | F08-40 | P2 | CODE | Big, med, and small answers are drawn from 0–11, 0–4, and 0–1, while the gears have 13, 6, and 3 slots. Slot 12, 5, and 2 can be reached and are never the displayed answer. Displayed numbers are answer+1 | `AnswerCheckPocketWatch.cs:40-59`; `RotationBigGear.cs:11-15`; `hub` start `Bigmovement`/`Medmovement`/`Smallmovement` 0 |
 | F08-41 | P2 | SUSPECT | Watch gears are layer 0 sprites with trigger `CircleCollider2D`s and `OnMouseOver`. `Main Camera` has no `Physics2DRaycaster`. Confirm in Play Mode that a click on a gear turns that gear and its neighbours | `hub` `BigGear` / `Medgear` / `SmallGear`; `RotationBigGear.cs:35-60`; `Main Camera` components |
 | F08-42 | P2 | CODE | Left click on `BigGear` or `Medgear` calls `manager.Play("Lock Turn")` with no null check, then `playSound`. `SmallGear` only uses `playSound`, which does check. `AnswerCheckPocketWatch.Update` also calls `manager.Play` with no null check | `RotationBigGear.cs:40, 139-144`; `RotationMedGear.cs:37`; `RotationSmallGear.cs:127-132`; `AnswerCheckPocketWatch.cs:70` |
@@ -1035,3 +1036,25 @@ that door.
 - **Follow-ups:** T-168 (hide lock after solve), T-169 (Play Mode confirmation). T-166 still owns the
   photo-wall numeral read. T-156 still owns a collider bypass of the padlock door. T-218 still owns
   unused `LockUnlock`.
+
+### 2026-12-23 09:26 · T-160 · grok-k7p2 · VERIFY
+- **Changed:** After midnight the journal `Clock Puzzle` button stays available, so the player can open
+  `Pocketwatch Puzzle` without an Inspector enable. `ButtonConttl` still hides leftover `Coin Puzzle` and
+  `Photo Puzzle`. `WatchCtrl` finds `Clock Puzzle` even while `Character Panel` is inactive, hides it
+  before `Clock` 1680, and shows it from 1680 until the watch is solved. Midnight no longer opens
+  `Inventory Canvas`. The 1680 break time and the Gear 1–3 grant are unchanged.
+- **Files:** `3OclockHorror/Assets/Alpha Test/Scripts/Puzzles and UI/WatchCtrl.cs`,
+  `3OclockHorror/Assets/Alpha Test/Scripts/Puzzles and UI/ButtonConttl.cs`,
+  `docs/plan/features/F08-puzzles.md`, `docs/plan/BOARD.md`
+- **Verified:** `unity recompile --project-path "D:\3OclockHorror-Fresh\3OclockHorror"` exit 0 after Play
+  Mode on the shared editor had stopped. Console compile flag was clear. **Not verified:** Play Mode.
+  The Unity editor lock was held by T-167, and that session was in Play Mode again before this task could
+  take the lock.
+- **To verify:** From a new `hub` run, confirm `Clock Puzzle` is hidden in the journal before midnight.
+  Set `clockCntrl.Clock` to 1680. Confirm HUD `Clock Base` hides and `Inventory Canvas` stays closed.
+  Open the journal and confirm `Clock Puzzle` is visible while Coin and Photo stay hidden. Click
+  `Clock Puzzle` and confirm `Pocketwatch Puzzle` opens. Close it and confirm the HUD clock is still
+  hidden. Solve the watch and confirm the HUD clock returns. Opening the watch can still hang on
+  F08-35 / T-161.
+- **Follow-ups:** none. T-161 still owns the answer hang. T-115 still owns the gear grant. T-164 still
+  owns the full pocket-watch Play Mode pass.

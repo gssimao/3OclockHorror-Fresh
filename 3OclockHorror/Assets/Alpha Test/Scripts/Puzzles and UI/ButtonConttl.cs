@@ -9,6 +9,10 @@ public class ButtonConttl : MonoBehaviour
     void Start()
     {
         //myRecipie.myButton = this.gameObject;
+        // Clock Puzzle stays under WatchCtrl: hidden until midnight, then shown.
+        // Coin and Photo journal buttons are leftovers and stay hidden.
+        if (gameObject.name == "Clock Puzzle")
+            return;
         this.gameObject.SetActive(false);
     }
 }
