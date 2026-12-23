@@ -132,7 +132,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | DONE | grok-e4c2 | 2026-12-23 06:26 | Play Mode steps for F06-11 and F06-12 are under T-137 |
 | T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | DONE | grok-b8d3 | 2026-12-23 07:22 | Play Mode steps for F07-11 are under T-140 and T-143 |
 | T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | DONE | grok-c584 | 2026-12-23 08:22 | Openers and dependency table done. Per-puzzle audits are T-211 to T-218. F08 stays PARTIAL |
-| T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
+| T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | IN PROGRESS | grok-f9a2 | 2026-12-23 09:20 | |
 | T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | OPEN | — | — | |
 | T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Confirm WestHallway route |
 | T-212 | Audit the drawing puzzle and red book | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Curse re-fire is T-132 |
