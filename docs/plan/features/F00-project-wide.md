@@ -142,3 +142,17 @@ folder layout, and cleanup work that spans several features. Numbers come from [
 - **Verified:** `git ls-files 3OclockHorror/Logs 3OclockHorror/UserSettings` prints nothing. `git check-ignore -v` matches a file in each folder and both untracked files to the new rules, and does not match `.vsconfig` or a sprite under `First Floor/Library/`. Writing a new file into `Logs/` and `UserSettings/` produced no `git status` output. Not done: opening and closing the Unity editor itself; the probe files stand in for that, and since both folders are wholly ignored and untracked, editor writes there cannot show up.
 - **Follow-ups:** none. Note for other clones: pulling this commit deletes the 11 untracked files from that clone's disk (git removes files a pulled commit stops tracking, if they were unmodified). That is harmless: Unity recreates `Logs/` and `UserSettings/` on the next editor start (window layout and editor preferences reset to defaults), and the `.slnx` is regenerated when scripts are opened from the editor.
 - **Commit attribution:** Two other agents (T-002, T-203) were committing from this same working folder at the same moment. The index removals for this task were staged when `grok-k7p2` committed, so they landed in commit `5dbb151` ("T-002: claim"), not in `c34c02e` (this task's commit, which holds `.gitignore`, the log, and the board). The end state on `main` is correct; history was not rewritten. See Q-08.
+
+### 2026-12-22 18:16 · T-002 · grok-k7p2 · VERIFY
+- **Changed:** README section 6 now records a tested batch-mode compile command, how to read success from the log, the
+  limits of that command, and a Play Mode smoke test with one action per feature (F01–F11). No project file was edited.
+- **Files:** `docs/plan/README.md`, `docs/plan/BOARD.md`, `docs/plan/features/F00-project-wide.md`.
+- **Verified:** Ran the documented command twice with the editor closed. Both runs exited 0. First run: 17 s, log 36,255
+  bytes, `CompileScripts: 6618.297ms`, `Exiting batchmode successfully now!`, return code 0, no `error CS`. Second run:
+  8 s, `CompileScripts: 1106.498ms`, same success lines. Re-read README section 6 against those logs. Not verified:
+  Play Mode smoke run (item 3). BASELINE section 6 was not updated.
+- **To verify:** Open the project in the editor, follow the Play Mode smoke test in README section 6 from the main menu
+  through one action per feature, then search the editor log for `Exception` and copy the counts into BASELINE section 6.
+  After that, T-002 can move from `VERIFY` to `DONE`.
+- **Follow-ups:** none. Claim commit `5dbb151` also contained T-001's already-staged index removals because this working
+  folder is shared; see T-001's log and Q-08. Later commits for this task name paths explicitly.

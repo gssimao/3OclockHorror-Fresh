@@ -176,14 +176,87 @@ Rules for agents:
 
 How to check work today:
 
-- **Compile check:** Unity is installed at `D:\Unity\6000.3.5f2\Editor\Unity.exe`. A batch-mode compile command has not
-  been tried yet; establishing and recording it is task T-002. Until then, opening the project in the editor and
-  reading the Console is the compile check. Unity batch mode cannot run while the editor has the same project open.
-- **Runtime errors:** the editor writes to `%LOCALAPPDATA%\Unity\Editor\Editor.log` (and `Editor-prev.log` for the previous
-  session). Search it for `Exception` after a play session. This is where the `RUNTIME` findings came from.
-- **Play Mode smoke test** (the minimum for any gameplay change): start from the main menu, start the game, walk through
-  two doors, open a container and move an item, open and close the journal, open the pause menu, let a typewriter message
-  play to the end. Then check the Console for errors. T-002 will extend this list.
+### Compile check (batch mode)
+
+Unity is installed at `D:\Unity\6000.3.5f2\Editor\Unity.exe`. Close the Unity editor first: batch mode cannot open a
+project the editor already has open. On Windows, `Unity.exe` is a GUI-subsystem program, so a plain call from
+PowerShell returns immediately and does **not** wait. Use `Start-Process -Wait`.
+
+```powershell
+$log = Join-Path $env:TEMP "3oh-compile.log"
+if (Test-Path $log) { Remove-Item $log -Force }
+$unity = "D:\Unity\6000.3.5f2\Editor\Unity.exe"
+$project = "D:\3OclockHorror-Fresh\3OclockHorror"
+$p = Start-Process -FilePath $unity -ArgumentList @(
+  "-batchmode", "-nographics", "-quit", "-accept-apiupdate",
+  "-projectPath", $project, "-logFile", $log
+) -Wait -PassThru -NoNewWindow
+Write-Host "EXIT=$($p.ExitCode)"
+Select-String -Path $log -Pattern "error CS|Scripts have compiler errors|Exiting batchmode successfully|return code"
+```
+
+A successful compile has all of the following:
+
+- Process exit code `0`.
+- The log contains `Exiting batchmode successfully now!` and `return code 0`.
+- The log contains no `error CS` and no `Scripts have compiler errors`.
+- The log contains `CompileScripts:` (scripts were actually compiled, not skipped).
+
+Measured on this machine on 2026-12-22, with `Library/` already present: first run 17 seconds (script compile 6.6 s),
+second run 8 seconds (script compile 1.1 s). Both exited 0. A first run on a machine with no `Library/` reimports
+every asset and takes much longer.
+
+Limits:
+
+- Cannot run while the editor has this project open.
+- `-nographics` turns console log output off; `-logFile` is required or there is no log to read.
+- `-accept-apiupdate` is required in batch mode; without it the API updater does not run and scripts can fail to compile.
+- This command compiles scripts. It does not enter Play Mode and does not prove the game runs.
+- Harmless lines that appeared in the successful logs: licensing-client validation noise; YAML GUID parser warnings on
+  `Transparent.mat.meta` and `RoomLayout.prefab.meta`; a TextMesh Pro font message on quit. None of those are compile
+  failures.
+
+If the editor is already open, the compile check is the Console after the scripts reload. Say which method you used.
+
+### Runtime errors
+
+The editor writes to `%LOCALAPPDATA%\Unity\Editor\Editor.log` (and `Editor-prev.log` for the previous session).
+Search it for `Exception` after a play session. This is where the `RUNTIME` findings came from.
+
+### Play Mode smoke test
+
+Do this after any gameplay change, and after any change that could affect a scene load. Start from a closed editor,
+open `3OclockHorror/` in Unity 6000.3.5f2, open `Main_Menu_Alpha_(options)`, and enter Play Mode. One action per
+feature is listed so a regression in any feature has a chance to show up. Known defects that already throw or fail
+are marked; record them, and treat any **new** exception as a failure of the change under test.
+
+1. **F09 Scene flow.** The menu loads. Theme music plays. Click **Start Button**. `hub` loads and the menu unloads.
+2. **F10 Audio.** On the menu, open Options and move the Volume slider. Known: this currently throws
+   `NullReferenceException` in `AudioManager.updateVolume` (F10-01). After Start, walking indoors should play footsteps.
+3. **F01 Input.** WASD or arrow keys move the player. `E` interacts. `Esc` opens the pause menu. Close it with `Esc`.
+4. **F02 Rooms, doors, light.** Walk through two doors. The screen fades, the player appears in the next room, and the
+   light mask is visible. Do not hold `E`: that currently shrinks the light (F02-01).
+5. **F03 Inventory.** Stand at a world container and press `E`. Known: `ContainerControl` containers currently throw
+   `NullReferenceException` in `Inventory.OpenInv` (F03-01). If a container UI does open, move one item.
+6. **F04 Messages and notes.** Let a typewriter message play to the end, or click through it. Open a world note with
+   `E` and close it. Time should pause while the note is open.
+7. **F05 Clock and sanity.** The clock is visible and advances while the player is indoors. After about 4 minutes of
+   indoor time the Watcher can appear; after about 8 minutes the Blind Creep can appear. Do not rely on dying as a
+   smoke step: game over is currently broken (F05-01).
+8. **F06 Watcher.** If the Watcher is active, enter a room with candles and confirm the Watcher can blow them out or
+   drain sanity when close. If the session is too short for the Watcher to spawn, write that down.
+9. **F07 Blind Creep.** If the Blind Creep is active, walk in the same room so she can hear movement. If traps are
+   active (about 28 minutes of indoor time), do not treat an untested trap as a pass.
+10. **F08 Puzzles.** Open one puzzle the current inventory allows (the coin table or photo wall if you can reach it)
+    and close it. Solving a puzzle is not required for the smoke test.
+11. **F11 UI.** With the player not standing in an interaction trigger, press `E` to open the journal, turn a page if
+    you can, and close it. Confirm the pause menu still opens with `Esc`.
+
+Then stop Play Mode, open the Console, and search `%LOCALAPPDATA%\Unity\Editor\Editor.log` for `Exception`. Write
+down every exception, including the known ones, with counts.
+
+T-002 item 3 (one recorded full smoke run, with exceptions copied into BASELINE section 6) is still waiting on a
+Play Mode session. Until that run is logged, treat the list above as the procedure, not as a result.
 
 ## 7. Templates
 
