@@ -53,7 +53,7 @@ README section 6.
 | F05 | Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | DONE | T-205 |
 | F06 | The Watcher | [F06](features/F06-watcher.md) | DONE | T-206 |
 | F07 | The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | DONE | T-207 |
-| F08 | Puzzles | [F08](features/F08-puzzles.md) | NOT STARTED | T-208 |
+| F08 | Puzzles | [F08](features/F08-puzzles.md) | PARTIAL | T-208 |
 | F09 | Scene flow, pause menu, game over, endings | [F09](features/F09-scene-flow-endings.md) | PARTIAL | T-209 |
 | F10 | Audio | [F10](features/F10-audio.md) | PARTIAL | T-210 |
 | F11 | UI and UX | [F11](features/F11-ui-ux.md) | NOT STARTED | T-401 |
@@ -116,6 +116,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-141 | Make beartraps player-only and include the Dining trap | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | F07-14, F07-15. Confirm Dining in Play Mode first |
 | T-142 | Point the coin summoners at the live chests | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | F07-13. Needs Q-02. `hub.unity` lock |
 | T-143 | Confirm Creep patrol, chase, hit, and traps in Play Mode | [F07](features/F07-blind-creep-traps.md) | P2 | OPEN | — | — | F07-11, F07-03, F07-14, F07-15. Read-only; steps in F07 |
+| T-144 | Make the coin-table opener stop waiting forever | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-08, F08-10. Hint replay is T-112 |
 
 ## Phase 2 — Feature audits
 
@@ -130,9 +131,17 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | DONE | grok-a74f | 2026-12-23 05:25 | Play Mode steps for F05-22 and F05-23 are under T-135 |
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | DONE | grok-e4c2 | 2026-12-23 06:26 | Play Mode steps for F06-11 and F06-12 are under T-137 |
 | T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | DONE | grok-b8d3 | 2026-12-23 07:22 | Play Mode steps for F07-11 are under T-140 and T-143 |
-| T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | IN PROGRESS | grok-c584 | 2026-12-23 08:19 | Large: split per puzzle into T-211 onwards before starting |
+| T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | DONE | grok-c584 | 2026-12-23 08:22 | Openers and dependency table done. Per-puzzle audits are T-211 to T-218. F08 stays PARTIAL |
 | T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
 | T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | OPEN | — | — | |
+| T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Confirm WestHallway route |
+| T-212 | Audit the drawing puzzle and red book | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Curse re-fire is T-132 |
+| T-213 | Audit the pocket watch | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Gear grant is T-115 |
+| T-214 | Audit the padlock | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208 and T-215. Confirm F08-12 in Play Mode first |
+| T-215 | Audit the photo wall | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208 |
+| T-216 | Audit the skull statues | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Floor 3 needs T-119 |
+| T-217 | Audit the scavenger-hunt gear puzzle | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Tutorial branch needs Q-03 |
+| T-218 | Audit unused, tutorial, and amulet puzzle scripts | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | Needs T-208. Do not delete; Q-03 and Q-06 |
 
 ## Phase 3 — Efficiency and structure
 
@@ -149,7 +158,7 @@ Do not start these until the feature they touch has `Audit: DONE` and its phase 
 | T-307 | Remove or archive scenes that are not in the build | [F00](features/F00-project-wide.md) | P3 | BLOCKED | — | — | Needs Q-03 and Q-06 |
 | T-308 | Retire the inventory system that is not kept | [F03](features/F03-inventory-containers-crafting.md) | P1 | BLOCKED | — | — | Needs T-101 and Q-02. T-203 recommends retiring Inv2 |
 | T-309 | Keep runtime state out of `Item` assets | [F03](features/F03-inventory-containers-crafting.md) | P2 | OPEN | — | — | |
-| T-310 | Merge near-duplicate scripts | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | After T-208 |
+| T-310 | Merge near-duplicate scripts | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | After F08 audits T-211 to T-218 |
 | T-311 | Project layout and naming | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | Last in phase 3; run alone |
 | T-312 | Package audit | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |
 | T-313 | Asset import audit (audio is 130.8 MB) | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |
