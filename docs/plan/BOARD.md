@@ -33,7 +33,7 @@ Scene files cannot be merged by hand. Take the lock before editing a scene, rele
 | `Ending.unity` | — | — | — |
 | `StartScene.unity` | — | — | — |
 | Prefabs and ScriptableObject assets | — | — | — |
-| Unity editor (Play Mode, or a scene open in the editor) | opus-r7m2 | T-136 | 2026-12-23 09:05 |
+| Unity editor (Play Mode, or a scene open in the editor) | — | — | — |
 
 The prefabs row is one lock for any edit to a `.prefab` or `.asset` file. Name the files in the `Task` column.
 
@@ -108,7 +108,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-133 | Hide screen veins when sanity rises above 20 | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-19. Shares `SanityManager.cs` with T-103, T-104, T-116 |
 | T-134 | Stop the post-3 AM drain while time is stopped | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-18. Shares `clockCntrl.cs` with T-105 and T-116 |
 | T-135 | Confirm the death video and the Creep time-pass watch | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-22, F05-23. Play Mode first; steps in F05 |
-| T-136 | Stop Watcher jumps from throwing on a null or empty spawn | [F06](features/F06-watcher.md) | P0 | IN PROGRESS | opus-r7m2 | 2026-12-23 08:52 | F06-07, F06-08. `floor3Rooms[0]` is null. Player starts in `F1HubRoom` with no spawn |
+| T-136 | Stop Watcher jumps from throwing on a null or empty spawn | [F06](features/F06-watcher.md) | P0 | DONE | opus-r7m2 | 2026-12-23 09:20 | Checked in Play Mode via the Unity CLI; see F06 log. F06-07, F06-08. `floor3Rooms[0]` is null. Player starts in `F1HubRoom` with no spawn |
 | T-137 | Make the hallway jumpscare play through once | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | F06-11, F06-12. Play Mode first; steps in F06 |
 | T-138 | Cut Watcher per-frame work and sound-flag flicker | [F06](features/F06-watcher.md) | P2 | OPEN | — | — | F06-03, F06-04. Do not change distances or the 13 s cooldown |
 | T-139 | Repair the Blind Creep floor grids and floor-3 entrances | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | F07-12. Needs T-106 and T-120. `hub.unity` lock |
@@ -139,6 +139,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-164 | Confirm the pocket watch in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-34, F08-35, F08-36, F08-37, F08-38, F08-41. Read-only; steps in F08 |
 | T-165 | Snap a photo back when the closest slot is taken | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-44, F08-48. `LPhotoCntrl.cs`. Do not change padlock numerals |
 | T-166 | Confirm the photo wall shuffle, drag, and numerals in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-12, F08-44, F08-45, F08-47, F08-52. Read-only; steps in F08 |
+| T-167 | Slide the journal notification out once | [F11](features/F11-ui-ux.md) | P1 | OPEN | — | — | F11-09 is RUNTIME: about 2,000 errors in 30 s of `hub` at an uncapped frame rate. `NotifCntrl.cs` |
 
 ## Phase 2 — Feature audits
 

@@ -33,6 +33,10 @@ public class room : MonoBehaviour
         Debug.Log("Watcher trying to spawn at " + i);
         return watcherSpawn[i];
     }
+    public bool HasWatcherSpawn()
+    {
+        return watcherSpawn != null && watcherSpawn.Length > 0;
+    }
     public connectedPatrolPoint getEntrancePoint()
     {
         return entrancePoint;

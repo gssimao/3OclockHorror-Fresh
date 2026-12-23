@@ -21,7 +21,6 @@ public class WatcherAI : MonoBehaviour
     public Animator watcherAnim;
     public Animator circleAnim;
 
-    int randInd;
     public bool candlesOut;
     public bool isPlaying = false;
     public bool isFarPlaying = false;
@@ -32,7 +31,6 @@ public class WatcherAI : MonoBehaviour
     List<CandleScript> CandlesOn = new List<CandleScript>();
     float ovTimer;
     public float distance;
-    int plyIndex;
     public float plyAngle = 0;
     public bool WatcherHallway = false;
 
@@ -272,56 +270,22 @@ public class WatcherAI : MonoBehaviour
     {
         CheckRoom();
 
-        if (emptyRoomCount == 0)
-        {
-            int i = 0;
-            randInd = Random.Range(0, Rooms.Length);
-            while (currentRoom == Rooms[randInd] && i < 10) // Makes sure the Watcher does not try to teleport to the same room
-            {
-                randInd = Random.Range(0, Rooms.Length);
-                i++;
-            }
-
-            ChangeRoom(Rooms[randInd]);
-        }
-        else if(emptyRoomCount == 1)
-        {
-            plyIndex = FindPlayerRoom();
-
-            int i = 0;
-            randInd = Random.Range(0, Rooms.Length);
-            while (currentRoom == Rooms[randInd] && i < 10) // Makes sure the Watcher does not try to teleport to the same room
-            {
-                randInd = Random.Range(0, Rooms.Length);
-                i++;
-            }
-
-            ChangeRoom(Rooms[randInd]);
-        }
-        else if(emptyRoomCount == 2)
-        {
-            plyIndex = FindPlayerRoom();
-
-            int i = 0;
-            randInd = Random.Range(0, Rooms.Length);
-            while (currentRoom == Rooms[randInd] && i < 10) // Makes sure the Watcher does not try to teleport to the same room
-            {
-                randInd = Random.Range(0, Rooms.Length);
-                i++;
-            }
-
-            if (Rooms[randInd].getWatcherSpawn() != null)
-            {
-                this.transform.position = Rooms[randInd].getWatcherSpawn().transform.position;
-            }
-            ChangeRoom(Rooms[randInd]);
-        }
-        else// if emptyRoomCount >= 3
+        // After three misses the Watcher goes to the player's room, unless that room has nowhere to put him
+        // (F1HubRoom and 17 others have no spawn); then it is an ordinary random jump and the miss count keeps growing.
+        if (emptyRoomCount >= 3 && CanJumpTo(playerRoom))
         {
             ChangeRoom(playerRoom);
             if (manager != null)
             {
                 manager.Play("Watcher room", true);
+            }
+        }
+        else
+        {
+            room target = PickRandomRoom();
+            if (target != null)
+            {
+                ChangeRoom(target);
             }
         }
 
@@ -375,21 +339,6 @@ public class WatcherAI : MonoBehaviour
         return true; // there are candles on
     }
 
-    int FindPlayerRoom() //Finds the index of the room the player is in
-    {
-        int plyIndex = 0;
-
-        for(int i = 0; i < Rooms.Length; i++)
-        {
-            if(Rooms[i] != playerRoom)
-            {
-                plyIndex = i;
-            }
-        }
-
-        return plyIndex;
-    }
-
     void CheckRoom() //Checks to see if the room the watcher is in has the player
     {
         if (currentRoom == playerRoom)
@@ -406,9 +355,38 @@ public class WatcherAI : MonoBehaviour
         }
     }
 
+    bool CanJumpTo(room target)
+    {
+        return target != null && target.HasWatcherSpawn();
+    }
+
+    // Floor lists can hold empty slots (floor3Rooms[0] is null in hub), so only real rooms with a spawn are candidates.
+    room PickRandomRoom()
+    {
+        List<room> candidates = new List<room>();
+        foreach (room r in Rooms)
+        {
+            if (r != currentRoom && CanJumpTo(r))
+            {
+                candidates.Add(r);
+            }
+        }
+
+        if (candidates.Count == 0)
+        {
+            return CanJumpTo(currentRoom) ? currentRoom : null;
+        }
+        return candidates[Random.Range(0, candidates.Count)];
+    }
+
     public void ChangeRoom(room target)
     {
         playerRoom = player.GetComponent<PlayerMovement>().myRoom;
+        if (!CanJumpTo(target))
+        {
+            Debug.LogWarning("Watcher cannot jump to " + (target != null ? target.name : "a missing room") + ": no spawn point.");
+            return;
+        }
         if (abandonment)
         {
             int rand = Random.Range(0, 2);

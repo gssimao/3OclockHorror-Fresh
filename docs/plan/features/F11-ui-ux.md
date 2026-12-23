@@ -41,11 +41,19 @@ Counted from the scene files. All but two texts use the legacy `UnityEngine.UI.T
 | F11-06 | P2 | CODE | Player-facing text is hard-coded in scripts in places (door hints, the notification title, ending titles), which blocks consistent wording and any translation | `roomCntrl.cs:215`; `NotifCntrl.cs:19`; `EndingFade.cs:96, 126, 156` |
 | F11-07 | P3 | CODE | Legacy `Text` is used for nearly all UI. It scales less cleanly than TextMeshPro, which is already installed | Table above |
 | F11-08 | P3 | CODE | `Tooltip` recomputes distance and rewrites its text every frame, and its prompt text is one static string shared by everything | `Tooltip.cs:15, 24-41` |
-| F11-09 | P3 | CODE | `NotifCntrl` starts a new tween on every frame after four seconds until the first one completes | `NotifCntrl.cs:45-50` |
+| F11-09 | P1 | RUNTIME | `NotifCntrl` starts a new 1.5 s tween on every frame after four seconds until the first one completes, and clears `hasPlayed` every frame, so `"Writing"` is requested again each frame. At a high frame rate this exhausts LeanTween's tween pool: `moveY` returns null, `.setOnComplete` throws, `resetCanvas` never runs, and it throws every frame from then on. Seen during T-136: about 2,000 errors (half LeanTween "run out of available spaces", half `NullReferenceException` at `NotifCntrl.cs:48`) within 30 s of entering `hub` in a windowless editor with an uncapped frame rate. At a capped 60 fps it would start about 90 tweens per notification and may not overflow | `NotifCntrl.cs:36-51`; Unity Console during T-136 (F06 work log, 2026-12-23) |
 | F11-10 | P3 | CODE | The ending screen shows "Final Time" twice (F09-07); message text has typos and stray characters (F04-07) | See those findings |
 | F11-11 | P2 | SUSPECT | The opening narration after **Start Story** may not fit the screen at aspect ratios other than 16:9: in one capture the first words of each line were cut off at the left edge. Seen once, in an editor with no window whose Game view was 1078 by 823. Not checked at 16:9 or in a build | Play Mode capture during T-004 (F00 work log, 2026-12-22); check in T-401 |
 
 ## Tasks
+
+### T-167 — Slide the journal notification out once
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F11-09
+- **Problem:** The "New Journal Entry!" notification starts a new slide-out tween every frame after four seconds. On a fast machine that floods the Console with errors, and the notification never resets.
+- **Files:** `NotifCntrl.cs`.
+- **Done when:** Each time the notification is shown, it slides in, stays four seconds, slides out with exactly one tween, resets, and plays `"Writing"` once. Entering `hub` produces no LeanTween or `NotifCntrl` error at an uncapped frame rate.
+- **Verify:** Play `hub` in a windowless editor through the Unity CLI (uncapped frame rate) for 60 seconds; `unity command console get --level error` shows no `NotifCntrl` or LeanTween entry. Trigger a second journal entry and check that it shows and hides again.
+- **Notes:** Keep the 4 s hold and the 1.5 s slide. A one-shot flag set when the slide-out starts, cleared in `resetCanvas` or `OnEnable`, is enough. Not a scene change.
 
 ### T-401 — UI and UX audit and plan
 - **Priority:** P1 · **Phase:** 4
