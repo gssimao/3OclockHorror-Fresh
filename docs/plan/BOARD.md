@@ -130,7 +130,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | DONE | grok-a74f | 2026-12-23 05:25 | Play Mode steps for F05-22 and F05-23 are under T-135 |
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | DONE | grok-e4c2 | 2026-12-23 06:26 | Play Mode steps for F06-11 and F06-12 are under T-137 |
 | T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | DONE | grok-b8d3 | 2026-12-23 07:22 | Play Mode steps for F07-11 are under T-140 and T-143 |
-| T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Large: split per puzzle into T-211 onwards before starting |
+| T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | IN PROGRESS | grok-c584 | 2026-12-23 08:19 | Large: split per puzzle into T-211 onwards before starting |
 | T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
 | T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | OPEN | — | — | |
 
