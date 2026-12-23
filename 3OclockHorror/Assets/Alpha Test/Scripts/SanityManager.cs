@@ -245,7 +245,8 @@ public class SanityManager : MonoBehaviour
     {
         deathVP.gameObject.SetActive(true);
 
-        while(!deathVP.isPrepared)
+        // The player reports prepared a frame before it reports playing, so wait for playback itself to begin.
+        while(!deathVP.isPlaying)
         {
             yield return null;
         }
