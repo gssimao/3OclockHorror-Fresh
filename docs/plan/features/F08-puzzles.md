@@ -1,7 +1,7 @@
 # F08 — Puzzles
 
-**Audit:** PARTIAL (2026-12-23, T-208, grok-c584). Opener scripts and the first-pass dependency table are done.
-Each puzzle's own logic is still unread in full; those audits are T-211 to T-218. Play Mode was not run.
+**Audit:** PARTIAL (2026-12-23, T-208, grok-c584; coin table T-211, grok-e3c7). Opener scripts, the first-pass
+dependency table, and the coin table are done. Remaining puzzle logic is T-212 to T-218. Play Mode was not run.
 
 ## Scope
 
@@ -12,6 +12,7 @@ Each puzzle's own logic is still unread in full; those audits are T-211 to T-218
 | | `Alpha Test/Scripts/Puzzles and UI/` | `riddleOpener.cs` †, `mover.cs` † | 148 | 0 |
 | | `Assets/` (loose) | `redbookOpener.cs` | 43 | 1 |
 | Coin table | `Alpha Test/Scripts/Coin Puzzle/` | `TableManager.cs` | 1,123 | 1 |
+| | `Assets/` (loose) | `CoinEnding.cs` | 129 | 1, on `CoinEndScene` |
 | Pocket watch | `Alpha Test/Scripts/Clock Puzzle/` | `AnswerCheckPocketWatch.cs`, `RotationBigGear.cs`, `RotationMedGear.cs`, `RotationSmallGear.cs` | 553 | 1 each |
 | | `Alpha Test/Scripts/Puzzles and UI/` | `WatchCtrl.cs`, `GearRotation.cs` | 122 | 1, 3 |
 | Photo wall | `Alpha Test/Scripts/Inv2/ItemS/Photo Puzzle/` | `PhotoController.cs`, `LPhotoCntrl.cs` | 199 | 1, 6 |
@@ -41,7 +42,8 @@ GUID search on 2026-12-23: `PuzzleOpenerGA`, `PhotoPuzzleOpenerGA`, `PuzzleOpene
 `TableManager`, `WatchCtrl`, `Padlock`, `PhotoController`, `HuntCheckSolved`, `drawingPuzzle`, and
 `UpdatePillarStage` each once in `hub`. `PuzzleOpenerScript` sits on inactive `Photo Frame`. `PhotoController` and
 `HuntCheckSolved` also appear in `StartScene`. `TableManager`, `drawingPuzzle`, and `Padlock` also appear in unused
-test scenes.
+test scenes. T-211 GUID search: `TableManager` once in `hub` on `CoinPuzzle/table`, and once in unused
+`Test Scenes/Coin Puzzle/New Scene.unity`. `CoinEnding` once in `hub` on `CoinEndScene`.
 
 ## How it works today
 
@@ -58,7 +60,7 @@ panel is opened and how those flags connect. The solve logic of each puzzle is l
 
 | World object | Room | Script | Opens | Gate |
 |---|---|---|---|---|
-| `New PuzzleTable` | WestHallway | `PuzzleOpenerGA` | `CoinPuzzle` (starts inactive) | Journal `ContainerItems` ID 1 must hold Coin1–Coin4; those four items are then removed |
+| `New PuzzleTable` | floor-2 `WestHallway` | `PuzzleOpenerGA` | `CoinPuzzle` (starts inactive) | Journal `ContainerItems` ID 1 must hold Coin1–Coin4; those four items are then removed |
 | `New Photo Frame` | LivingRoom | `PhotoPuzzleOpenerGA` | `PhotoPuzzle` (starts inactive) | Journal must hold Photo 2–5; those four items are then removed |
 | `RedBook` | (world object, tag `Interactible`) | `redbookOpener` | `RedBook` canvas (starts inactive) | Distance `< 0.25` and `E`; no item check |
 | `Door(HubToWestHall)` | hub to WestHallway | `DoorTeleport` with `RomanNumeralLocker` 1 | `Lock` canvas (starts inactive) | Padlock not yet solved (T-214) |
@@ -93,8 +95,8 @@ replays (`:64-71`).
 Hints: `coinPuzzle into` (two lines, `playOnlyOnce` 1) then the reminder `"The box required 4 unique coins."`
 (`playOnlyOnce` 1). Both hints call `TriggerMessage`, which ignores `playOnlyOnce` (F04-01, T-112).
 
-The opener never hides `CoinPuzzle`. Closing is the coin panel's job (T-211). After the first successful open,
-later `E` presses skip the item check because `SolvedPuzzle` stays true (`:42-45`).
+The opener never hides `CoinPuzzle`. Closing is the coin panel's `Exit Button` (below). After the first successful
+open, later `E` presses skip the item check because `SolvedPuzzle` stays true (`:42-45`).
 
 ### `PhotoPuzzleOpenerGA` (photo wall)
 
@@ -116,6 +118,81 @@ in `PlayerMovement.Canvases`, so opening it freezes movement. How the book close
 it is used, is T-212. `DrawingPanel` itself starts active; it is hidden only because the parent `RedBook` canvas
 starts inactive.
 
+### Coin table (`TableManager` and `CoinEnding`)
+
+`CoinPuzzle` is a Screen Space Camera canvas, sorting order 5, and starts inactive (`hub` fileID `1525165273`).
+Its children are `Table Background`, `table`, `Exit Button`, `Button Reset`, `TouchButtonsLeft`, and
+`TouchButtonsRight`. `table` holds `TableManager`, a sprite, and a trigger `BoxCollider2D` of size 13.83 by 8.1.
+`hub` wiring: `MoveSpeed` 0.5, `ExecutionTime` 0.03, `fin` 0, `endCanv` = `CoinEndScene`, coins and answer
+sprites and three blocker squares assigned. `SelectPuzzle` starts 0 and is overwritten in `Start`.
+
+The board is a 3-by-4 grid. `allCoinsPos[v, h]` holds 0 empty, 1–4 for the four coins, or 5 for a blocker.
+Coins start on the bottom row. `tablePosition` 0, 1, 2, 3 is gravity toward the bottom, left, top, and right.
+`TurnLeft` increments `tablePosition` and rotates `table` to 0/90/180/270. `TurnRight` decrements it. After each
+turn, `cueCoinUpdate` orders coins so they stack toward the new gravity, `ManagePosition` slides each coin until
+the next cell is occupied or the edge, and `checkAnswer` counts coins that sit on the matching answer cells.
+Four matches set `fin`, set `endCanvTime` to realtime now plus 2 seconds, and return true. Both turn methods
+then call `SendItem(2, 1)` (`TableManager.cs:275-278, 307-310`).
+
+`Start` always picks `SelectPuzzle = Random.Range(1, 4)` and assigns that layout to `allCoinsPos` and
+`puzzleAnswer` (`:160-181`). The three layouts and answers, with row 0 at the top:
+
+| Puzzle | Start (blockers = 5) | Answer | Commented solution path |
+|---|---|---|---|
+| 1 | `{0,0,0,5} / {0,5,0,0} / {1,2,3,4}` | `{0,0,2,5} / {0,5,0,1} / {0,3,0,4}` | r,r,l,l,r,l,l,l,r,r,r,l,r,r,r |
+| 2 | `{0,0,5,0} / {0,0,0,0} / {1,2,3,4}` | `{1,4,5,0} / {3,2,0,0} / {0,0,0,0}` | r,r,r,r,l,r,r,r,r,r,l,r,r,r,r,r,r,r,r,l,l,l,r,r,r,r,l,l,r |
+| 3 | `{0,0,0,0} / {5,5,5,0} / {1,2,3,4}` | `{4,3,2,1} / {5,5,5,0} / {0,0,0,0}` | r,r,l,r,l,r,r,l,l,r,l,r,r,l,l,r,r,l |
+
+Those paths are comments only (`:86-100`). `setPosition` places coins, blockers, and the four answer sprites
+from the chosen layout (`:1039-1118`). Answer sprites sit on the same `table` object, so they rotate with it.
+
+Input has two paths. `TouchButtonsLeft/Button` calls `TurnLeft`; `TouchButtonsRight/Button` calls `TurnRight`.
+`OnMouseOver` also turns: left click / `UI.Select` is `TurnLeft`, right or middle click / `UI.OtherSelect` is
+`TurnRight`, and only while `fin` is false (`:233-245`). The turn buttons do not read `fin`.
+`LockTableMoviment` starts false and is never set true; the lock lines are commented out (`:139, 255-257, 286-288`).
+`UnlockTable` is unused.
+
+`Button Reset` calls `ResetPuzzle` (`hub` around line 1887). That method zeros `tablePosition`, restores the
+chosen start grid, tweens the four coins, and calls `setPosition` (`:208-231`). It does not clear `fin` or hide
+`CoinEndScene`.
+
+`Exit Button` sets `CoinPuzzle` inactive and calls `AllowPlayerMovementGA` on `Player2` (`hub` around
+lines 11252-11274). `CoinPuzzle` is in `PlayerMovement.Canvases`, so opening it freezes movement until that
+button. Closing does not reset the board. `TableManager.Awake` creates and enables its own `UniversalControls`;
+`OnDisable` disables them (`:146-154`). There is no `OnEnable`.
+
+**Reward.** Every `ContainerItems.Awake` subscribes `TableManager.SendItem` (`ContainerItems.cs:19`).
+`VirtualContainer` in floor-2 `WestHallway` is ID 2, `bJournal` 0, and holds `BrokenLadder_B` in slot 0
+(`hub` fileID `1626693561585030547`). `PuzzleReward` sends slot 0 to ID 1 (`ContainerItems.cs:138-141`).
+The journal `Task_Inv` has five slots. `ReceiveItem` writes the item only if a slot is null
+(`ContainerItems.cs:102-113`). After the first grant, `VirtualContainer` slot 0 is null, so a later
+`SendItem(2, 1)` sends null and `ReceiveItem` returns (`:98`). Opening the table already removed the four coins,
+which usually frees journal slots (F03-17).
+
+**Slideshow.** `CoinEndScene` is a Screen Space Overlay canvas, starts inactive, and is not in
+`PlayerMovement.Canvases`. `TableManager.Update` sets it active only while realtime is inside the one-second
+window that starts two seconds after the solve (`:186-189`). It never sets it inactive. `CoinEnding.Start`
+then shows `chest1` and schedules the later fades (`CoinEnding.cs:30-46`). The exit `Button` on that canvas
+only hides `CoinEndScene` (`hub` around line 57889). If the player closes `CoinPuzzle` during the two-second
+wait, `TableManager.Update` stops and the slideshow never starts. `BrokenLadder_B` is already granted at the
+solve, not when the slideshow ends.
+
+**How to solve it in Play Mode, from this file.** Collect Coin1–4. Reach floor-2 `WestHallway` (route below).
+Press `E` at `New PuzzleTable`. Use the left and right turn buttons, matching the commented path for whichever
+layout appeared, or turn until the four coins sit on the answer sprites. After the match, wait for
+`CoinEndScene`, click through the chest and ladder images, and close that canvas. Close `CoinPuzzle` with
+`Exit Button`. Confirm `BrokenLadder_B` is in the journal.
+
+**WestHallway route, from `hub` wiring.** `New PuzzleTable` is a child of floor-2 `WestHallway`
+(`floorNum` 2). The padlock door `Door(HubToWestHall)` sits on `F2HubRoom` and teleports to
+`EntPoint(HubWh)` on `Door(WestHallToHub)` in that hallway. `Door(WestHallToHub)` is an unlocked auto
+`roomCntrl` back to the floor-2 hub. Floor-2 west rooms (`NWBedroom`, `Child'sRoom`, `SWBedroom`,
+`SWBathroom`) connect to that hallway and to each other. `Door(WestHallToNWBed)` lists `GreenKey`; F02 recorded
+that every `hub` door has an empty `PlayerInvetory`, so that key check never runs. Floor-3 `WestHallway` is a
+different room. `LadderToF3` needs `Fixed_Ladder`, which needs `BrokenLadder_B`, so the floor-3 hallway cannot
+be the first route to the coin table. Scene files show the padlock as the floor-2 hub entrance. Play Mode still
+has to confirm there is no collider gap (T-156).
+
 ### Leftover and unused openers
 
 `PuzzleOpenerScript` is a distance/`E` toggle written for the slot inventory. In `hub` it lives on inactive
@@ -134,7 +211,7 @@ audits. Item locations are from F03.
 | Step | Needs | Grants or unlocks | Read by |
 |---|---|---|---|
 | Collect Coin1–4 | NWBedroom, SWBathroom, LadderRoom, Child'sRoom chests | coins in the journal | `PuzzleOpenerGA` |
-| Open and solve coin table | four coins; WestHallway reachable | `BrokenLadder_B` via `TableManager.SendItem(2, 1)` (`TableManager.cs:277, 309`) | journal; later ladder mend |
+| Open and solve coin table | four coins; floor-2 `WestHallway` reachable | `BrokenLadder_B` via `TableManager.SendItem(2, 1)` (`TableManager.cs:277, 309`) | journal; later ladder mend |
 | Collect Photo 2–5 | DiningRoom, LivingRoom, Library chests; F1 hub workbench | photos in the journal | `PhotoPuzzleOpenerGA` |
 | Open photo wall | photos 2–5 | wall can be used; `PhotoController.Start` writes random dates and numerals onto Photo 1–4 | `Padlock` |
 | Solve padlock | numerals from the four wall photos | `Door(HubToWestHall).RomanNumeralLocker = false`; `Padlock.doors` unlock | west-hall `DoorTeleport` |
@@ -156,17 +233,18 @@ Endings, from F09 and the ending-room scripts (full ending audit is T-209):
 | 2 "The Night Dweller" | altar with `leftSide` false (`AltarCntrl.cs:67-71`) | crucifix door; diamond not taken |
 | 3 "The Night Cleanser" | altar with `leftSide` true (`AltarCntrl.cs:61-65`) | same as ending 1 through taking the diamond, then the altar |
 
-WestHallway is behind the padlock door, and the coin table sits in WestHallway, so the photo wall and padlock
-come before the coin table unless another route into WestHallway exists. T-211 and T-214 should confirm that
-route in Play Mode. The drawing-puzzle symbols were the old key for `rightendingdoor`; that component is
-disabled, and the live ending door is the crucifix `DoorTeleport` (F02, F03).
+The coin table sits in floor-2 `WestHallway`. Scene wiring puts the padlock on `Door(HubToWestHall)` from
+`F2HubRoom`. Floor-3 `WestHallway` is a separate room and needs the ladder that the coin reward unlocks.
+T-156 still confirms in Play Mode that no collider gap skips the padlock. The drawing-puzzle symbols were the
+old key for `rightendingdoor`; that component is disabled, and the live ending door is the crucifix
+`DoorTeleport` (F02, F03).
 
 ## Findings
 
 | ID | Pri | Label | Finding | Evidence |
 |---|---|---|---|---|
 | F08-01 | P1 | CODE | T-105 already replaced the two-second midnight window. `WatchCtrl` now breaks the watch when `Clock.Clock >= 1680` and restores it when the puzzle is solved after that. Remaining watch defects are the empty-inventory gear grant (F03-18) and whatever T-213 finds in the gear scripts | `WatchCtrl.cs:31, 54`; F05 T-105 work log |
-| F08-02 | P2 | CODE | `TableManager` is 1,123 lines in one class with 16 log calls, the largest script in the project | `TableManager.cs` |
+| F08-02 | P2 | CODE | `TableManager` is 1,123 lines (853 non-blank) in one class, the largest script in the project. It contains 16 `Debug.Log` strings; 14 are commented out and 2 live calls log an out-of-bounds `tablePosition` | `TableManager.cs`; count on 2026-12-23 |
 | F08-03 | P2 | CODE | Three gear scripts share most of their code and differ mainly in which neighbours they turn | `RotationBigGear.cs`, `RotationMedGear.cs`, `RotationSmallGear.cs`; BASELINE section 8 |
 | F08-04 | P2 | CODE | The old input API is still used next to the new one: `GearRotation` reads mouse buttons with `Input.GetMouseButtonUp` (3 instances in `hub`) and `RotationBigGear` reads `Input.mousePosition` | `GearRotation.cs:28, 34`; `RotationBigGear.cs:161, 167` |
 | F08-05 | P2 | CODE | `HuntCheckSolved` makes 12 scene-wide lookups by name or type, four of them for `"BeartrapPuzzle"` | `HuntCheckSolved.cs` |
@@ -179,6 +257,16 @@ disabled, and the live ending door is the crucifix `DoorTeleport` (F02, F03).
 | F08-12 | P2 | SUSPECT | `Padlock.Start` copies `Photo1.numeral`–`Photo4.numeral`. `PhotoController.Start` writes those numerals. If `Padlock.Start` runs first, the stored pass strings are empty or stale. `CheckAnswer` compares against the live `Item.numeral`, so the lock may still open; the copied `pass1`–`pass4` fields would still be wrong | `Padlock.cs:43-49, 62-64`; `PhotoController.cs:57-75`; `hub` `Padlock` photos start as `{fileID: 0}` |
 | F08-13 | P3 | CODE | Inactive `Photo Frame` still holds `PuzzleOpenerScript` wired to the slot inventory and unused photo messages. Live opens go through `New Photo Frame` | `hub` `Photo Frame` `m_IsActive: 0`; `PuzzleOpenerScript.cs:66-108` |
 | F08-14 | P2 | CODE | `WatchCtrl.MessageBreakClock` is unassigned in `hub`. Nothing in the current `WatchCtrl` body calls it, so this is unused wiring unless T-213 finds a caller | `hub` `Clock` `WatchCtrl.MessageBreakClock: {fileID: 0}`; `WatchCtrl.cs:20` |
+| F08-15 | P1 | CODE | After a solve, `TableManager.Update` activates `CoinEndScene` only while realtime is inside a one-second window that starts two seconds later. It never hides that canvas. Closing `CoinPuzzle` during the two-second wait stops `Update`, so the slideshow never starts. `BrokenLadder_B` is already granted at the solve | `TableManager.cs:186-189, 1028-1032`; `CoinEndScene` starts inactive; F09 coin-table slideshow notes |
+| F08-16 | P1 | CODE | `OnMouseOver` stops turning when `fin` is true, but the left and right UI buttons still call `TurnLeft` and `TurnRight`. A later return to the answer calls `SendItem(2, 1)` again. After the first grant, `VirtualContainer` slot 0 is null, so the second send is a no-op unless that slot is filled again | `TableManager.cs:235-245, 275-278, 307-310`; `hub` turn-button `onClick`; `ContainerItems.cs:98, 138-141` |
+| F08-17 | P1 | CODE | `TableManager.OnDisable` disables its `UniversalControls`, and there is no `OnEnable` to turn them back on. After the first close, `OnMouseOver` turns stop. The UI turn buttons do not use that input object, so they still work | `TableManager.cs:146-154, 233-245`; `CoinPuzzle` starts inactive |
+| F08-18 | P1 | CODE | `ResetPuzzle` restores the start grid and does not clear `fin` or hide `CoinEndScene`. After a solve, reset leaves mouse turns locked. The reset also writes `coin*Pos` with the axes swapped, then `setPosition` snaps the coins from the grid | `TableManager.cs:208-231, 235`; `hub` `Button Reset` |
+| F08-19 | P2 | CODE | `Start` always overwrites `SelectPuzzle` with `Random.Range(1, 4)`, so the Inspector value is unused. `allCoinsPos = puzzle1` (or 2 or 3) assigns the serialized array by reference, and play then mutates that layout until `ResetPuzzle` allocates a new array | `TableManager.cs:160-178, 194-205` |
+| F08-20 | P2 | CODE | `LockTableMoviment` is never set true. Turns can be stacked while the 0.5 s LeanTween is still running. `UnlockTable` has no caller | `TableManager.cs:139, 248-257, 286-288` |
+| F08-21 | P2 | SUSPECT | A left click on a turn button may also hit `OnMouseOver` on `table`, because `UI.Select` is the left mouse button and the table collider is large. That would turn twice. Confirm in Play Mode before changing input | `TableManager.cs:237-243`; `UniversalControls.inputactions` `Select` = `<Mouse>/leftButton`; `hub` `table` `BoxCollider2D` 13.83 by 8.1 |
+| F08-22 | P2 | CODE | `CoinEnding.Start` runs only the first time `CoinEndScene` activates. Tick 1 shows `chest2` and `ladder` together, then fades `chest1` again. The slideshow exit hides only `CoinEndScene`; `CoinPuzzle` stays open until its own `Exit Button` | `CoinEnding.cs:30-46, 82-126`; `hub` `CoinEndScene` exit `onClick` |
+| F08-23 | P1 | CODE | If the journal has no null slot when the table is solved, `ReceiveItem` leaves `BrokenLadder_B` in `VirtualContainer`. Opening the table removes the four coins first, which usually frees slots. A full journal still drops the reward | `ContainerItems.cs:102-113`; `Task_Inv` five slots; F03-17 |
+| F08-24 | P1 | CODE | Scene wiring: the coin table is in floor-2 `WestHallway`. The floor-2 hub entrance is padlock `Door(HubToWestHall)`. Floor-3 `WestHallway` is a different room and needs `Fixed_Ladder`. A Play Mode walk is still required to rule out a collider gap | `hub` `New PuzzleTable` parent `WestHallway` `floorNum` 2; `Door(HubToWestHall)` `RomanNumeralLocker` 1; `LadderToF3` |
 
 ## Tasks
 
@@ -286,6 +374,36 @@ disabled, and the live ending door is the crucifix `DoorTeleport` (F02, F03).
   file.
 - **Notes:** Needs T-208. Trap enable time is F07. Tutorial branch depends on Q-03.
 
+### T-155 — Make the coin table grant once and keep the slideshow up
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F08-15, F08-16, F08-17, F08-18, F08-22, F08-23
+- **Problem:** Solving the coin table can miss the slideshow, lose mouse turns after a close, keep turning
+  after the solve, and drop `BrokenLadder_B` if the journal is full.
+- **Files:** `TableManager.cs`, `CoinEnding.cs`
+- **Done when:** A solve grants `BrokenLadder_B` once; `CoinEndScene` stays up until its exit button; closing
+  and reopening `CoinPuzzle` still turns the table; reset after a solve leaves a playable unsolved board, or
+  the table stays locked after the first solve; a full journal does not silently lose the ladder half.
+- **Verify:** In Play Mode, solve the table, wait for the slideshow, close it, and confirm the ladder half is
+  in the journal. Close and reopen `CoinPuzzle` and turn with both the buttons and the mouse. Press Reset
+  after a solve and confirm the recorded **Done when** behaviour. Fill the journal and solve again in a
+  throwaway session.
+- **Notes:** Do not change the three layouts, answers, or the four-coin open cost. Confirm F08-21 in T-156
+  before changing click handling. Journal capacity is also F03-17.
+
+### T-156 — Confirm the coin table, slideshow, and west-hall route in Play Mode
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F08-15, F08-21, F08-24
+- **Problem:** The coin-table audit was done from scripts and `hub` YAML. Double turns, the slideshow window,
+  and a possible padlock bypass still need a play session.
+- **Files:** Read-only.
+- **Done when:** The work log records whether floor-2 `WestHallway` can be entered without the padlock,
+  whether one click on a turn button turns once, whether `CoinEndScene` appears and stays, and whether
+  `BrokenLadder_B` arrives after a solve.
+- **Verify:** From `F1HubRoom`, take `Stairs` to `F2HubRoom` and try `Door(HubToWestHall)` before the padlock.
+  Walk the floor-2 west rooms and look for another entrance. Open the coin table with the four coins, click
+  each turn button once, solve it, and watch the slideshow. Close `CoinPuzzle` during the two-second wait on
+  a second solve if the table can be solved again.
+- **Notes:** Read-only. T-214 owns the padlock itself. T-155 should wait for the F08-21 result if that click
+  path is part of the fix.
+
 ### T-218 — Audit unused, tutorial, and amulet puzzle scripts
 - **Priority:** P2 · **Phase:** 2
 - **Problem:** Nine scripts are unused or live only in disabled `StartScene` or the amulet test scene. Their
@@ -317,3 +435,19 @@ disabled, and the live ending door is the crucifix `DoorTeleport` (F02, F03).
   alternate routes, or any per-puzzle solve rule beyond the first-pass table.
 - **Follow-ups:** T-144, T-211, T-212, T-213, T-214, T-215, T-216, T-217, T-218. T-112 still owns hint
   replay. T-115 still owns the watch gear grant. T-119 still owns the crucifix and ladder doors.
+
+### 2026-12-23 11:22 · T-211 · grok-e3c7 · DONE
+- **Changed:** F08 now records how the coin table is used after the opener, the three layouts and answers,
+  the reward path, close and reset, the slideshow, and the floor-2 west-hall route from scene wiring.
+  F08-02 was corrected: 14 of the 16 log strings are commented out. New findings F08-15 to F08-24. F08
+  stays PARTIAL until T-212 to T-218 finish.
+- **Files:** `docs/plan/features/F08-puzzles.md`, `docs/plan/BOARD.md`
+- **Verified:** Read `TableManager.cs`, `CoinEnding.cs`, `PuzzleOpenerGA.cs`, `ContainerItems.cs`,
+  `AllowPlayerMovementGA.cs`, `DoorTeleport.cs`, `Padlock.cs`, and `roomCntrl.cs` auto-door path. GUID
+  search of `TableManager` and `CoinEnding`. Read `hub` YAML for `CoinPuzzle`, `table`, turn buttons,
+  `Button Reset`, `Exit Button`, `CoinEndScene`, `VirtualContainer` ID 2, `Task_Inv`, `New PuzzleTable`,
+  `Door(HubToWestHall)`, `Door(WestHallToHub)`, floor-2 and floor-3 `WestHallway`, `Pathway(HubToWH)`,
+  `Pathway(WHToHub)`, and `LadderToF2` / `LadderToF3`. Unity CLI is not installed. **Not verified:** Play
+  Mode solve, double-click turns (F08-21), slideshow timing, or a collider bypass of the padlock.
+- **Follow-ups:** T-155 (solve, close, reset, reward), T-156 (Play Mode confirmation). T-144 still owns the
+  opener wait. T-214 still owns the padlock. F03-17 still owns the five-slot journal.

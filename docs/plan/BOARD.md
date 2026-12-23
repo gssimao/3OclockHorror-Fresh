@@ -127,6 +127,8 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-152 | Restore floor music when the hunt puzzle is closed unsolved | [F10](features/F10-audio.md) | P1 | OPEN | — | — | F10-16. `HuntCheckSolved.cs`. T-217 should read this |
 | T-153 | Make `EndingFade` use the live `AudioManager` | [F10](features/F10-audio.md) | P1 | OPEN | — | — | F10-18. Not with T-148 (`EndingFade.cs`). F09-16 / T-149 |
 | T-154 | Confirm soundtrack, chimes, typing, hunt music, and ending theme in Play Mode | [F10](features/F10-audio.md) | P2 | OPEN | — | — | F10-03, F10-14, F10-15, F10-16, F10-18, F10-20. Read-only; steps in F10 |
+| T-155 | Make the coin table grant once and keep the slideshow up | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-15, F08-16, F08-17, F08-18, F08-22, F08-23. Confirm F08-21 in T-156 before changing clicks |
+| T-156 | Confirm the coin table, slideshow, and west-hall route in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-15, F08-21, F08-24. Read-only; steps in F08 |
 
 ## Phase 2 — Feature audits
 
@@ -144,7 +146,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | DONE | grok-c584 | 2026-12-23 08:22 | Openers and dependency table done. Per-puzzle audits are T-211 to T-218. F08 stays PARTIAL |
 | T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | DONE | grok-f9a2 | 2026-12-23 09:23 | Play Mode steps for F09-16 are under T-149 |
 | T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | DONE | grok-d4k7 | 2026-12-23 10:24 | Play Mode steps for F10-14, F10-15, F10-16, F10-18 are under T-154 |
-| T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | IN PROGRESS | grok-e3c7 | 2026-12-23 11:20 | Needs T-208. Confirm WestHallway route. T-209: `TableManager` shows `CoinEndScene` only in a 1-second window |
+| T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | DONE | grok-e3c7 | 2026-12-23 11:22 | Play Mode steps for F08-15, F08-21, and F08-24 are under T-156 |
 | T-212 | Audit the drawing puzzle and red book | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Curse re-fire is T-132 |
 | T-213 | Audit the pocket watch | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Gear grant is T-115 |
 | T-214 | Audit the padlock | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208 and T-215. Confirm F08-12 in Play Mode first |
