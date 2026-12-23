@@ -72,7 +72,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-102 | Fix the volume slider | [F10](features/F10-audio.md) | P0 | IN PROGRESS | opus-r7m2 | 2026-12-22 18:23 | Runtime exception, 2 times in the log |
 | T-103 | Repair the game-over sequence | [F05](features/F05-clock-sanity-effects.md) | P0 | VERIFY | opus-r7m2 | 2026-12-22 18:35 | Compiles; Play Mode steps in the F05 work log |
 | T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | IN PROGRESS | grok-a4n8 | 2026-12-22 18:23 | Same file as T-103: not at the same time. Easier after T-112 |
-| T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | IN PROGRESS | grok-k7p2 | 2026-12-22 18:22 | |
+| T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-k7p2 | 2026-12-22 18:24 | Compiles. Play Mode steps in the F05 work log |
 | T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
 | T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | |
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | Q-04 answered: intended, needs its own key |
