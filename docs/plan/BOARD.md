@@ -139,7 +139,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-164 | Confirm the pocket watch in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-34, F08-35, F08-36, F08-37, F08-38, F08-41. Read-only; steps in F08 |
 | T-165 | Snap a photo back when the closest slot is taken | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-44, F08-48. `LPhotoCntrl.cs`. Do not change padlock numerals |
 | T-166 | Confirm the photo wall shuffle, drag, and numerals in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-12, F08-44, F08-45, F08-47, F08-52. Read-only; steps in F08 |
-| T-167 | Slide the journal notification out once | [F11](features/F11-ui-ux.md) | P1 | OPEN | — | — | F11-09 is RUNTIME: about 2,000 errors in 30 s of `hub` at an uncapped frame rate. `NotifCntrl.cs` |
+| T-167 | Slide the journal notification out once | [F11](features/F11-ui-ux.md) | P1 | IN PROGRESS | opus-r7m2 | 2026-12-23 09:22 | F11-09 is RUNTIME: about 2,000 errors in 30 s of `hub` at an uncapped frame rate. `NotifCntrl.cs` |
 
 ## Phase 2 — Feature audits
 
