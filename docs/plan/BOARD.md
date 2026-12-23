@@ -47,7 +47,7 @@ README section 6.
 |---|---|---|---|---|
 | F00 | Project-wide: repository, structure, cross-cutting cleanup | [F00](features/F00-project-wide.md) | DONE | T-000 |
 | F01 | Input and interaction | [F01](features/F01-input-interaction.md) | DONE | T-201 |
-| F02 | Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | PARTIAL | T-202 |
+| F02 | Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | DONE | T-202 |
 | F03 | Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | DONE | T-203 |
 | F04 | Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | PARTIAL | T-204 |
 | F05 | Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | PARTIAL | T-205 |
@@ -84,13 +84,18 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | Q-04 answered: intended, needs its own key |
 | T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read T-203 first. Confirm F03-03 in Play Mode. Not with T-101 if both edit hub |
 | T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
-| T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | |
+| T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | T-202: live candles are LightCandleGA, not CandleScript (F02-17). Read F02 T-122 |
 | T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104 |
 | T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | VERIFY | grok-a4n8 | 2026-12-22 18:22 | Compiles. Play Mode: coins survive Mend; crucifix and ladder still craft. Steps in F03 work log |
 | T-114 | Craft only on the workbench that is open | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Both NewWorkBenches listen to the same Craft event |
 | T-115 | Stop WatchCtrl granting gears to the empty slot inventory | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read F08 before keeping or dropping the gear items |
 | T-116 | Report running out of time on the game-over screen | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | Time-out deaths say "You went insane." Shares files with T-104 and T-105 |
 | T-117 | Make the pause menu freeze the run | [F01](features/F01-input-interaction.md) | P2 | OPEN | — | — | Nested with note `timeScale`; see F01 T-117 |
+| T-119 | Make `DoorTeleport` unlock and enter the ending room | [F02](features/F02-player-rooms-light.md) | P0 | OPEN | — | — | F02-15, F02-16. Ladder and crucifix doors |
+| T-120 | Keep `playerFloor` in step with the room the player entered | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-14. Not with T-119 (`DoorTeleport.cs`) |
+| T-121 | Play footsteps while walking | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-13. Journal stays active |
+| T-122 | Point candle checks at the candles that actually light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-17. T-111 must switch WatcherAI after this |
+| T-123 | Door triggers ignore non-players and survive a second body in the doorway | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-02, F02-18. Confirm in Play Mode first |
 
 ## Phase 2 — Feature audits
 
@@ -99,7 +104,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
 | T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | DONE | grok-782b | 2026-12-23 02:24 | Play Mode steps for F01-12 are under T-107 |
-| T-202 | Audit F02 Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | P1 | IN PROGRESS | grok-9b94 | 2026-12-23 03:22 | |
+| T-202 | Audit F02 Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | P1 | DONE | grok-9b94 | 2026-12-23 03:25 | Play Mode steps for F02-05 are in the F02 work log |
 | T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | DONE | grok-a4n8 | 2026-12-22 18:18 | Keep ID system (Q-02). Play Mode steps in F03 for F03-02 leftovers and F03-03 |
 | T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | |
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | |
