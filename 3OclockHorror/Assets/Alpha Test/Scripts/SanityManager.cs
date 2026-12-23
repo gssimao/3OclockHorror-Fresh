@@ -11,6 +11,9 @@ public class SanityManager : MonoBehaviour
     public sendMessage MidSanityMessage;
     public sendMessage MidLowSanityMessage;
     public sendMessage LowSanityMessage;
+    bool midSanityPlayed;
+    bool midLowSanityPlayed;
+    bool lowSanityPlayed;
 
     public float timeLeft; // how long will the flick go for.
     public Material material; //reference to the sprite renderer
@@ -43,16 +46,21 @@ public class SanityManager : MonoBehaviour
 
     private void Update()
     {
-        if (sanityValue < 70 && sanityValue > 60 && MidSanityMessage.gameObject != null)
+        // Each band fires once per run. TriggerMessage ignores playOnlyOnce, and these
+        // three messages destroy themselves, so a later frame must not touch them again.
+        if (!midSanityPlayed && sanityValue < 70 && sanityValue > 60 && MidSanityMessage != null)
         {
+            midSanityPlayed = true;
             MidSanityMessage.TriggerMessage();
         }
-        if (sanityValue < 50 && sanityValue > 30 && MidLowSanityMessage.gameObject != null)
+        if (!midLowSanityPlayed && sanityValue < 50 && sanityValue > 30 && MidLowSanityMessage != null)
         {
+            midLowSanityPlayed = true;
             MidLowSanityMessage.TriggerMessage();
         }
-        if (sanityValue < 20 && sanityValue > 0 && LowSanityMessage != null)
+        if (!lowSanityPlayed && sanityValue < 20 && sanityValue > 0 && LowSanityMessage != null)
         {
+            lowSanityPlayed = true;
             LowSanityMessage.TriggerMessage();
         }
 
