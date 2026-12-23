@@ -144,6 +144,10 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-168 | Hide the padlock after a solve and restore movement | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-54, F08-56. Confirm F08-55 in T-169 before changing Exit |
 | T-169 | Confirm the padlock open, clicks, solve, and close in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-12, F08-54, F08-55, F08-60, F08-61. Read-only; steps in F08 |
 | T-170 | Show a journal entry that arrives while the notification is up | [F11](features/F11-ui-ux.md) | P3 | OPEN | — | — | F11-12. `NotifCntrl.cs`, `TaskListTracker.cs` |
+| T-172 | Make each skull stage leave its candle lit | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-66, F08-72. Confirm F08-66 in T-175 first if Play Mode is available |
+| T-173 | Show the skull riddle for the current stage | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-67. Owner may leave the riddles hidden |
+| T-174 | Put the Library journal line on its own row | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-68, F08-69. T-112 still owns `TriggerMessage` |
+| T-175 | Confirm the skull statues in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-66, F08-67, F08-71, F08-73. Read-only; steps in F08 |
 
 ## Phase 2 — Feature audits
 
@@ -166,7 +170,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-213 | Audit the pocket watch | [F08](features/F08-puzzles.md) | P1 | DONE | grok-k9m4 | 2026-12-23 13:24 | Play Mode steps for F08-34, F08-35, F08-36, F08-37, F08-38, and F08-41 are under T-164 |
 | T-214 | Audit the padlock | [F08](features/F08-puzzles.md) | P1 | DONE | grok-n8q2 | 2026-12-23 15:23 | Play Mode steps for F08-12, F08-54, F08-55, F08-60, and F08-61 are under T-169 |
 | T-215 | Audit the photo wall | [F08](features/F08-puzzles.md) | P1 | DONE | grok-w3k8 | 2026-12-23 14:24 | Play Mode steps for F08-12, F08-44, F08-45, F08-47, and F08-52 are under T-166 |
-| T-216 | Audit the skull statues | [F08](features/F08-puzzles.md) | P1 | IN PROGRESS | grok-h4t9 | 2026-12-23 16:21 | Needs T-208. Floor 3 needs T-119 |
+| T-216 | Audit the skull statues | [F08](features/F08-puzzles.md) | P1 | DONE | grok-h4t9 | 2026-12-23 16:25 | Play Mode steps for F08-66, F08-67, F08-71, and F08-73 are under T-175 |
 | T-217 | Audit the scavenger-hunt gear puzzle | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Tutorial branch needs Q-03 |
 | T-218 | Audit unused, tutorial, and amulet puzzle scripts | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | Needs T-208. Do not delete; Q-03 and Q-06 |
 

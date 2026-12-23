@@ -1,9 +1,10 @@
 # F08 — Puzzles
 
 **Audit:** PARTIAL (2026-12-23, T-208, grok-c584; coin table T-211, grok-e3c7; drawing and red book T-212,
-grok-7b12; pocket watch T-213, grok-k9m4; photo wall T-215, grok-w3k8; padlock T-214, grok-n8q2). Opener
-scripts, the first-pass dependency table, the coin table, the drawing puzzle, the pocket watch, the photo
-wall, and the padlock are done. Remaining puzzle logic is T-216 to T-218. Play Mode was not run.
+grok-7b12; pocket watch T-213, grok-k9m4; photo wall T-215, grok-w3k8; padlock T-214, grok-n8q2; skull
+statues T-216, grok-h4t9). Opener scripts, the first-pass dependency table, the coin table, the drawing
+puzzle, the pocket watch, the photo wall, the padlock, and the skull statues are done. Remaining puzzle
+logic is T-217 and T-218. Play Mode was not run.
 
 ## Scope
 
@@ -47,6 +48,9 @@ GUID search on 2026-12-23: `PuzzleOpenerGA`, `PhotoPuzzleOpenerGA`, `PuzzleOpene
 `HuntCheckSolved` also appear in `StartScene`. `TableManager`, `drawingPuzzle`, and `Padlock` also appear in unused
 test scenes. T-211 GUID search: `TableManager` once in `hub` on `CoinPuzzle/table`, and once in unused
 `Test Scenes/Coin Puzzle/New Scene.unity`. `CoinEnding` once in `hub` on `CoinEndScene`.
+T-216 GUID search: `Turn1GA`, `Turn2GA`, `Turn3GA`, `Turn4GA`, `UpdatePillarStage`, `SkullEnd`, and
+`pillarCntrl` each once in `hub`, and nowhere else. Unused `Test Scenes/Statues Puzzle/Statue Puzzle.unity`
+still holds an older four-skull controller.
 
 ## How it works today
 
@@ -70,7 +74,7 @@ panel is opened and how those flags connect. The solve logic of each puzzle is l
 | `Clock` | UI root | `WatchCtrl` | hides HUD `Clock Base` after midnight; does not open the puzzle | `Clock.Clock >= 1680` and watch not solved |
 | `Clock Puzzle` button | journal `Character Panel` / `Puzzle Opener` | `Button` `onClick` | `Pocketwatch Puzzle` | `WatchCtrl` hides it until `Clock` 1680, then shows it |
 | Beartraps | various | `ActivateBeartrap` → `HuntCheckSolved.Activate` | `BeartrapPuzzle` | Traps enabled by `clockCntrl` (F07, T-217) |
-| Skull statues | statue room | `Turn1GA`–`Turn4GA` | world statues, not a gated panel | T-216 |
+| Skull statues | `StatueRoom` | `Turn1GA`–`Turn4GA` on `E` | world statues, not a gated panel | floor 3; three ordered layouts |
 
 `New PuzzleTable` and `New Photo Frame` each have two `GameActionTrigger`s. The auto one (`bAutoTrigger` 1) runs
 `ShowInteractionGA` on enter and `HideInteractionGA` on exit. The press one (`bAutoTrigger` 0) runs the opener on
@@ -507,6 +511,101 @@ clicked (F08-55).
 **Readers of the lock.** `DoorTeleport` on `Door(HubToWestHall)` reads `RomanNumeralLocker`. No inventory,
 ending, or clock check reads `Padlock.solved`. The photo wall writes the four `Item`s the lock compares.
 
+### Skull statues (`Turn1GA`–`Turn4GA`, `UpdatePillarStage`, `SkullEnd`, `pillarCntrl`)
+
+The puzzle is four world skulls in floor-3 `StatueRoom` (`roomName: StatueRoom`, `floorNum` 3). They sit
+under `SkullPuzObjects`. There is no puzzle canvas and no item gate. `PlayerMovement.Canvases` does not
+list these skulls, so the player can walk while turning them.
+
+**How to reach the room, from scene wiring.** Mend `Fixed_Ladder` from `BrokenLadder_A` and
+`BrokenLadder_B`. Use `LadderToF3` in floor-2 `LadderRoom`. Its `DoorTeleport` needs `Fixed_Ladder`,
+consumes it, and teleports to `F2LadderPoint` under floor-3 `WestHallway` (`hub` `LadderToF3`). T-119
+already changed `CheckKey` so that unlock no longer throws; Play Mode is still VERIFY. From that
+`WestHallway`, auto door `Door(WHToMBedroom)` goes to `EntPoint(WhMBe)` on `Door(MBedToWHall)`, which is
+a child of `StatueRoom`. The return door is `Door(MBedToWHall)` to `EntPoint(MBeWh)`. Both doors are
+unlocked auto `roomCntrl`s. Floor-3 `MasterBedroom` holds CrucifixB and is on the same floor.
+
+**The four skulls.** Each is tagged `Interactible`, starts active, and has an Animator on
+`Skull turning.controller`, a trigger `CircleCollider2D` radius 0.29 with offset `(0, -0.41)`, and one
+`GameActionTrigger` with `bAutoTrigger` 0. `E` runs that skull's turn action, then `UpdatePillarStage`.
+There is no separate prompt trigger on the skulls. Local positions under `SkullPuzObjects`:
+
+| Object | Role | Local position | Turn action | Skulls that move |
+|---|---|---|---|---|
+| `Skull top left 1` | skull 1; also holds `UpdatePillarStage`, `SkullEnd`, `pillarCntrl` | `(-0.88, 0.66)` | `Turn1GA` | 1 |
+| `Skull top right 2` | skull 2 | `(0.82, 0.66)` | `Turn2GA` | 2 and 4 |
+| `Skull bot left 3` | skull 3 | `(-0.88, -0.29)` | `Turn3GA` | 1 and 4 |
+| `Skull bot right 4` | skull 4 | `(0.82, -0.29)` | `Turn4GA` | 1, 3, and 4 |
+
+Those collider centres are about 1.70 apart across and 0.95 apart down, so the four triggers do not
+overlap. Each turn adds 1 to the listed `SkullPosition` values and wraps 4 back to 0
+(`Turn1GA.cs:11-18`, `Turn2GA.cs:13-26`, `Turn3GA.cs:12-26`, `Turn4GA.cs:14-33`). Turns do nothing once
+`stg3` is true. All four positions start at 0. Each turn writes `SkullPosition` on the Animators it
+moved. No turn plays a sound.
+
+**Stage check.** `UpdatePillarStage.Action` runs after every successful turn, and only while `stg3` is
+false. The three layouts must be reached in order:
+
+| Stage | Required `(1, 2, 3, 4)` | What happens |
+|---|---|---|
+| start | `(0, 0, 0, 0)` | four pillars show `Pillar.png` |
+| 1 | `(2, 0, 2, 0)` | `stg1`; pillars become `Pillar1.png`; `Candle2` then `Candle1` `Execute` |
+| 2 | `(1, 1, 3, 3)`, and `stg1` | `stg2`; pillars become `Pillar2.png`; `Candle2` then `Candle3` `Execute` |
+| 3 | `(0, 2, 0, 2)`, and `stg1` and `stg2` | `stg3`; pillars become `Pillar3.png`; `Candle3` `Execute`; `SkullEnd.OpenLeftEnding`; `Message FinishPuzzle` |
+
+A later layout reached before its stage flag does nothing. The player can keep turning and return to
+the needed layout. One solution from the start, counting presses: skull 1 twice, skull 3 twice, skull 4
+twice for stage 1; then each skull once for stage 2; then each skull once again for stage 3. Other
+press counts that land on the same layout also work, because each skull has four facings.
+
+**Candles.** `Candle1`, `Candle2`, and `Candle3` on `UpdatePillarStage` are the press
+`GameActionTrigger`s on `Candle Left`, `Candle Mid`, and `Candle Right` in `StatueRoom`. Each of those
+three `Candle.prefab` instances has `SkullCandle` 1, `EternalLight` 0, and its Flame collider disabled,
+so the player cannot toggle them with `E`. `LightCandleGA.Action` lights a candle when `lightOn` is
+false and turns it off when `lightOn` is true (`LightCandleGA.cs:18-47`). `SkullCandle` is never read.
+`Candle Left` starts lit (`lightOn` 1, Flicker / light effect / mask active). `Candle Mid` and
+`Candle Right` start dark. Because `Execute` toggles:
+
+| Moment | Left | Mid | Right |
+|---|---|---|---|
+| start | on | off | off |
+| after stage 1 | off | on | off |
+| after stage 2 | off | off | on |
+| after stage 3 | off | off | off |
+
+**Solve reward.** `SkullEnd` is on skull 1. `OpenLeftEnding` appends
+`Some sort of noise eminated from the Library - What could it be?` to the journal, swaps the Library
+sprite to `Library_Room_Update.png`, and activates world `Diamond` (`SkullEnd.cs:18-23`). `Diamond` is
+a child of floor-1 `Library`, tagged `Interactible`, and starts inactive. `UpdatePillarStage` then
+calls `TriggerMessage` on `StatueRoom/Message FinishPuzzle`: "It was done. I heard a sound coming from
+the first floor as if the old furniture squealed and moved. I went to check right away."
+`TriggerMessage` ignores `playOnlyOnce` (F04 / T-112). After stage 3 the skulls stay locked. Nothing
+resets `stg1`–`stg3`.
+
+**Hints that never open.** Root canvas `SkullRiddleCanvas` starts inactive, with local scale 0.
+Children `Riddle1`, `Riddle2`, and `Riddle3` also start inactive. Their texts describe facing the
+light, north fire / south looking down, and hunting in darkness. The canvas `Button` only hides those
+children and the canvas. No script and no other `hub` call activates the canvas or a riddle.
+`CursorControl.UIs` lists `SkullRiddleCanvas`. `'Message Enter Statue room '` does not play for the
+player (F04-14 / T-128).
+
+**Animator.** All four skulls use `Skull turning.controller`. The scene sprite is the last frame of
+`SkullPos0`. Default state is `Skull rotation`, whose clip is `SkullPos1`. `SkullPos0` leaves for
+`SkullPos1` when `SkullPosition == 0` with no exit time. Whether each integer 0–3 shows a distinct
+facing needs Play Mode (F08-71).
+
+**How to solve it in Play Mode, from this file.** Reach floor 3 with `Fixed_Ladder`. Enter
+`StatueRoom` from floor-3 `WestHallway`. Stand at one skull and press `E`. Confirm that skull, and any
+coupled skulls, change facing, and that a second press turns again. Reach `(2, 0, 2, 0)`, then
+`(1, 1, 3, 3)`, then `(0, 2, 0, 2)`. After each stage, write down the three statue-room candles and
+the four pillar sprites. After stage 3, confirm the skulls no longer turn, the finish line plays, the
+Library sprite changes, and Library `Diamond` is active. Confirm whether any riddle appears. Then take
+the diamond in the Library (F09).
+
+**Readers of the solve.** `DiamondCntrl` reads the active Library `Diamond`. `AltarCntrl` reads
+`leftSide`. No inventory or clock check reads `stg1`–`stg3`. T-146 owns `leftSide` being set before
+the diamond is taken.
+
 ### Leftover and unused openers
 
 `PuzzleOpenerScript` is a distance/`E` toggle written for the slot inventory. In `hub` it lives on inactive
@@ -530,11 +629,11 @@ audits. Item locations are from F03.
 | Open photo wall | photos 2–5 | wall shows four shuffled photos with dates and numerals; drag does not change the lock | `Padlock` reads Photo 1–4 `numeral` |
 | Solve padlock | numerals from the four wall photos | `Door(HubToWestHall).RomanNumeralLocker = false`; `Lock` stays up until `Exit` | west-hall `DoorTeleport` |
 | Mend `Fixed_Ladder` | `BrokenLadder_A` (F2 workbench) + `BrokenLadder_B` | `Fixed_Ladder` | `DoorTeleport` on `LadderToF3` |
-| Reach floor 3 | `Fixed_Ladder` | floor 3 rooms | skull statues, diamond |
-| Solve skull statues | three ordered skull layouts (`UpdatePillarStage.cs:27-52`) | `SkullEnd.OpenLeftEnding` activates world `Diamond` (`hub` fileID `285560642`, starts inactive) | `DiamondCntrl` |
-| Take the diamond | statue puzzle done | `PlayerMovement.leftSide = true` (`DiamondCntrl.cs:56`) | `AltarCntrl` ending branch |
+| Reach floor 3 | `Fixed_Ladder` on `LadderToF3` in floor-2 `LadderRoom` | lands at `F2LadderPoint` in floor-3 `WestHallway`. T-119 code no longer throws; Play Mode still VERIFY | skull statues, diamond |
+| Solve skull statues | three ordered layouts: `(2,0,2,0)`, then `(1,1,3,3)`, then `(0,2,0,2)` | `SkullEnd.OpenLeftEnding` activates Library `Diamond` (starts inactive), swaps the Library sprite, and writes a journal line | `DiamondCntrl` |
+| Take the diamond | statue puzzle done | `PlayerMovement.leftSide = true` as soon as `Diamond` is active (`DiamondCntrl.cs:56`; F09-10) | `AltarCntrl` ending branch |
 | Mend `Crucifix` | CrucifixA (NEBedroom1) + CrucifixB (MasterBedroom) | `Crucifix` | basement ending `Door` |
-| Enter ending room | `Crucifix`; T-119 currently throws on unlock | `EndingRoom` | altar / diamond endings |
+| Enter ending room | `Crucifix`; T-119 code no longer throws, Play Mode still VERIFY | `EndingRoom` | altar / diamond endings |
 | Drawing / red book | reach `BasementMainRoom` and open `RedBook` | four door sprites (`drawingPuzzle.cs:210-260`); three curse effects (F05-15) | leftover `rightendingdoor` (component disabled, F03; checks Symbol 1–3 only); live `DoorTeleport` ignores the symbols; status effects |
 | Pocket watch | midnight (`Clock >= 1680`); journal `Clock Puzzle` button (shown from 1680) | `WatchCtrl.solved`; HUD `Clock Base`; 1 AM / 2 AM lines | `clockCntrl` (F05-05). Scene gears, not the Gear 1–3 items (F03-18, T-115). Open path is F08-34 |
 | Scavenger hunt | beartrap step-in after trap time | disables that trap; fail teleports to basement | F07 traps. Not on the ending path from this first pass |
@@ -564,7 +663,7 @@ that door.
 | F08-04 | P2 | CODE | `GearRotation` still reads mouse buttons with `Input.GetMouseButtonUp` (3 hunt instances in `hub`). The `RotationBigGear` `Input.mousePosition` lines sit inside a comment block and do not run. Live watch gears read `UI.Select` and `UI.OtherSelect` | `GearRotation.cs:28, 34`; `RotationBigGear.cs:38, 50, 157-167` |
 | F08-05 | P2 | CODE | `HuntCheckSolved` makes 12 scene-wide lookups by name or type, four of them for `"BeartrapPuzzle"` | `HuntCheckSolved.cs` |
 | F08-06 | P2 | CODE | `hub` has 128 `DrawPoint` objects. 16 are the live board: each has `PuzzleCntrl`, a trigger circle, and click handling. The other 112 are answer keys under off-screen `Answers`: no collider, `PuzzleCntrl` unassigned. Live points still log every `RedBookLine` overlap | GUID count 2026-12-23; `DrawPoint.cs:41-47`; `hub` `RedBook/Answers` anchored `x: 2587` |
-| F08-07 | P3 | CODE | Nine of the 39 scripts are unused or tutorial-only, and four `Turn` actions are near copies. T-208 confirmed `riddleOpener`, `mover`, and `PhotoPuzzle` are unattached | BASELINE sections 7 and 8; GUID search 2026-12-23 |
+| F08-07 | P3 | CODE | Nine of the 39 scripts are unused or tutorial-only, and four `Turn` actions are near copies. T-208 confirmed `riddleOpener`, `mover`, and `PhotoPuzzle` are unattached. T-216 confirmed `Turn1GA`–`Turn4GA`, `UpdatePillarStage`, `SkullEnd`, and `pillarCntrl` each once in `hub` | BASELINE sections 7 and 8; GUID search 2026-12-23 |
 | F08-08 | P1 | CODE | `PuzzleOpenerGA.RecieveContainer` waits until `bRecieved` is true and never times out. `bRecieved` is never cleared. If the ID 1 container never answers, `E` on the coin table starts a coroutine that waits forever. A later press starts another. If a reply arrives with a null container, the next press skips the wait because `bRecieved` is already true and logs `"No container received."` again | `PuzzleOpenerGA.cs:32-56` |
 | F08-09 | P2 | CODE | Both live openers play hints with `TriggerMessage`, which ignores `playOnlyOnce`. The first hint is marked play-once in `hub` and can still replay after the counter advances, and the last hint is written to replay | `PuzzleOpenerGA.cs:66`; `PhotoPuzzleOpenerGA.cs:34`; `sendMessage.cs:46-52`; `hub` hint objects `playOnlyOnce: 1`. Same cause as F04-01 / T-112 |
 | F08-10 | P2 | CODE | `PhotoPuzzleOpenerGA` calls `containerItems.ContainsItem` and `RemoveItem` with no null check. `hub` currently assigns the journal, so this throws only if that field is cleared | `PhotoPuzzleOpenerGA.cs:26, 46-49`; `hub` `New Photo Frame` `containerItems` fileID `625909797` |
@@ -623,6 +722,16 @@ that door.
 | F08-63 | P3 | CODE | `Lock` Animator `KeepAnimatorControllerStateOnDisable` is 0, so hiding `Lock` returns it to `PadlockClosed`. After a solve the door no longer opens `Lock`. `Lock.controller` also has an unused transition with no condition and `HasExitTime` 0 | `hub` `Lock` Animator; `Lock.controller` |
 | F08-64 | P3 | CODE | `LockUnlock` has no scene attachment. Unused `LockTest.unity` holds a `Padlock` with empty fields. T-218 owns those leftovers | GUID search 2026-12-23; BASELINE section 7 |
 | F08-65 | P0 | PLAY | `Pocketwatch Puzzle` is anchored bottom-left at (978.54, 540) under the `Clock` canvas, which is about 978 × 550 at 16:9, so the panel is centred on the top-right corner of the screen. Only an edge of the watch shows; the target numbers and most of the gears are off screen. Centring it in Play Mode brought all three numbers on screen | `hub` `Clock/Pocketwatch Puzzle` RectTransform; T-161 work log |
+| F08-66 | P1 | CODE | Stage candles toggle. `Candle Left` starts lit. Stage 1 turns Left off and lights Mid. Stage 2 turns Mid off and lights Right. Stage 3 turns Right off. After the solve all three statue candles are dark. Their Flame colliders are disabled, so the player cannot light them by hand | `UpdatePillarStage.cs:33-34, 42-43, 51`; `LightCandleGA.cs:18-47`; `hub` `Candle Left` `lightOn: 1`; `Candle Mid` / `Candle Right` `lightOn: 0`; Flame collider `m_Enabled: 0` |
+| F08-67 | P1 | CODE | `SkullRiddleCanvas` and `Riddle1`–`Riddle3` start inactive. Nothing activates them. The canvas Button only hides them. The three stage hints never appear | `hub` `SkullRiddleCanvas` `m_IsActive: 0`, scale 0; `Riddle1`–`Riddle3` `m_IsActive: 0`; Button `onClick` only `SetActive` false; GUID / code search 2026-12-23 |
+| F08-68 | P2 | CODE | `SkullEnd` appends the Library line with no newline, so the journal reads `- Explore the houseSome sort of noise...` | `SkullEnd.cs:20`; `TaskListTracker.cs:58, 79` |
+| F08-69 | P2 | CODE | Stage 3 calls `TriggerMessage`, which ignores `playOnlyOnce`. `Message FinishPuzzle` is marked play-once. `stg3` stops a second `Action`, so a replay needs that flag cleared | `UpdatePillarStage.cs:53`; `sendMessage.cs:46-52`; `hub` `Message FinishPuzzle` `playOnlyOnce: 1`. Same cause as T-112 |
+| F08-70 | P2 | CODE | Turns play no sound. `Skull light` and `Skull success` calls are commented out. `Skull turn` is on the live lists and is never played | `Turn1GA.cs`–`Turn4GA.cs`; `UpdatePillarStage.cs:32, 41, 50`; F10-22 |
+| F08-71 | P2 | SUSPECT | Animator default state `Skull rotation` uses the `SkullPos1` clip. `SkullPos0` exits to `SkullPos1` when `SkullPosition == 0` with no exit time. Confirm in Play Mode that start matches facing 0 and that each turn shows a distinct facing | `Skull turning.controller`; `hub` skull sprite last frame of `SkullPos0`; `Turn1GA.cs:18` |
+| F08-72 | P2 | CODE | `LightCandleGA.SkullCandle` is set on the three statue candles and never read | `LightCandleGA.cs:7`; `hub` three statue candles `SkullCandle: 1` |
+| F08-73 | P2 | SUSPECT | Each `E` starts a new `TriggerAction` coroutine. A second press before the first finishes can turn twice. Confirm in Play Mode before changing input | `GameActionTrigger.cs:124-143`; skull `delay: 0` |
+| F08-74 | P3 | CODE | Each stage logs a debug line. `pillarCntrl.updatePilar` is misspelled. The script folder is named `Skull Puzlle Game Actions` | `UpdatePillarStage.cs:31, 40, 49`; `pillarCntrl.cs:18` |
+| F08-75 | P3 | CODE | Unused `Statue Puzzle.unity` still has an older four-skull controller. The live scripts are attached only in `hub` | GUID search 2026-12-23; `Statue Puzzle.unity` |
 
 ## Tasks
 
@@ -742,7 +851,8 @@ that door.
 - **Done when:** Turn input, the three layouts, candle side effects, diamond activation, and defects are
   recorded. New tasks are on the board.
 - **Verify:** Another agent can reach the statues and complete the three stages using only this file.
-- **Notes:** Needs T-208. Floor 3 access is the ladder (`Fixed_Ladder`, T-119).
+- **Notes:** Needs T-208. Floor 3 access is the ladder (`Fixed_Ladder`, T-119). Done 2026-12-23 by
+  grok-h4t9. Play Mode steps are under T-175.
 
 ### T-217 — Audit the scavenger-hunt gear puzzle
 - **Priority:** P1 · **Phase:** 2
@@ -915,6 +1025,58 @@ that door.
   walk in again. Confirm arrival in floor-2 `WestHallway`.
 - **Notes:** Read-only. T-156 still owns a possible collider bypass of this door. T-166 still owns the
   photo-wall numeral read.
+
+### T-172 — Make each skull stage leave its candle lit
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F08-66, F08-72
+- **Problem:** Completing a skull stage calls `LightCandleGA`, which toggles. `Candle Left` starts lit,
+  so stage 1 turns it off. Stage 2 turns Mid off. Stage 3 turns Right off. After the solve the room is
+  dark.
+- **Files:** `UpdatePillarStage.cs`. `hub.unity` only if a candle must start dark or `EternalLight`
+  must change. Scene lock if the scene changes.
+- **Done when:** After stage 1, Left and Mid are lit and Right is dark. After stage 2, all three are
+  lit. After stage 3, all three stay lit. The three layouts and the diamond reward stay the same.
+- **Verify:** Reach `StatueRoom`. Write down the three candles. Solve each stage and write them down
+  again. Confirm the skulls still lock after stage 3.
+- **Notes:** Do not change the three layouts or the coupled turns. Confirm F08-66 in T-175 first if
+  Play Mode is available. `LightCandleGA.SkullCandle` can stay unread.
+
+### T-173 — Show the skull riddle for the current stage
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F08-67
+- **Problem:** The three riddle texts are in `hub` and never appear. The player gets no hint for the
+  three layouts.
+- **Files:** `UpdatePillarStage.cs`, and `hub.unity` if the canvas or riddles must be shown. Scene lock
+  if the scene changes.
+- **Done when:** Entering the statue room or completing a stage shows the matching riddle, and the
+  close button still hides it. The three layouts stay the same.
+- **Verify:** Enter `StatueRoom`. Confirm a riddle can be read. Close it. Solve stage 1 and confirm
+  the next riddle. Repeat through stage 3.
+- **Notes:** Showing these texts changes what the player sees. If the owner wants them left hidden,
+  close this task with that decision instead. Do not change the riddle wording.
+
+### T-174 — Put the Library journal line on its own row
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F08-68, F08-69
+- **Problem:** The stage-3 journal line is glued onto `- Explore the house`. The finish message uses
+  `TriggerMessage`, which ignores play-once.
+- **Files:** `SkullEnd.cs`, `UpdatePillarStage.cs`
+- **Done when:** The journal shows the Library line on its own row. The finish line plays once.
+- **Verify:** Solve stage 3. Open the journal and confirm the new line is separate. Confirm the finish
+  message plays once.
+- **Notes:** T-112 still owns `TriggerMessage` in general. T-170 owns a journal entry that arrives
+  while the notification is up. Do not change the line text.
+
+### T-175 — Confirm the skull statues in Play Mode
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F08-66, F08-67, F08-71, F08-73
+- **Problem:** The statue audit was done from scripts and `hub` YAML. Turns, facings, candles, riddles,
+  and the diamond still need a play session.
+- **Files:** Read-only.
+- **Done when:** The work log records the four start facings, one coupled turn, the three stage
+  layouts, the candle state after each stage, whether a riddle appears, whether a double press turns
+  twice, and whether Library `Diamond` activates.
+- **Verify:** Reach floor 3 with `Fixed_Ladder` and enter `StatueRoom` from floor-3 `WestHallway`.
+  Press `E` on each skull once and write down which skulls move. Reach `(2,0,2,0)`, `(1,1,3,3)`, and
+  `(0,2,0,2)`. After stage 3, walk to the Library and confirm `Diamond` is active.
+- **Notes:** Read-only. T-119 still owns the ladder Play Mode check. T-146 still owns `leftSide`.
+  T-128 still owns the statue-room enter message.
 
 ### T-218 — Audit unused, tutorial, and amulet puzzle scripts
 - **Priority:** P2 · **Phase:** 2
@@ -1090,3 +1252,22 @@ that door.
 - **Not verified:** CLI pointer clicks reached `BigGear` and `UI.Select` went to Performed, but `Bigmovement` stayed 0. `OnMouseOver` never saw `Select.triggered` from the simulated click.
 - **To verify:** Open the watch after midnight, left-click and right-click each gear, and confirm the gears turn.
 - **Follow-ups:** none. T-164 still owns the full pocket-watch Play Mode pass.
+
+### 2026-12-23 16:25 · T-216 · grok-h4t9 · DONE
+- **Changed:** F08 now records how the four skulls turn, the three ordered layouts, candle toggles,
+  hidden riddles, the Library diamond reward, and every reader of the solve. New findings F08-66 to
+  F08-75. F08-07 now notes that the live skull scripts are attached in `hub`. F08 stays PARTIAL until
+  T-217 and T-218 finish.
+- **Files:** `docs/plan/features/F08-puzzles.md`, `docs/plan/BOARD.md`
+- **Verified:** Read `Turn1GA.cs`–`Turn4GA.cs`, `UpdatePillarStage.cs`, `SkullEnd.cs`, `pillarCntrl.cs`,
+  `LightCandleGA.cs`, `GameActionTrigger.cs`, `sendMessage.cs` `TriggerMessage`, and
+  `TaskListTracker.cs` `Start` / `updateList` from top to bottom. GUID search of the seven skull
+  scripts in `.unity` / `.prefab` / `.asset`. Read `hub` YAML for the four skulls, `SkullPuzObjects`,
+  `Candle Left` / `Mid` / `Right`, `SkullRiddleCanvas`, `Riddle1`–`Riddle3`, `Message FinishPuzzle`,
+  Library `Diamond`, `StatueRoom`, `LadderToF3`, `F2LadderPoint`, and `Door(WHToMBedroom)` /
+  `Door(MBedToWHall)`. Unity CLI is not installed. **Not verified:** Play Mode turns, facings, candles,
+  riddles, double press, or diamond activation.
+- **Follow-ups:** T-172 (stage candles stay lit), T-173 (show riddles; owner may leave them hidden),
+  T-174 (journal line and finish message), T-175 (Play Mode confirmation). T-119 still owns the ladder
+  Play Mode check. T-146 still owns `leftSide`. T-128 still owns the statue-room enter message. T-112
+  still owns `TriggerMessage`.
