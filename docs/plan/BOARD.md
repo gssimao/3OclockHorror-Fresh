@@ -151,7 +151,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | DONE | grok-d4k7 | 2026-12-23 10:24 | Play Mode steps for F10-14, F10-15, F10-16, F10-18 are under T-154 |
 | T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | DONE | grok-e3c7 | 2026-12-23 11:22 | Play Mode steps for F08-15, F08-21, and F08-24 are under T-156 |
 | T-212 | Audit the drawing puzzle and red book | [F08](features/F08-puzzles.md) | P1 | DONE | grok-7b12 | 2026-12-23 12:23 | Play Mode steps for F08-25, F08-27, F08-28, and F08-29 are under T-159 |
-| T-213 | Audit the pocket watch | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Gear grant is T-115 |
+| T-213 | Audit the pocket watch | [F08](features/F08-puzzles.md) | P1 | IN PROGRESS | grok-k9m4 | 2026-12-23 13:22 | Needs T-208. Gear grant is T-115 |
 | T-214 | Audit the padlock | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208 and T-215. Confirm F08-12 in Play Mode first |
 | T-215 | Audit the photo wall | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208 |
 | T-216 | Audit the skull statues | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Floor 3 needs T-119 |
