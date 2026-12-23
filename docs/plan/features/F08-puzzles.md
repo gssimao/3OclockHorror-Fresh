@@ -1,9 +1,9 @@
 # F08 — Puzzles
 
 **Audit:** PARTIAL (2026-12-23, T-208, grok-c584; coin table T-211, grok-e3c7; drawing and red book T-212,
-grok-7b12; pocket watch T-213, grok-k9m4). Opener scripts, the first-pass dependency table, the coin table,
-the drawing puzzle, and the pocket watch are done. Remaining puzzle logic is T-214 to T-218. Play Mode was
-not run.
+grok-7b12; pocket watch T-213, grok-k9m4; photo wall T-215, grok-w3k8). Opener scripts, the first-pass
+dependency table, the coin table, the drawing puzzle, the pocket watch, and the photo wall are done.
+Remaining puzzle logic is T-214 and T-216 to T-218. Play Mode was not run.
 
 ## Scope
 
@@ -352,6 +352,83 @@ solved line if `WatchCtrl.solved` became true.
 **Readers of `solved`.** `clockCntrl` 1 AM / 2 AM (`BrockenWatchSolved`). `WatchCtrl` itself, to restore
 `Clock Base`. No door, ending, or inventory check reads the watch.
 
+### Photo wall (`PhotoController`, `LPhotoCntrl`, `PicSlot`)
+
+The wall is the `PhotoPuzzle` canvas: Screen Space Overlay, sorting order 6, scaler 1280×720, GraphicRaycaster
+on, and starts inactive (`hub` fileID `1450514288`). Children are `PhotoInterface` and `Exit Button`.
+`PhotoInterface` is scaled 1.4747 and holds six `PicSlot`s and six `LPhotoCntrl` photos. `hub` has an
+`EventSystem`. Opening is `New Photo Frame` in `LivingRoom` (T-208): Photo 2–5 in the journal, then those four
+items are removed. Journal button `Photo Puzzle` would show `PhotoPuzzle` and hide `Inventory Canvas` and
+`TuitorialPopup`, but `ButtonConttl.Start` hides that button (`ButtonConttl.cs:12`; `hub` around lines
+24071-24108). Live opens go through the world frame.
+
+`PhotoController` sits on root `PhotoControllerHolder`, which starts active, so `Start` runs at scene load
+even while `PhotoPuzzle` is closed (`PhotoController.cs:26-55`). `hub` wiring: `Photos` = Photo 1, Photo 2,
+Photo 3, Photo 4; `LPhotos` = UI `Photo1`, `Photo2`, `Photo3`, `Photo4`; `padlock` = `PadLockBody`. Photo 5
+and Photo 6 are not in that list. `Start` picks one of three date sets with `Random.Range(0, 3)`:
+
+| Set | Dates written onto UI Photo1–4, in that order |
+|---|---|
+| `Dates1` | 1896, 1897, 1899, 1903 |
+| `Dates2` | 1892, 1894, 1899, 1900 |
+| `Dates3` | 1891, 1898, 1905, 1907 |
+
+`DistPhotos` then, four times, picks a remaining photo at random, writes a unique numeral from `I`–`X`, writes
+`SelectedDate[i]` onto that `Item`, and calls `LPhotos[i].InitLargePhoto` (`:57-75`). The date follows the UI
+slot index, not the picture identity. The same loop assigns `padlock.Photo1`–`Photo4` to those four `Item`s
+(`:77-96`). `Photos.Remove` empties the scene list. The writes land on the Photo 1–4 assets (F03-22, T-309).
+
+UI `Photo1`–`Photo4` start with `myPhoto` unassigned and `interactable` 1, on the right of the board at about
+`(320–425, -6 to -109)`. They are not in a slot. Each has child `Date` and `Numeral` texts, both enabled,
+placeholder strings `Date` and `Numeral` until `InitLargePhoto`. UI `Photo5` sits on `Picture Slot` at
+`(-160, 57.43)` with `myPhoto` = Photo 5, `interactable` 0. UI `Photo6` sits on `Picture Slot (5)` at
+`(158.47, -73)` with `myPhoto` = Photo 6, `interactable` 0. Their `Numeral` texts are disabled; their `Date`
+texts stay on and show the asset values 1890 and 1910 after `LPhotoCntrl.Start`. Those two numerals are never
+shuffled.
+
+The six slots, all `photo` null at load. Photo5 and Photo6 sit on two of those slots, but nothing writes
+`PicSlot.photo` for them, so a drag can still snap onto an occupied-looking slot:
+
+| Slot | Anchored position |
+|---|---|
+| `Picture Slot` | `(-160, 57.43)` — Photo5 |
+| `Picture Slot (1)` | `(0, 50)` |
+| `Picture Slot (2)` | `(166, 50)` |
+| `Picture Slot (3)` | `(-160, -73)` |
+| `Picture Slot (4)` | `(7, -73)` |
+| `Picture Slot (5)` | `(158.47, -73)` — Photo6 |
+
+`PicSlot` only stores the occupying `LPhotoCntrl`. It has empty `Start` and `Update` (`PicSlot.cs:12-21`).
+Nothing else reads `PicSlot.photo`.
+
+Drag uses the Event System. If `interactable`, `OnBeginDrag` clears the current slot, nudges by
+`eventData.delta / lossyScale.x`, and raises the photo (`LPhotoCntrl.cs:40-54`). `OnDrag` keeps moving it
+(`:57-63`). `OnEndDrag` picks the closest of the six slots by squared world distance, with no maximum
+(`:65-96`). An empty closest slot takes the photo and snaps it. An occupied closest slot does nothing: the
+photo stays where it was dropped, `currentSlot` is already null, and the old slot stays empty. Photo5 and
+Photo6 cannot be dragged. `back` is assigned and never read.
+
+There is no solve check, no solved flag, and no reader of dates or slot order. The padlock reads
+`Photo1.numeral`–`Photo4.numeral` on the four `Item`s, not the wall layout (`Padlock.cs:46-49, 62-64`).
+Dragging a photo moves the numeral with it and does not change the combination. `Lock` starts inactive, so
+`Padlock.Start` runs on first open, after `PhotoController.Start` has assigned the four photos. `hub`
+`Padlock` `Photo1`–`Photo4` start as `{fileID: 0}` (F08-12). T-214 owns the lock itself.
+
+`Exit Button` hides `PhotoPuzzle` and calls `AllowPlayerMovementGA` on `Player2` (`hub` around lines
+152642-152667). `PhotoPuzzle` is in `PlayerMovement.Canvases`, so opening it freezes movement until that
+button. Close does not reset photo positions.
+
+**How to read the numerals in Play Mode, from this file.** Collect Photo 2 from DiningRoom, Photo 3 from
+LivingRoom, Photo 4 from the Library, and Photo 5 from the F1 hub workbench. Press `E` at `New Photo Frame`
+in `LivingRoom`. Read the four roman numerals on the draggable photos (UI Photo1–4). Those four strings, in
+that UI order, are the padlock combination. Dates are labels only. Photo5 and Photo6 stay put and do not show
+numerals. Drag is optional. Close with `Exit Button`. Then open `Door(HubToWestHall)` and enter the four
+numerals (T-214).
+
+**Readers of the wall.** `Padlock` is the only reader of the shuffled numerals. No door, ending, or inventory
+check reads slot occupancy or dates. `PhotoPuzzleOpenerGA.SolvedPuzzle` means the wall has been opened, not
+that anything was arranged.
+
 ### Leftover and unused openers
 
 `PuzzleOpenerScript` is a distance/`E` toggle written for the slot inventory. In `hub` it lives on inactive
@@ -372,7 +449,7 @@ audits. Item locations are from F03.
 | Collect Coin1–4 | NWBedroom, SWBathroom, LadderRoom, Child'sRoom chests | coins in the journal | `PuzzleOpenerGA` |
 | Open and solve coin table | four coins; floor-2 `WestHallway` reachable | `BrokenLadder_B` via `TableManager.SendItem(2, 1)` (`TableManager.cs:277, 309`) | journal; later ladder mend |
 | Collect Photo 2–5 | DiningRoom, LivingRoom, Library chests; F1 hub workbench | photos in the journal | `PhotoPuzzleOpenerGA` |
-| Open photo wall | photos 2–5 | wall can be used; `PhotoController.Start` writes random dates and numerals onto Photo 1–4 | `Padlock` |
+| Open photo wall | photos 2–5 | wall shows four shuffled photos with dates and numerals; drag does not change the lock | `Padlock` reads Photo 1–4 `numeral` |
 | Solve padlock | numerals from the four wall photos | `Door(HubToWestHall).RomanNumeralLocker = false`; `Padlock.doors` unlock | west-hall `DoorTeleport` |
 | Mend `Fixed_Ladder` | `BrokenLadder_A` (F2 workbench) + `BrokenLadder_B` | `Fixed_Ladder` | `DoorTeleport` on `LadderToF3` |
 | Reach floor 3 | `Fixed_Ladder` | floor 3 rooms | skull statues, diamond |
@@ -414,7 +491,7 @@ that door.
 | F08-09 | P2 | CODE | Both live openers play hints with `TriggerMessage`, which ignores `playOnlyOnce`. The first hint is marked play-once in `hub` and can still replay after the counter advances, and the last hint is written to replay | `PuzzleOpenerGA.cs:66`; `PhotoPuzzleOpenerGA.cs:34`; `sendMessage.cs:46-52`; `hub` hint objects `playOnlyOnce: 1`. Same cause as F04-01 / T-112 |
 | F08-10 | P2 | CODE | `PhotoPuzzleOpenerGA` calls `containerItems.ContainsItem` and `RemoveItem` with no null check. `hub` currently assigns the journal, so this throws only if that field is cleared | `PhotoPuzzleOpenerGA.cs:26, 46-49`; `hub` `New Photo Frame` `containerItems` fileID `625909797` |
 | F08-11 | P2 | CODE | `redbookOpener` shows the `RedBook` canvas and never hides it. `Exit` / `Close Book` is the close path: it hides the canvas, shows `Page1`, hides `Page3`, starts `Message Redbook Intro`, and calls `AllowPlayerMovementGA` | `redbookOpener.cs:31-43`; `hub` `RedBook/Exit` `onClick` |
-| F08-12 | P2 | SUSPECT | `Padlock.Start` copies `Photo1.numeral`–`Photo4.numeral`. `PhotoController.Start` writes those numerals. If `Padlock.Start` runs first, the stored pass strings are empty or stale. `CheckAnswer` compares against the live `Item.numeral`, so the lock may still open; the copied `pass1`–`pass4` fields would still be wrong | `Padlock.cs:43-49, 62-64`; `PhotoController.cs:57-75`; `hub` `Padlock` photos start as `{fileID: 0}` |
+| F08-12 | P2 | SUSPECT | `Padlock.Start` copies `Photo1.numeral`–`Photo4.numeral`. T-215: `PhotoControllerHolder` starts active, so those numerals are written at scene load. `Lock` starts inactive, so `Padlock.Start` runs on first open, after the photos are assigned. `hub` `Padlock` photos start as `{fileID: 0}`. `CheckAnswer` compares live `Item.numeral`. Confirm in Play Mode that the first lock open does not throw and that the four wall numerals match | `Padlock.cs:43-49, 62-64`; `PhotoController.cs:57-96`; `hub` `Lock` `m_IsActive: 0`; `hub` `Padlock` photos `{fileID: 0}` |
 | F08-13 | P3 | CODE | Inactive `Photo Frame` still holds `PuzzleOpenerScript` wired to the slot inventory and unused photo messages. Live opens go through `New Photo Frame` | `hub` `Photo Frame` `m_IsActive: 0`; `PuzzleOpenerScript.cs:66-108` |
 | F08-14 | P3 | CODE | `WatchCtrl.MessageBreakClock` is unassigned in `hub`. T-213 confirmed nothing in `WatchCtrl` reads it. The midnight break message that does play is `clockCntrl` `MessageMidnight` | `hub` `Clock` `WatchCtrl.MessageBreakClock: {fileID: 0}`; `WatchCtrl.cs:20`; F04 |
 | F08-15 | P1 | CODE | After a solve, `TableManager.Update` activates `CoinEndScene` only while realtime is inside a one-second window that starts two seconds later. It never hides that canvas. Closing `CoinPuzzle` during the two-second wait stops `Update`, so the slideshow never starts. `BrokenLadder_B` is already granted at the solve | `TableManager.cs:186-189, 1028-1032`; `CoinEndScene` starts inactive; F09 coin-table slideshow notes |
@@ -446,6 +523,16 @@ that door.
 | F08-41 | P2 | SUSPECT | Watch gears are layer 0 sprites with trigger `CircleCollider2D`s and `OnMouseOver`. `Main Camera` has no `Physics2DRaycaster`. Confirm in Play Mode that a click on a gear turns that gear and its neighbours | `hub` `BigGear` / `Medgear` / `SmallGear`; `RotationBigGear.cs:35-60`; `Main Camera` components |
 | F08-42 | P2 | CODE | Left click on `BigGear` or `Medgear` calls `manager.Play("Lock Turn")` with no null check, then `playSound`. `SmallGear` only uses `playSound`, which does check. `AnswerCheckPocketWatch.Update` also calls `manager.Play` with no null check | `RotationBigGear.cs:40, 139-144`; `RotationMedGear.cs:37`; `RotationSmallGear.cs:127-132`; `AnswerCheckPocketWatch.cs:70` |
 | F08-43 | P3 | CODE | `WatchCtrl` logs the empty-inventory count and which grant branch ran. `ClockRecipie` still lists Gear 1–3 and has no `result`. T-113 already stops Mend from eating pieces when `result` is missing | `WatchCtrl.cs:37-50`; `ClockRecipie.asset`; F03 T-113 |
+| F08-44 | P1 | CODE | Dropping a photo on a closest slot whose `PicSlot.photo` is set does nothing. `OnBeginDrag` already cleared the old slot, so the photo stays at the drop point, unslotted. Photo5 and Photo6 sit on two slots and cannot be dragged, but they never write `PicSlot.photo`, so a drag can still snap onto those two slots and overlap the fixed photos | `LPhotoCntrl.cs:44-51, 91-96`; `hub` Photo5 / Photo6 `interactable: 0`; all six `PicSlot.photo: {fileID: 0}` |
+| F08-45 | P1 | CODE | Nothing reads slot occupancy, dates, or photo order. The wall has no solved flag. Dragging moves a numeral with its photo and does not change `Padlock` Photo1–4. Dates are display only | `PicSlot.cs:9`; `LPhotoCntrl.cs:65-96`; `Padlock.cs:62-64`; GUID / code search 2026-12-23 |
+| F08-46 | P2 | CODE | `DistPhotos` writes `date` and `numeral` onto the Photo 1–4 assets and empties the scene `Photos` list. Same asset-state issue as F03-22 / T-309 | `PhotoController.cs:63-72`; Photo 1–4 `.asset` |
+| F08-47 | P2 | CODE | Photo5 and Photo6 stay on the wall. Their numeral texts are disabled. Their dates stay at the asset values 1890 and 1910. The first hint says six photos and two already in place | `hub` Photo5 / Photo6 `Numeral` `m_Enabled: 0`; `Photo 5.asset` / `Photo 6.asset`; `photoPuzzleIntro` |
+| F08-48 | P2 | CODE | `GetClosestObject` has no maximum distance. A drop anywhere snaps to the nearest empty slot among the six | `LPhotoCntrl.cs:73-96` |
+| F08-49 | P2 | CODE | `DistPhotos` rolls an unused `Random.Range(0, 3)`. The `Photos == null` check does not catch an empty list. `LPhotos.Count != 4` logs and continues. A missing `padlock` throws when Photo1 is assigned | `PhotoController.cs:28-35, 62-64, 77-96` |
+| F08-50 | P2 | CODE | Journal `Photo Puzzle` would open `PhotoPuzzle` with no item check. `ButtonConttl.Start` hides that button, same leftover as the watch opener | `hub` `Photo Puzzle` `onClick`; `ButtonConttl.cs:12` |
+| F08-51 | P3 | CODE | `PhotoRecipie` lists Photo 4, Photo 2, Photo 5, and Photo 1, and omits Photo 3. The live opener consumes Photo 2–5. The recipe sits on the journal button and `NewWorkBench` | `PhotoRecipie.asset`; `hub` `Photo Puzzle` `myRecipie`; `NewWorkBench.prefab` |
+| F08-52 | P2 | SUSPECT | `Date` and `Numeral` texts have `raycastTarget` 1. Confirm in Play Mode that a drag starting on the label still moves the photo | `hub` Photo1 `Date` / `Numeral` `m_RaycastTarget: 1`; `LPhotoCntrl` drag handlers |
+| F08-53 | P2 | CODE | `StartScene` `PhotoController` has four null `LPhotos` and a null `padlock`. `StartScene` is disabled in the build. Playing it would throw in `DistPhotos` | `StartScene.unity` `PhotoController`; `EditorBuildSettings` StartScene enabled 0; `PhotoController.cs:74-80` |
 
 ## Tasks
 
@@ -519,7 +606,9 @@ that door.
   New tasks are on the board.
 - **Verify:** Another agent can open the lock from the west-hall door and enter the combination using only
   this file.
-- **Notes:** Needs T-208 and T-215 for the numeral source. Confirm F08-12 in Play Mode before writing a fix.
+- **Notes:** Needs T-208 and T-215 for the numeral source. T-215: Lock starts inactive, so Padlock.Start
+  should run after PhotoController.Start. Confirm F08-12 in Play Mode before writing a fix. Wall numerals
+  are UI Photo1–4, in that order.
 
 ### T-215 — Audit the photo wall
 - **Priority:** P1 · **Phase:** 2
@@ -531,6 +620,29 @@ that door.
 - **Verify:** Another agent can open the wall and read the four numerals using only this file.
 - **Notes:** Needs T-208. Photo 5 is required to open the wall and is not one of the four shuffled photos
   (F03).
+
+### T-165 — Snap a photo back when the closest slot is taken
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F08-44, F08-48
+- **Problem:** A drop onto a taken closest slot leaves the photo floating and empty-handed. Photo5 and
+  Photo6 sit on slots without claiming them, so a drag can overlap those fixed photos.
+- **Files:** `LPhotoCntrl.cs`
+- **Done when:** A failed drop returns the photo to its previous slot or start position. A drag cannot land
+  on the slots Photo5 and Photo6 already occupy. Padlock numerals stay unchanged.
+- **Verify:** In Play Mode, open the wall, drag one photo onto Photo5, then onto another photo already in a
+  slot. The dragged photo should return, and the four numerals should still match the padlock.
+- **Notes:** Do not add a solve check or change which photos shuffle. Confirm F08-52 in T-166 first if a
+  label drag fails.
+
+### T-166 — Confirm the photo wall shuffle, drag, and numerals in Play Mode
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F08-12, F08-44, F08-45, F08-47, F08-52
+- **Problem:** Shuffle, drag, and the padlock numeral order have been read from code and `hub` YAML only.
+- **Files:** Read-only.
+- **Done when:** Play Mode notes record the four numerals, whether drag changes the lock, occupied-slot
+  drops, Photo5/Photo6 labels, and whether the first lock open throws.
+- **Verify:** Collect Photo 2–5. Open `New Photo Frame`. Write down UI Photo1–4 numerals and dates. Drag one
+  photo onto an empty slot, onto Photo5, and onto another placed photo. Start a drag on a Date label. Close
+  with Exit. Open `Door(HubToWestHall)` and confirm the lock accepts Photo1–4 numerals in that order.
+- **Notes:** Read-only. T-214 still owns the padlock click path.
 
 ### T-216 — Audit the skull statues
 - **Priority:** P1 · **Phase:** 2
@@ -768,3 +880,21 @@ that door.
 - **Follow-ups:** T-160 (open after midnight), T-161 (answer hang), T-162 (gear input after close), T-163
   (success, close, movement), T-164 (Play Mode confirmation). T-115 still owns the gear grant. T-105 still
   owns midnight timing. T-217 still owns `GearRotation`.
+
+### 2026-12-23 14:24 · T-215 · grok-w3k8 · DONE
+- **Changed:** F08 now records photo-wall shuffle, date sets, drag and slot rules, the missing solve check,
+  how the player reads the four numerals, close, and every reader of those numerals. F08-12 was corrected:
+  `Lock` starts inactive, so `Padlock.Start` runs after `PhotoController.Start`. New findings F08-44 to
+  F08-53. F08 stays PARTIAL until T-214 and T-216 to T-218 finish.
+- **Files:** `docs/plan/features/F08-puzzles.md`, `docs/plan/BOARD.md`
+- **Verified:** Read `PhotoController.cs`, `LPhotoCntrl.cs`, `PicSlot.cs`, `PhotoPuzzleOpenerGA.cs`,
+  `Padlock.cs`, `LockControl.cs`, `Item.cs`, `InventoryManager.cs` photo drop, `PhotoPuzzle.cs`,
+  `ButtonConttl.cs`, and Photo 1–6 / `PhotoRecipie` assets from top to bottom. GUID search of
+  `PhotoController`, `LPhotoCntrl`, `PicSlot`, and `PhotoPuzzleOpenerGA` in `.unity` / `.prefab` /
+  `.asset`. Read `hub` YAML for `PhotoPuzzle`, `PhotoInterface`, six photos, six slots, `Exit Button`,
+  `PhotoControllerHolder`, `New Photo Frame`, journal `Photo Puzzle`, `Lock` / `PadLockBody`, and
+  `PlayerMovement.Canvases`. Read `StartScene` `PhotoController` wiring. Unity CLI is not installed.
+  **Not verified:** Play Mode open, shuffle, drag, label clicks, or padlock match.
+- **Follow-ups:** T-165 (snap back / fixed-slot overlap), T-166 (Play Mode confirmation). T-214 still owns
+  the padlock. T-144 still owns the opener null check. T-309 still owns Item asset runtime state. T-129 /
+  F04-15 still own the unused all-photos hint.
