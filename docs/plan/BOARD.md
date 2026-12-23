@@ -33,7 +33,7 @@ Scene files cannot be merged by hand. Take the lock before editing a scene, rele
 | `Ending.unity` | — | — | — |
 | `StartScene.unity` | — | — | — |
 | Prefabs and ScriptableObject assets | — | — | — |
-| Unity editor (Play Mode, or a scene open in the editor) | opus-r7m2 | Verify T-102, T-103 | 2026-12-23 09:45 |
+| Unity editor (Play Mode, or a scene open in the editor) | — | — | — |
 
 The prefabs row is one lock for any edit to a `.prefab` or `.asset` file. Name the files in the `Task` column.
 
@@ -75,7 +75,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
 | T-101 | Make world containers open and show their items | [F03](features/F03-inventory-containers-crafting.md) | P0 | BLOCKED | — | — | Needs Q-02. T-203 done: live chests are ID prefabs; leftovers still throw. Runtime exception, 8 times in the log |
-| T-102 | Fix the volume slider | [F10](features/F10-audio.md) | P0 | VERIFY | opus-r7m2 | 2026-12-22 18:50 | Compiles; edit-mode cause found; Play Mode steps in the F10 work log |
+| T-102 | Fix the volume slider | [F10](features/F10-audio.md) | P0 | DONE | opus-r7m2 | 2026-12-23 10:00 | Checked in Play Mode; see F10 log |
 | T-103 | Repair the game-over sequence | [F05](features/F05-clock-sanity-effects.md) | P0 | DONE | opus-r7m2 | 2026-12-23 10:00 | Checked in Play Mode; see F05 log. Game-over scene still logs one exception per death (T-124) |
 | T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-a4n8 | 2026-12-22 18:25 | Compiles. Play Mode: set sanity to 65, 40, then 15; each message once, no exception. Steps in F05 work log |
 | T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-k7p2 | 2026-12-22 18:24 | Compiles. Play Mode steps in the F05 work log |
