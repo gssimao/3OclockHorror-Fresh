@@ -28,7 +28,7 @@ public class WatchCtrl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Clock.Clock >= 1680 && Clock.Clock <= 1682 && !solved && !disabled)
+        if (Clock.Clock >= 1680 && !solved && !disabled)
         {
             invCanv.SetActive(true);
             this.transform.GetChild(0).gameObject.SetActive(false);
