@@ -46,7 +46,7 @@ README section 6.
 | ID | Feature | File | Audit | Audit task |
 |---|---|---|---|---|
 | F00 | Project-wide: repository, structure, cross-cutting cleanup | [F00](features/F00-project-wide.md) | DONE | T-000 |
-| F01 | Input and interaction | [F01](features/F01-input-interaction.md) | PARTIAL | T-201 |
+| F01 | Input and interaction | [F01](features/F01-input-interaction.md) | DONE | T-201 |
 | F02 | Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | PARTIAL | T-202 |
 | F03 | Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | DONE | T-203 |
 | F04 | Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | PARTIAL | T-204 |
@@ -80,7 +80,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-a4n8 | 2026-12-22 18:25 | Compiles. Play Mode: set sanity to 65, 40, then 15; each message once, no exception. Steps in F05 work log |
 | T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-k7p2 | 2026-12-22 18:24 | Compiles. Play Mode steps in the F05 work log |
 | T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
-| T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | |
+| T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | T-201: Player2 has a body collider and a child PlayerTrigger collider; Watcher has a collider; Blind Creep has none |
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | Q-04 answered: intended, needs its own key |
 | T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read T-203 first. Confirm F03-03 in Play Mode. Not with T-101 if both edit hub |
 | T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
@@ -90,6 +90,8 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-114 | Craft only on the workbench that is open | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Both NewWorkBenches listen to the same Craft event |
 | T-115 | Stop WatchCtrl granting gears to the empty slot inventory | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read F08 before keeping or dropping the gear items |
 | T-116 | Report running out of time on the game-over screen | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | Time-out deaths say "You went insane." Shares files with T-104 and T-105 |
+| T-117 | Hide the gameplay cursor unless a real UI is open | [F01](features/F01-input-interaction.md) | P2 | OPEN | — | — | Journal stays active while slid away, so CursorControl never hides the cursor |
+| T-118 | Keep Windows-only UI visible in the editor | [F01](features/F01-input-interaction.md) | P3 | OPEN | — | — | disableforWindows checks WindowsPlayer, so the editor turns Mouse click image off |
 
 ## Phase 2 — Feature audits
 
@@ -97,7 +99,7 @@ Audits read code and write documentation. They do not edit project files, so any
 
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
-| T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | IN PROGRESS | grok-a7k2 | 2026-12-23 01:24 | |
+| T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | DONE | grok-a7k2 | 2026-12-23 01:28 | Play Mode not run. F01-02 and F01-17 stay SUSPECT. Follow-ups T-117, T-118 |
 | T-202 | Audit F02 Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | |
 | T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | DONE | grok-a4n8 | 2026-12-22 18:18 | Keep ID system (Q-02). Play Mode steps in F03 for F03-02 leftovers and F03-03 |
 | T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | |
@@ -114,7 +116,7 @@ Do not start these until the feature they touch has `Audit: DONE` and its phase 
 
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
-| T-301 | One shared input instance (replaces about 140 copies) | [F01](features/F01-input-interaction.md) | P2 | OPEN | — | — | Touches 31 scripts: run alone |
+| T-301 | One shared input instance (replaces about 140 copies) | [F01](features/F01-input-interaction.md) | P2 | OPEN | — | — | Touches 31 scripts: run alone. T-201 counted 264 live copies in hub, including prefab triggers |
 | T-302 | One AudioManager, one sound list, one access point | [F10](features/F10-audio.md) | P2 | OPEN | — | — | Needs T-210 |
 | T-303 | Remove per-frame waste in the most common components | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | After T-301 |
 | T-304 | Replace object lookups by name and type | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Needs T-302 |
