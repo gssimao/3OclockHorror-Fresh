@@ -40,13 +40,18 @@ public class DoorTeleport : GameActions
 
         //Debug.Log("pass the key wants to teleport");
         // there is nothing else in the way of the player to get into the other room, teleport the player
-        StartCoroutine(ChangeRoom(GameObject.Find("Player2"), DestinationRoomObject, DestinationRoomObject.transform.parent.parent.gameObject.GetComponent<room>()));
+        // EndingRoom/EntrancePoint is a direct child of the room, so parent.parent is not the room.
+        room destinationRoom = DestinationRoomObject != null
+            ? DestinationRoomObject.GetComponentInParent<room>()
+            : null;
+        StartCoroutine(ChangeRoom(GameObject.Find("Player2"), DestinationRoomObject, destinationRoom));
     }
 
     IEnumerator ChangeRoom(GameObject playerObject, GameObject entranceP, room RoomNum)
     {
         //LeanTween.value(BlackBackground.gameObject, 0, 1, transitionTime).;
-        playerObject.GetComponent<PlayerMovement>().myRoom = RoomNum;
+        if (RoomNum != null)
+            playerObject.GetComponent<PlayerMovement>().myRoom = RoomNum;
         LeanTween.value(BlackBackground.gameObject, 0, 1, transitionTime).setEaseInBack().setOnUpdate((float val) =>
         {
             Color newColor = BlackBackground.color;
@@ -73,13 +78,12 @@ public class DoorTeleport : GameActions
         bool pass = PlayerInventory.ContainsItem(Key);
         if (pass)
         {
-            foreach(Item item in Key)
+            // Index walk: removing from Key while foreach walks it throws.
+            for (int i = 0; i < Key.Count; i++)
             {
-                PlayerInventory.RemoveItem(item);
-                Key.Remove(item);
-                if (Key.Count == 0)
-                    break;
+                PlayerInventory.RemoveItem(Key[i]);
             }
+            Key.Clear();
         }
         return pass; // returns false if player does not have the necessery items to open it.
     }
