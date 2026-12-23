@@ -49,7 +49,7 @@ README section 6.
 | F01 | Input and interaction | [F01](features/F01-input-interaction.md) | DONE | T-201 |
 | F02 | Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | DONE | T-202 |
 | F03 | Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | DONE | T-203 |
-| F04 | Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | PARTIAL | T-204 |
+| F04 | Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | DONE | T-204 |
 | F05 | Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | PARTIAL | T-205 |
 | F06 | The Watcher | [F06](features/F06-watcher.md) | PARTIAL | T-206 |
 | F07 | The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | PARTIAL | T-207 |
@@ -79,13 +79,13 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-103 | Repair the game-over sequence | [F05](features/F05-clock-sanity-effects.md) | P0 | VERIFY | opus-r7m2 | 2026-12-22 18:35 | Compiles; Play Mode steps in the F05 work log |
 | T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-a4n8 | 2026-12-22 18:25 | Compiles. Play Mode: set sanity to 65, 40, then 15; each message once, no exception. Steps in F05 work log |
 | T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-k7p2 | 2026-12-22 18:24 | Compiles. Play Mode steps in the F05 work log |
-| T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
+| T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | T-204: `TheBlindCreep` `BCMessage1/2/3` are unassigned (F04-12). Wiring is T-125 |
 | T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | T-201: confirm F01-12 (two player colliders) in Play Mode; steps in F01 |
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | Q-04 answered: intended, needs its own key |
 | T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read T-203 first. Confirm F03-03 in Play Mode. Not with T-101 if both edit hub |
 | T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
 | T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | T-202: live candles are LightCandleGA, not CandleScript (F02-17). Read F02 T-122 |
-| T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104 |
+| T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104. T-204: T-104 already guards the sanity callers; `TriggerMessage` still ignores play-once |
 | T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | VERIFY | grok-a4n8 | 2026-12-22 18:22 | Compiles. Play Mode: coins survive Mend; crucifix and ladder still craft. Steps in F03 work log |
 | T-114 | Craft only on the workbench that is open | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Both NewWorkBenches listen to the same Craft event |
 | T-115 | Stop WatchCtrl granting gears to the empty slot inventory | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read F08 before keeping or dropping the gear items |
@@ -96,6 +96,12 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-121 | Play footsteps while walking | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-13. Journal stays active |
 | T-122 | Point candle checks at the candles that actually light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-17. T-111 must switch WatcherAI after this |
 | T-123 | Door triggers ignore non-players and survive a second body in the doorway | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-02, F02-18. Confirm in Play Mode first |
+| T-124 | Play one game-over message | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | F04-09. Needs T-103. Prefer clearing `instaPlay` on the four objects |
+| T-125 | Assign the Blind Creep message references | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | F04-12. Needs T-106. `hub.unity` lock |
+| T-126 | Close a note when the player walks away | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | F04-10, F04-17. Confirm notes are visible in Play Mode first |
+| T-127 | Start the ending and red-book messages that never activate | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | F04-13. `hub.unity` lock |
+| T-128 | Play the statue-room enter message for the player | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | F04-14, F04-18 |
+| T-129 | Play the live photo-frame and ladder hints | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | F04-15, F04-16. `hub.unity` lock |
 
 ## Phase 2 — Feature audits
 
@@ -106,7 +112,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | DONE | grok-782b | 2026-12-23 02:24 | Play Mode steps for F01-12 are under T-107 |
 | T-202 | Audit F02 Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | P1 | DONE | grok-9b94 | 2026-12-23 03:25 | Play Mode steps for F02-05 are in the F02 work log |
 | T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | DONE | grok-a4n8 | 2026-12-22 18:18 | Keep ID system (Q-02). Play Mode steps in F03 for F03-02 leftovers and F03-03 |
-| T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | IN PROGRESS | grok-c4e1 | 2026-12-23 04:21 | |
+| T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | DONE | grok-c4e1 | 2026-12-23 04:25 | Inventory in `docs/plan/reference/`. Play Mode steps for F04-17 are under T-126 |
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | |
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | |
 | T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
@@ -139,7 +145,7 @@ Do not start these until the feature they touch has `Audit: DONE` and its phase 
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
 | T-401 | UI and UX audit and plan | [F11](features/F11-ui-ux.md) | P1 | OPEN | — | — | Produces the rest of this phase. Needs Q-05 |
-| T-402 | Clean up message text | [F04](features/F04-messages-narrative.md) | P3 | OPEN | — | — | Scene edits |
+| T-402 | Clean up message text | [F04](features/F04-messages-narrative.md) | P3 | OPEN | — | — | Scene edits. Use `docs/plan/reference/sendmessage-inventory.md` |
 | T-118 | Hide the gameplay cursor unless a puzzle or menu needs it | [F01](features/F01-input-interaction.md) | P2 | OPEN | — | — | Journal stays active; CursorControl never hides |
 
 ## Phase 5 — Release readiness
