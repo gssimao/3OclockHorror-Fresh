@@ -37,8 +37,6 @@ public class SanityManager : MonoBehaviour
     void Awake()
     {
         lightMatch = this.GetComponent<LightMatch>();
-        if(manager != null)
-            manager = FindObjectOfType<AudioManager>();
         material.SetFloat("_Flick", 0f);
         //deathVP.gameObject.SetActive(false);
     }
@@ -199,26 +197,40 @@ public class SanityManager : MonoBehaviour
 
     IEnumerator GameOver()
     {
-        //manager = FindObjectOfType<AudioManager>();
+        // The hub copies of AudioManager and endScreenControl destroy themselves when a persistent
+        // instance already exists (main menu start, or Restart), so the Inspector references can be dead.
+        manager = AudioManager.instance;
+        endScreenControl endScreen = endScreenControl.instance != null ? endScreenControl.instance : escntrl;
+
         sound.StopSoundTrack();
 
         currentScene = SceneManager.GetActiveScene();
 
         yield return StartCoroutine(PlayDeathAnimation());
 
+        // endScreenDisplay reads the message in Start, and this coroutine stops when its scene unloads,
+        // so everything the game-over scene needs is set before it loads.
+        if (endScreen != null)
+        {
+            endScreen.endMessage = "You went insane.";
+        }
+        Cursor.visible = true;
+
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(GameOverScene, LoadSceneMode.Additive);
 
         while (!asyncLoad.isDone)// Runs this code until the next scene is done loading
         {
-            manager.Play("Theme", false);
+            if (manager != null)
+            {
+                manager.Play("Theme", false);
+            }
             Debug.Log("Inside Async Loop");
             yield return null;
         }
         Debug.Log("Outside Async Loop, Current Scene is: " + currentScene.name);
+        SceneManager.SetActiveScene(SceneManager.GetSceneByName(GameOverScene));
         SceneManager.UnloadSceneAsync(currentScene);
         Debug.Log("After Unload Scene");
-        escntrl.endMessage = "You went insane.";
-        Cursor.visible = true;
     }
 
     IEnumerator PlayDeathAnimation()

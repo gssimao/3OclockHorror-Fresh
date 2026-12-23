@@ -28,7 +28,7 @@
 
 | ID | Pri | Label | Finding | Evidence |
 |---|---|---|---|---|
-| F05-01 | P0 | CODE | The game-over sequence breaks on its first frame. `SanityManager.Awake` looks up the `AudioManager` only `if (manager != null)`, which is never true, so `manager` stays null. `GameOver()` then calls `manager.Play("Theme")` inside the scene-loading loop and throws. The coroutine dies: `hub` is never unloaded, the end message is never set, the cursor is never shown. The game-over scene ends up drawn over a `hub` that is still running. A second fault waits behind the first: `escntrl` is declared but never assigned anywhere, so the line that sets the end message would throw too | `SanityManager.cs:26, 32, 40-41, 200-222` (throws at `:213`, then `:220`) |
+| F05-01 | P0 | CODE | The game-over sequence breaks on its first frame. `SanityManager.Awake` looks up the `AudioManager` only `if (manager != null)`, which is never true, so `manager` stays null. `GameOver()` then calls `manager.Play("Theme")` inside the scene-loading loop and throws. The coroutine dies: `hub` is never unloaded, the end message is never set, the cursor is never shown. The game-over scene ends up drawn over a `hub` that is still running. (Corrected by T-103: `escntrl` is not unassigned; `hub.unity` wires it to the `EndScreenController` object. The real second fault was ordering: the message was set after the load and the unload request, too late for `endScreenDisplay.Start`.) Fixed by T-103, pending Play Mode check | `SanityManager.cs:26, 32, 40-41, 200-222` (throws at `:213`, then `:220`) |
 | F05-02 | P1 | CODE | Sanity messages fire every frame while sanity is inside a band, because `TriggerMessage()` ignores play-once (F04-01). Worse, the mid and mid-low guards read `.gameObject` on a component that destroys itself after its first message, which throws on every frame that sanity stays between 60 and 70 or between 30 and 50 | `SanityManager.cs:48-59`; both messages have `destroyMessage` set (`_sendmessage_report.md`) |
 | F05-03 | P1 | CODE | Hour events are detected by checking whether `Clock` is inside a window one or two seconds wide. A Blind Creep hit adds 120 seconds at once and can jump a window, silently skipping the chime, the hour message, and the midnight event that breaks the pocket watch | `clockCntrl.cs:146-258, 266-271`; `NPC.cs:196`; `WatchCtrl.cs:31` |
 | F05-04 | P1 | CODE | `activateProfane()` sets the three enemy start times to `Time.realtimeSinceStartup`, the seconds since the application launched, and they are then compared with the game clock. Enemies switch on at a moment that depends on how long the game has been open. The profane branch also advances the clock while time is supposed to be stopped | `clockCntrl.cs:82-90, 273-279` |
@@ -38,6 +38,7 @@
 | F05-08 | P2 | CODE | About 90 lines of `SanityManager` are unreachable: the effect queue (`playEffect`, `turnOffEffect`, `arrangeEffectCue`, `removeEffectCue`) is only called from commented-out code | `SanityManager.cs:70-91, 108-193` |
 | F05-09 | P3 | CODE | `SanityManager.Awake` writes `_Flick` to a shared material asset, which edits the asset file when played in the editor | `SanityManager.cs:42` |
 | F05-10 | P3 | CODE | Sanity has gaps where no message can fire (50 to 60, 20 to 30) and excludes the exact boundary values; `sanityValue` is never clamped | `SanityManager.cs:48-59, 95-97` |
+| F05-11 | P2 | CODE | Running out of time is reported as "You went insane." After 3 AM the clock drains sanity, and `SanityManager.GameOver` is the only game-over path, but the line that set "You ran out of time." is commented out in `clockCntrl`. `endScreenDisplay` checks for exactly that text to show its "3 AM" element, so that branch never shows | `clockCntrl.cs:92-111`; `SanityManager.cs` `GameOver`; `endScreenDisplay.cs:45-49` |
 
 ## Tasks
 
@@ -68,6 +69,14 @@
 - **Verify:** Set `Clock` to 230 and call `adjustTime(120)` (or get hit by the Blind Creep); the 6 PM chime and message must still play. Repeat across midnight with the pocket watch.
 - **Notes:** Keep the 240-second hour and the chime timings. The eleven hour blocks can become a table here, since the fix needs one code path anyway.
 
+### T-116 — Report running out of time on the game-over screen
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F05-11
+- **Problem:** A player who survives to 3 AM and is drained to zero sees "You went insane.", and the game-over screen's 3 AM element never appears.
+- **Files:** `SanityManager.cs` (`GameOver` only), `clockCntrl.cs`.
+- **Done when:** Dying from the post-3 AM drain shows "You ran out of time." with the 3 AM element; dying any other way still shows "You went insane.".
+- **Verify:** In `hub`, set `Clock` to 2395 and `sanityValue` to 20; wait for the drain. Then repeat with an enemy hit before 3 AM.
+- **Notes:** Shares `SanityManager.cs` with T-104 and `clockCntrl.cs` with T-105: not at the same time. Restores text that already exists in the code, but confirm with the owner if in doubt.
+
 ### T-205 — Audit F05
 - **Priority:** P1 · **Phase:** 2
 - **Files:** Read-only for project files. Edits this file.
@@ -76,4 +85,10 @@
 
 ## Work log
 
-_No entries yet._
+### 2026-12-22 18:35 · T-103 · opus-r7m2 · VERIFY
+- **Changed:** Reaching zero sanity should now run the whole game-over sequence instead of dying on its first loading frame. In `SanityManager.GameOver`: the audio manager is taken from `AudioManager.instance` when the sequence starts (the old `Awake` lookup sat behind `if (manager != null)`, so it never ran, and `manager.Play("Theme")` threw). The end message and `Cursor.visible = true` are now set after the death video and **before** the game-over scene loads, so `endScreenDisplay.Start` reads the message and nothing depends on code running after `hub` is asked to unload. The game-over scene is made the active scene before `hub` is unloaded. The end-screen controller is taken from `endScreenControl.instance`, falling back to the Inspector field `escntrl`. After a Restart, the new `hub`'s own `EndScreenController` destroys itself, so the Inspector reference would point at a dead copy. `Play("Theme")` is null-guarded. No timing, text, or sound was changed: `Theme` exists in both the hub and main-menu managers, and `Play` ignores repeat calls while the sound is playing.
+- **Root cause, confirmed in code:** `SanityManager.cs:40` (`if(manager != null)` guarding the lookup), then a `NullReferenceException` at the `manager.Play` line inside the load loop. Finding F05-01 was wrong on one point, now corrected: `escntrl` is assigned in `hub.unity` (component `1401158365` on the root object `EndScreenController`, which calls `DontDestroyOnLoad`).
+- **Files:** `3OclockHorror/Assets/Alpha Test/Scripts/SanityManager.cs`
+- **Verified:** Batch-mode compile using README section 6: exit 0, `CompileScripts: 6244 ms`, `Exiting batchmode successfully now!`, `return code 0`, no `error CS`. Read `endScreenDisplay.cs`, `endScreenControl.cs`, `EndScreen.cs`, `AudioManager.cs`, and the `SanityManager` and `EndScreenController` entries in `hub.unity`. **Not verified:** Play Mode. I could not drive the editor.
+- **To verify:** (1) Start from `Main_Menu_Alpha_(options)`, start the game. In `hub`, select `Player2`, set `SanityManager.sanityValue` to 1, and get hit by an enemy (or call `ChangeSanity(-5)`). Expect: the death video plays; `End_Scene_Alpha` loads; the Hierarchy shows only `End_Scene_Alpha` plus `DontDestroyOnLoad`; the cursor is visible; the screen reads "You went insane."; the theme plays; the Console has no exception. (2) Press Restart, die again the same way: same result, and the message is still shown. (3) Press Main Menu: the menu loads without errors.
+- **Follow-ups:** T-116 (time-out deaths show the wrong message, F05-11). The restart state of `endScreenControl` is already T-110's.

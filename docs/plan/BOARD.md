@@ -70,7 +70,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 |---|---|---|---|---|---|---|---|
 | T-101 | Make world containers open and show their items | [F03](features/F03-inventory-containers-crafting.md) | P0 | BLOCKED | — | — | Needs Q-02. T-203 done: live chests are ID prefabs; leftovers still throw. Runtime exception, 8 times in the log |
 | T-102 | Fix the volume slider | [F10](features/F10-audio.md) | P0 | OPEN | — | — | Runtime exception, 2 times in the log |
-| T-103 | Repair the game-over sequence | [F05](features/F05-clock-sanity-effects.md) | P0 | IN PROGRESS | opus-r7m2 | 2026-12-22 18:17 | |
+| T-103 | Repair the game-over sequence | [F05](features/F05-clock-sanity-effects.md) | P0 | VERIFY | opus-r7m2 | 2026-12-22 18:35 | Compiles; Play Mode steps in the F05 work log |
 | T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | Same file as T-103: not at the same time. Easier after T-112 |
 | T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | |
 | T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
@@ -83,6 +83,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | OPEN | — | — | Mend can consume coins and photos. Independent of Q-02 |
 | T-114 | Craft only on the workbench that is open | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Both NewWorkBenches listen to the same Craft event |
 | T-115 | Stop WatchCtrl granting gears to the empty slot inventory | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read F08 before keeping or dropping the gear items |
+| T-116 | Report running out of time on the game-over screen | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | Time-out deaths say "You went insane." Shares files with T-104 and T-105 |
 
 ## Phase 2 — Feature audits
 
