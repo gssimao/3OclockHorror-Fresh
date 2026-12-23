@@ -171,7 +171,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-214 | Audit the padlock | [F08](features/F08-puzzles.md) | P1 | DONE | grok-n8q2 | 2026-12-23 15:23 | Play Mode steps for F08-12, F08-54, F08-55, F08-60, and F08-61 are under T-169 |
 | T-215 | Audit the photo wall | [F08](features/F08-puzzles.md) | P1 | DONE | grok-w3k8 | 2026-12-23 14:24 | Play Mode steps for F08-12, F08-44, F08-45, F08-47, and F08-52 are under T-166 |
 | T-216 | Audit the skull statues | [F08](features/F08-puzzles.md) | P1 | DONE | grok-h4t9 | 2026-12-23 16:25 | Play Mode steps for F08-66, F08-67, F08-71, and F08-73 are under T-175 |
-| T-217 | Audit the scavenger-hunt gear puzzle | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Tutorial branch needs Q-03 |
+| T-217 | Audit the scavenger-hunt gear puzzle | [F08](features/F08-puzzles.md) | P1 | IN PROGRESS | grok-q2m8 | 2026-12-23 17:19 | Needs T-208. Tutorial branch needs Q-03 |
 | T-218 | Audit unused, tutorial, and amulet puzzle scripts | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | Needs T-208. Do not delete; Q-03 and Q-06 |
 
 ## Phase 3 — Efficiency and structure
