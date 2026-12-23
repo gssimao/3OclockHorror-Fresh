@@ -1082,3 +1082,11 @@ that door.
 - **Not verified:** The numbers cannot be seen on screen: the whole panel is placed off the top-right corner
   (F08-65, new task T-171). No mouse clicks on the gears.
 - **To verify:** After T-171, open the watch and confirm the three numbers show.
+
+### 2026-12-23 09:56 · T-171 · grok-a4n8 · VERIFY
+- **Changed:** `Clock/Pocketwatch Puzzle` is now anchored to the canvas centre at (0, 0) and scaled to 0.78, so the panel fits the `Clock` canvas at 16:9 and 4:3.
+- **Files:** `3OclockHorror/Assets/Alpha Test/scenes/hub.unity`
+- **Verified:** Play Mode in `hub`: set `Clock` to 1680 and opened `Pocketwatch Puzzle`. At 1280×720 and 800×600 the panel, `BigGear`, `Medgear`, `SmallGear`, the three answer texts (`10`, `4`, `2`), and `Exit` were inside the screen. Game-view captures at 1280×720 showed the watch, gears, numbers, and `Exit`. A Unity save of the scene rewrote unrelated YAML, so that save was discarded and only the RectTransform lines were edited.
+- **Not verified:** CLI pointer clicks reached `BigGear` and `UI.Select` went to Performed, but `Bigmovement` stayed 0. `OnMouseOver` never saw `Select.triggered` from the simulated click.
+- **To verify:** Open the watch after midnight, left-click and right-click each gear, and confirm the gears turn.
+- **Follow-ups:** none. T-164 still owns the full pocket-watch Play Mode pass.
