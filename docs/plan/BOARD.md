@@ -55,7 +55,7 @@ README section 6.
 | F07 | The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | DONE | T-207 |
 | F08 | Puzzles | [F08](features/F08-puzzles.md) | PARTIAL | T-208 |
 | F09 | Scene flow, pause menu, game over, endings | [F09](features/F09-scene-flow-endings.md) | DONE | T-209 |
-| F10 | Audio | [F10](features/F10-audio.md) | PARTIAL | T-210 |
+| F10 | Audio | [F10](features/F10-audio.md) | DONE | T-210 |
 | F11 | UI and UX | [F11](features/F11-ui-ux.md) | NOT STARTED | T-401 |
 
 When an audit task is finished, change `Audit` here and at the top of the feature file.
@@ -122,6 +122,11 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-147 | Make the no-diamond candle sequence turn the candles off | [F09](features/F09-scene-flow-endings.md) | P2 | OPEN | — | — | F09-12. Confirm the eight candles in Play Mode |
 | T-148 | Zoom the ending 2 images that actually fade in | [F09](features/F09-scene-flow-endings.md) | P2 | OPEN | — | — | F09-13. `EndingFade.cs` |
 | T-149 | Confirm pause, endings, game over, and restart in Play Mode | [F09](features/F09-scene-flow-endings.md) | P2 | OPEN | — | — | F09-01, F09-10, F09-11, F09-14, F09-16. Read-only; steps in F09 |
+| T-150 | Point `Clock 12` at `Clock_12.mp3` | [F10](features/F10-audio.md) | P1 | OPEN | — | — | F10-14. Scene locks. Midnight clip GUID is missing |
+| T-151 | Stop indoor music outdoors and guard a missing room | [F10](features/F10-audio.md) | P1 | OPEN | — | — | F10-15, F10-17, F10-21. `FloorAudioController.cs`, `ST_Cntrl.cs` |
+| T-152 | Restore floor music when the hunt puzzle is closed unsolved | [F10](features/F10-audio.md) | P1 | OPEN | — | — | F10-16. `HuntCheckSolved.cs`. T-217 should read this |
+| T-153 | Make `EndingFade` use the live `AudioManager` | [F10](features/F10-audio.md) | P1 | OPEN | — | — | F10-18. Not with T-148 (`EndingFade.cs`). F09-16 / T-149 |
+| T-154 | Confirm soundtrack, chimes, typing, hunt music, and ending theme in Play Mode | [F10](features/F10-audio.md) | P2 | OPEN | — | — | F10-03, F10-14, F10-15, F10-16, F10-18, F10-20. Read-only; steps in F10 |
 
 ## Phase 2 — Feature audits
 
@@ -138,7 +143,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | DONE | grok-b8d3 | 2026-12-23 07:22 | Play Mode steps for F07-11 are under T-140 and T-143 |
 | T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | DONE | grok-c584 | 2026-12-23 08:22 | Openers and dependency table done. Per-puzzle audits are T-211 to T-218. F08 stays PARTIAL |
 | T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | DONE | grok-f9a2 | 2026-12-23 09:23 | Play Mode steps for F09-16 are under T-149 |
-| T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | IN PROGRESS | grok-d4k7 | 2026-12-23 10:21 | |
+| T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | DONE | grok-d4k7 | 2026-12-23 10:24 | Play Mode steps for F10-14, F10-15, F10-16, F10-18 are under T-154 |
 | T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Confirm WestHallway route. T-209: `TableManager` shows `CoinEndScene` only in a 1-second window |
 | T-212 | Audit the drawing puzzle and red book | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Curse re-fire is T-132 |
 | T-213 | Audit the pocket watch | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Gear grant is T-115 |
@@ -155,7 +160,7 @@ Do not start these until the feature they touch has `Audit: DONE` and its phase 
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
 | T-301 | One shared input instance (replaces about 140 copies) | [F01](features/F01-input-interaction.md) | P2 | OPEN | — | — | Touches 31 scripts: run alone |
-| T-302 | One AudioManager, one sound list, one access point | [F10](features/F10-audio.md) | P2 | OPEN | — | — | Needs T-210 |
+| T-302 | One AudioManager, one sound list, one access point | [F10](features/F10-audio.md) | P2 | OPEN | — | — | Needs T-210. Use the T-210 name table. Keep the hub mix. Clock 12 is T-150 |
 | T-303 | Remove per-frame waste in the most common components | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | After T-301 |
 | T-304 | Replace object lookups by name and type | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Needs T-302 |
 | T-305 | Logging cleanup | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |
