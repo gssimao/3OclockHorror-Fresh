@@ -132,7 +132,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-157 | Keep red-book right-click working after a close or page turn | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-25. `drawingPuzzle.cs` |
 | T-158 | Close the red book onto one page | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-29. `hub.unity` lock |
 | T-159 | Confirm the red book, drawing check, and basement symbols in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-25, F08-27, F08-28, F08-29, F08-31. Read-only; steps in F08 |
-| T-160 | Let the player open the pocket watch after midnight | [F08](features/F08-puzzles.md) | P0 | OPEN | — | — | F08-34, F08-39. T-115 still owns the gear grant |
+| T-160 | Let the player open the pocket watch after midnight | [F08](features/F08-puzzles.md) | P0 | IN PROGRESS | grok-k7p2 | 2026-12-23 09:19 | F08-34, F08-39. T-115 still owns the gear grant |
 | T-161 | Stop the pocket-watch answer picker hanging | [F08](features/F08-puzzles.md) | P0 | OPEN | — | — | F08-35, F08-40. Needs T-160 or a throwaway button enable |
 | T-162 | Keep pocket-watch gears turning after a close | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-36. Confirm F08-41 in T-164 before changing clicks |
 | T-163 | Play watch success once and close without opening the journal | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-37, F08-38, F08-42. `hub.unity` lock if Exit or Canvases change |
