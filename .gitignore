@@ -3,6 +3,8 @@
 3OclockHorror/[Oo]bj/
 3OclockHorror/[Bb]uild/
 3OclockHorror/[Bb]uilds/
+3OclockHorror/[Ll]ogs/
+3OclockHorror/[Uu]ser[Ss]ettings/
 3OclockHorror/Assets/AssetStoreTools*
 Build/
 
@@ -15,6 +17,8 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
+UpgradeLog*.htm
 *.suo
 *.tmp
 *.user

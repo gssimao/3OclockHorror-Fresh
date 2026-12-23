@@ -60,7 +60,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
 | T-000 | Create the plan, the rules of engagement, and the baseline | [F00](features/F00-project-wide.md) | P0 | DONE | planning-session | 2026-12-22 15:45 | |
-| T-001 | Stop tracking generated editor files (`Logs/`, `UserSettings/`) | [F00](features/F00-project-wide.md) | P1 | IN PROGRESS | opus-r7m2 | 2026-12-22 18:14 | Removes 9 files from git, not from disk (was 36 before commit `44889e9`) |
+| T-001 | Stop tracking generated editor files (`Logs/`, `UserSettings/`) | [F00](features/F00-project-wide.md) | P1 | DONE | opus-r7m2 | 2026-12-22 18:20 | Removes 9 files from git, not from disk (was 36 before commit `44889e9`) |
 | T-002 | Establish how work is verified (compile command, smoke test) | [F00](features/F00-project-wide.md) | P1 | IN PROGRESS | grok-k7p2 | 2026-12-22 18:14 | Editor must be closed for batch mode |
 | T-003 | Write the single start-here file for new agents | [F00](features/F00-project-wide.md) | P1 | DONE | planning-session | 2026-12-22 18:15 | Requested by the owner |
 
@@ -89,7 +89,7 @@ Audits read code and write documentation. They do not edit project files, so any
 |---|---|---|---|---|---|---|---|
 | T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | |
 | T-202 | Audit F02 Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | |
-| T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | OPEN | — | — | **Do first.** Unblocks T-101 and T-308 |
+| T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | IN PROGRESS | grok-a4n8 | 2026-12-22 18:14 | **Do first.** Unblocks T-101 and T-308 |
 | T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | |
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | |
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | |
@@ -145,4 +145,4 @@ task, whoever records it sets that task back to `OPEN`.
 | Q-04 | Holding `E` shrinks the player's light permanently. Intended mechanic, or leftover? | `E` is also Interact, so players trigger it by accident | None: the task waits | — | **Intended mechanic, but move it off `E` to a different key.** The key is not chosen yet; T-108 proposes one. (owner, 2026-12-22) |
 | Q-05 | Target platforms: Windows only, or also Android or others? The input map has touch actions | Decides controller and touch work, and build settings | Windows only | T-401, T-501 | |
 | Q-06 | The Amulet puzzle exists only in a test scene. Cut it or integrate it? | 475 lines kept or deleted | Leave untouched | T-307, part of T-306 | |
-| Q-07 | May agents commit and push on their own, and is 24 hours the right limit before a silent claim counts as abandoned? | Sets how claims are shared between agents working in separate clones | No commits without being told to; 24 hours | — | **Commit and push, one task per commit.** The 24-hour limit stands until changed. (owner, 2026-12-22) |
+| Q-07 | May agents commit and push on their own, and is 24 hours the right limit before a silent claim counts as abandoned? | Sets how claims are shared between agents working in separate clones | No commits without being told to; 24 hours | — | **Commit and push, one task per commit.** The 24-hour limit stands until change
