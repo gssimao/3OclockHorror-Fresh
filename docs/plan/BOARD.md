@@ -160,7 +160,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | DONE | grok-e3c7 | 2026-12-23 11:22 | Play Mode steps for F08-15, F08-21, and F08-24 are under T-156 |
 | T-212 | Audit the drawing puzzle and red book | [F08](features/F08-puzzles.md) | P1 | DONE | grok-7b12 | 2026-12-23 12:23 | Play Mode steps for F08-25, F08-27, F08-28, and F08-29 are under T-159 |
 | T-213 | Audit the pocket watch | [F08](features/F08-puzzles.md) | P1 | DONE | grok-k9m4 | 2026-12-23 13:24 | Play Mode steps for F08-34, F08-35, F08-36, F08-37, F08-38, and F08-41 are under T-164 |
-| T-214 | Audit the padlock | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. T-215 done: Lock starts inactive. Confirm F08-12 in Play Mode first |
+| T-214 | Audit the padlock | [F08](features/F08-puzzles.md) | P1 | IN PROGRESS | grok-n8q2 | 2026-12-23 15:22 | Needs T-208. T-215 done: Lock starts inactive. Confirm F08-12 in Play Mode first |
 | T-215 | Audit the photo wall | [F08](features/F08-puzzles.md) | P1 | DONE | grok-w3k8 | 2026-12-23 14:24 | Play Mode steps for F08-12, F08-44, F08-45, F08-47, and F08-52 are under T-166 |
 | T-216 | Audit the skull statues | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Floor 3 needs T-119 |
 | T-217 | Audit the scavenger-hunt gear puzzle | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Tutorial branch needs Q-03 |
