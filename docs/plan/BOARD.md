@@ -197,6 +197,8 @@ Do not start these until the feature they touch has `Audit: DONE` and its phase 
 |---|---|---|---|---|---|---|---|
 | T-501 | Build and player settings | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Outline only. Needs Q-03 and Q-05 |
 | T-502 | Full QA pass of all endings | [F00](features/F00-project-wide.md) | P1 | OPEN | — | — | Outline only |
+| T-503 | Propose the Steam achievement list and where each one unlocks | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Requested by the owner. Documentation only; can start now. The owner approves the list |
+| T-504 | Integrate Steamworks and unlock the achievements | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Requested by the owner. Needs T-503 approved and Q-09. No Steam code exists in the project yet |
 
 ## Owner decisions
 
@@ -213,3 +215,4 @@ task, whoever records it sets that task back to `OPEN`.
 | Q-06 | The Amulet puzzle exists only in a test scene. Cut it or integrate it? | 475 lines kept or deleted | Leave untouched | T-307, part of T-306 | |
 | Q-07 | May agents commit and push on their own, and is 24 hours the right limit before a silent claim counts as abandoned? | Sets how claims are shared between agents working in separate clones | No commits without being told to; 24 hours | — | **Commit and push, one task per commit.** The 24-hour limit stands until changed. (owner, 2026-12-22) |
 | Q-08 | Several agents are running in the same folder (`D:\3OclockHorror-Fresh`) at once. They share one git index and one copy of `BOARD.md`, so one agent's `git commit` sweeps up another's staged files (T-001's removals landed in "T-002: claim") and board edits mix. Should each agent get its own clone or `git worktree`? | Commits end up under the wrong task ID, and a half-saved board can be committed | Each concurrent agent works in its own clone or worktree; until then, commit with `git commit -m "..." -- <paths>` so only named paths are included | — | |
+| Q-09 | Steam achievements: does the game have a Steam App ID yet (a Steamworks partner app), and who enters the achievements on the Steamworks site? Agents cannot do that part | Achievements are defined per app on the Steamworks site; the game code can only unlock ones that exist there | T-503 goes ahead; T-504 waits | T-504 | |

@@ -127,6 +127,22 @@ folder layout, and cleanup work that spans several features. Numbers come from [
 - **Priority:** P1 · **Phase:** 5
 - **Notes:** Outline only. Play all three endings and the game-over path from the main menu in a build, with the log open.
 
+### T-503 — Propose the Steam achievement list and where each one unlocks
+- **Priority:** P2 · **Phase:** 5
+- **Problem:** The owner wants Steam achievements (requested 2026-12-23). There is no list of achievements, and nothing in the code marks the moments they would unlock.
+- **Files:** `docs/plan/reference/steam-achievements.md` (new). Documentation only; no project file.
+- **Done when:** The file holds a table with one row per proposed achievement: an API name (`ACH_...`), the display name, the description, whether it is hidden, the exact unlock condition, and the `File.cs:line` where that condition becomes true in the code today. It covers at least the three endings, each puzzle, and the game-over paths, and says which proposed achievements cannot be detected without new code. The owner has approved or edited the list.
+- **Verify:** Every cited line was re-read against the source. Each unlock point is reached in the shipped scene flow, not only in a scene that is out of the build.
+- **Notes:** Read F08 (puzzles) and F09 (endings) first. Do not propose achievements for content that Q-03 or Q-06 may cut. The wording is player-facing text, so the owner decides it; offer a default for each. End the task as `VERIFY` until the owner has approved the list.
+
+### T-504 — Integrate Steamworks and unlock the achievements
+- **Priority:** P2 · **Phase:** 5
+- **Problem:** The project has no Steam integration: no Steamworks package, no `steam_appid.txt`, and no code that mentions Steam (checked 2026-12-23).
+- **Files:** To be fixed when the task is claimed, from the T-503 table: the package manifest or a plugin folder for the Steamworks wrapper, one new script that owns Steam start-up and achievement unlocking, and the scripts T-503 names as unlock points. List them here before starting and check for overlap.
+- **Done when:** The game starts Steam once and keeps it across scene loads; each approved achievement unlocks at its condition and is stored; the game still runs, with no exception, when Steam is not running or the build is not from Steam; nothing about Steam runs per frame beyond the callback pump the wrapper needs.
+- **Verify:** With the Steam client running and the real App ID, trigger each achievement and see it in the Steam overlay; reset and repeat once. Then start the game with Steam closed and play to an ending with a clean Console.
+- **Notes:** Needs T-503 approved and Q-09 (the App ID, and the achievements entered and published on the Steamworks site under the same API names). Choose the wrapper in this task and say why; look up its current install steps and API instead of relying on memory. Keep every Steam call behind one class so the rest of the game calls something like `Achievements.Unlock(id)` and never the Steam API directly. Do this after the phase 1 fixes to the endings and game over (F09, F05), or the unlock points will move. Touches the same settings as T-501; do not run the two at once.
+
 ## Work log
 
 ### 2026-12-22 15:45 · T-000 · planning-session · DONE
