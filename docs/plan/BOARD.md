@@ -80,7 +80,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
 | T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | |
 | T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104 |
-| T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | IN PROGRESS | grok-a4n8 | 2026-12-22 18:22 | Mend can consume coins and photos. Independent of Q-02 |
+| T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | VERIFY | grok-a4n8 | 2026-12-22 18:22 | Compiles. Play Mode: coins survive Mend; crucifix and ladder still craft. Steps in F03 work log |
 | T-114 | Craft only on the workbench that is open | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Both NewWorkBenches listen to the same Craft event |
 | T-115 | Stop WatchCtrl granting gears to the empty slot inventory | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read F08 before keeping or dropping the gear items |
 | T-116 | Report running out of time on the game-over screen | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | Time-out deaths say "You went insane." Shares files with T-104 and T-105 |

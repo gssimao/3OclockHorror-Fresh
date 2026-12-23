@@ -327,3 +327,10 @@ T-101 should follow the recommended option unless the owner answers Q-02 the oth
 - **Files:** `docs/plan/features/F03-inventory-containers-crafting.md`, `docs/plan/BOARD.md`
 - **Verified:** Read every in-scope script. Counted unpacked components and prefab instances in `hub.unity`. Matched item GUIDs to holders. Re-checked F03-01 through F03-12 against the source. Did not run Play Mode, so F03-03 is still `SUSPECT` and the drawer take/put loop is not runtime-confirmed. F03-02 as originally written is corrected from scene YAML, not from Play Mode.
 - **Follow-ups:** T-113, T-114, T-115. T-101 notes updated. Play Mode steps for F03-02 leftovers and F03-03 are under T-203 Verify.
+
+### 2026-12-22 18:22 · T-113 · grok-a4n8 · VERIFY
+- **Changed:** Mend no longer removes pieces when a recipe has no `result`. `CanCraft` returns false on a null container instead of reading `container.name` and throwing. Crucifix and Ladder recipes still have results, so they still consume pieces and add the crafted item.
+- **Files:** `CraftingRecipe.cs`
+- **Verified:** Re-read `CraftingRecipe.cs`, `RecipieHolder.cs`, and the five recipe assets. Clock, Coin, and Photo recipes still have no `result`; Crucifix and Ladder still do. Batch-mode compile: exit 0, `CompileScripts` present, no `error CS`. Play Mode was not run.
+- **To verify:** Start `hub`. Put the four coins on a workbench, press Mend, and confirm the coins are still on the bench. Put CrucifixA and CrucifixB on a workbench, press Mend, and confirm a Crucifix appears and the halves are gone. Repeat with BrokenLadder_A and BrokenLadder_B for Fixed_Ladder. Check the Console for exceptions.
+- **Follow-ups:** none

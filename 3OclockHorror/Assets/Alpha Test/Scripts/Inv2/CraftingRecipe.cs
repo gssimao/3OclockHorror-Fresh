@@ -12,14 +12,18 @@ public class CraftingRecipe : ScriptableObject
 
     public bool CanCraft(ContainerItems container) // check if all items needed are available to craft
     {
-        bool craft = false;
-        if (!container) Debug.LogError("null " + container.name);
-        craft = container.ContainsItem(Pieces);// checking all slots of the container for the item returns true if found
-        return craft;
+        if (!container)
+        {
+            Debug.LogError("CraftingRecipe.CanCraft: container is null (" + name + ")");
+            return false;
+        }
+        return container.ContainsItem(Pieces);// checking all slots of the container for the item returns true if found
     }
 
     public void Craft(ContainerItems container)
     {
+        if (!result)
+            return;
         if (!CanCraft(container))
             return;
         //check all items in ContainerItems script
@@ -33,13 +37,6 @@ public class CraftingRecipe : ScriptableObject
     }
     public void Craft(ContainerItems container, bool puzzleReady)
     {
-        if (!CanCraft(container)) // check if the puzzle is ready
-            return;
-
-        foreach (Item item in Pieces)
-        {
-            container.RemoveItem(item);
-        }
-        container.MendItem(result);
+        Craft(container);
     }
 }
