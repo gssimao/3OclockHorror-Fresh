@@ -1,6 +1,6 @@
 # Task board
 
-**This file is the only place task status lives.** Rules are in [README.md](README.md) section 4. Task details, evidence,
+**This file is the only place task status lives.** New here? Follow [START_HERE.md](START_HERE.md). Rules are in [README.md](README.md) section 4. Task details, evidence,
 and work logs are in the feature file linked from each row.
 
 Before you do anything else: find your task, set `Status`, `Owner`, and `Updated` on its row, and save this file.
@@ -62,7 +62,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-000 | Create the plan, the rules of engagement, and the baseline | [F00](features/F00-project-wide.md) | P0 | DONE | planning-session | 2026-12-22 15:45 | |
 | T-001 | Stop tracking generated editor files (`Logs/`, `UserSettings/`) | [F00](features/F00-project-wide.md) | P1 | OPEN | — | — | Removes 9 files from git, not from disk (was 36 before commit `44889e9`) |
 | T-002 | Establish how work is verified (compile command, smoke test) | [F00](features/F00-project-wide.md) | P1 | OPEN | — | — | Editor must be closed for batch mode |
-| T-003 | Write the single start-here file for new agents | [F00](features/F00-project-wide.md) | P1 | IN PROGRESS | planning-session | 2026-12-22 18:10 | Requested by the owner |
+| T-003 | Write the single start-here file for new agents | [F00](features/F00-project-wide.md) | P1 | DONE | planning-session | 2026-12-22 18:15 | Requested by the owner |
 
 ## Phase 1 — Stability
 

@@ -49,6 +49,12 @@ folder layout, and cleanup work that spans several features. Numbers come from [
 - **Verify:** Another agent can follow README section 6 from scratch and get the same result.
 - **Notes:** Item 3 needs someone who can drive the editor. If the agent cannot, finish items 1 and 2 and set `VERIFY`.
 
+### T-003 — Write the single start-here file for new agents
+- **Priority:** P1 · **Phase:** 0
+- **Problem:** A new agent had to piece the working procedure together from the guide, the board, and `AGENTS.md`.
+- **Files:** `docs/plan/START_HERE.md` (new), `AGENTS.md`, `docs/plan/README.md`, `docs/plan/BOARD.md`. Documentation only.
+- **Done when:** One file takes an agent from a cold start to a pushed, recorded task, with every path and command it needs, and the other documents point to it.
+
 ### T-303 — Remove per-frame waste in the most common components
 - **Priority:** P2 · **Phase:** 3 · **Findings:** F00-05, F02-04, F02-09, F03-08, F05-07, F07-05
 - **Problem:** A few scripts with many instances do work every frame, or heavy work at load, that is not needed.
@@ -123,3 +129,9 @@ folder layout, and cleanup work that spans several features. Numbers come from [
   checked against the source. Scope tables were checked so that each of the 196 scripts belongs to exactly one feature.
   Nothing was run in Unity; `RUNTIME` findings come from an existing editor log.
 - **Follow-ups:** All tasks on the board.
+
+### 2026-12-22 18:15 · T-003 · planning-session · DONE
+- **Changed:** Added `docs/plan/START_HERE.md`, the step-by-step procedure for one agent session: where everything is, how to pick, claim, do, check, record, and push one task, how to hand over, when to ask the owner, and what to report. `AGENTS.md`, the guide, and the board now point to it first.
+- **Files:** `docs/plan/START_HERE.md`, `AGENTS.md`, `docs/plan/README.md`, `docs/plan/BOARD.md`. Documentation only.
+- **Verified:** Every link and every path named in the file exists on this machine. The claim, commit, and push commands are the ones used to publish this task. Not verified: no other agent has yet followed the file from a cold start.
+- **Follow-ups:** none.

@@ -3,10 +3,12 @@
 This folder is the single shared source of truth for every agent (and human) improving the game.
 It says how the code works today, what is wrong with it, what to do next, and who is doing what right now.
 
-If you are an agent starting work: read this file once, then open [BOARD.md](BOARD.md) and follow section 4.
+If you are an agent starting work: open [START_HERE.md](START_HERE.md) and follow it. It is the step-by-step procedure
+for a session and sends you here for the rules in sections 4 to 6.
 
 | Document | What it holds | Who edits it |
 |---|---|---|
+| [START_HERE.md](START_HERE.md) | The working procedure for one agent session, with every path and command. If it disagrees with this file, this file wins | Rarely; when the procedure changes |
 | `README.md` (this file) | Purpose, roadmap, rules of engagement, safety rules, templates | Rarely; rule changes only |
 | [BOARD.md](BOARD.md) | Every task with its status and owner. The only place status lives | Every agent, every time status changes |
 | [BASELINE.md](BASELINE.md) | Measured facts about the project and how they were measured | When a measurement is redone |

@@ -2,11 +2,12 @@
 
 This repository holds **3 O'Clock Horror**, a Unity 6000.3.5f2 game. The Unity project is in `3OclockHorror/`.
 
-All improvement work is coordinated through one shared plan. Read it before changing anything:
+All improvement work is coordinated through one shared plan in `docs/plan/`. Read it before changing anything:
 
-1. [docs/plan/README.md](docs/plan/README.md) — the guide: roadmap, rules of engagement, Unity safety rules, templates.
-2. [docs/plan/BOARD.md](docs/plan/BOARD.md) — every task, its status, and who holds it. The only place status lives.
-3. The feature file linked from your task's row — evidence, files, what done means, and the work log.
+1. [docs/plan/START_HERE.md](docs/plan/START_HERE.md) — **open this first.** The step-by-step procedure for a session: where everything is, how to pick, claim, do, check, record, and push one task.
+2. [docs/plan/README.md](docs/plan/README.md) — the guide: roadmap, rules of engagement, Unity safety rules, templates.
+3. [docs/plan/BOARD.md](docs/plan/BOARD.md) — every task, its status, and who holds it. The only place status lives.
+4. The feature file linked from your task's row — evidence, files, what done means, and the work log.
 
 ## The rules in short
 
