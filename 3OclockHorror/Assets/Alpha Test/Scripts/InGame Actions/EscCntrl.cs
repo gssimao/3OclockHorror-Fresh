@@ -18,7 +18,10 @@ public class EscCntrl : MonoBehaviour
     public void ReloadGame()
     {
         if (!endingTriggered)
+        {
+            endScreenControl.ReleasePersistent();
             SceneManager.LoadScene(SceneManager.GetActiveScene().name); // loads current scene
+        }
         else
         {
             this.gameObject.SetActive(false);
@@ -59,12 +62,16 @@ public class EscCntrl : MonoBehaviour
         //yield return new WaitForSeconds(0.7f);
 
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("Main_Menu_Alpha_(options)", LoadSceneMode.Additive);
+        CanvasGroup fadeGroup = Fade.GetComponent<CanvasGroup>();
 
-        while (!asyncLoad.isDone && Fade.GetComponent<CanvasGroup>().alpha != 1)// Runs this code until the next scene is done loading
+        // Wait until the menu has loaded and the fade is fully black. The old && stopped
+        // as soon as either one finished, so hub could unload while the screen was still clear.
+        while (!asyncLoad.isDone || fadeGroup.alpha < 0.999f)
         {
             yield return null;
         }
 
+        endScreenControl.ReleasePersistent();
         SceneManager.UnloadSceneAsync(currentScene);
     }
     public void EndingComplete(bool complete)

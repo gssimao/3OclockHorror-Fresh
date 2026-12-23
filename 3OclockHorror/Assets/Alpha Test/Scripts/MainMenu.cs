@@ -68,11 +68,12 @@ public class MainMenu : MonoBehaviour
 
         currentScene = SceneManager.GetActiveScene();
 
-        yield return new WaitForSeconds(0.5f);
-
+        // FadeOut.anim is 0.67 s and Canvas.controller plays it at speed 0.5, so the
+        // fade lasts about 1.33 s. The old 0.5 s wait unloaded the menu too early.
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(mMenuScene, LoadSceneMode.Additive);
+        CanvasGroup fadeGroup = Fade.GetComponent<CanvasGroup>();
 
-        while (!asyncLoad.isDone)// Runs this code until the next scene is done loading
+        while (!asyncLoad.isDone || fadeGroup.alpha < 0.999f)
         {
             yield return null;
         }

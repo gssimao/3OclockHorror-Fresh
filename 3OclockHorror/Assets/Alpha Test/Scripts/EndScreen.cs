@@ -12,12 +12,17 @@ public class EndScreen : MonoBehaviour
     public void RestartGame()
     {
         manager = FindObjectOfType<AudioManager>();
-        manager.StopAll();
+        if (manager != null)
+        {
+            manager.StopAll();
+        }
+        endScreenControl.ReleasePersistent();
         SceneManager.LoadScene(gameScene);//loads the game scene
         Cursor.visible = false;
     }
     public void ReturnToMenu()
     {
+        endScreenControl.ReleasePersistent();
         SceneManager.LoadScene(menuScene);//loads the menu scene
         Cursor.visible = true;
     }

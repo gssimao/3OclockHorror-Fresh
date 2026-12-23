@@ -33,7 +33,7 @@ Scene files cannot be merged by hand. Take the lock before editing a scene, rele
 | `Ending.unity` | — | — | — |
 | `StartScene.unity` | — | — | — |
 | Prefabs and ScriptableObject assets | — | — | — |
-| Unity editor (Play Mode, or a scene open in the editor) | grok-a4n8 | T-110 | 2026-12-23 11:10 |
+| Unity editor (Play Mode, or a scene open in the editor) | — | — | — |
 
 The prefabs row is one lock for any edit to a `.prefab` or `.asset` file. Name the files in the `Task` column.
 
@@ -83,7 +83,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | DONE | grok-a4n8 | 2026-12-23 09:51 | Play Mode: F01-12 overlap 2; note and candle toggle once; overlap count; enemy left door still took E. F02-18 remains T-123 |
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | VERIFY | grok-k7p2 | 2026-12-23 09:46 | Compiles. Proposed key `Q`. Play Mode: hold E, interact, hold Q to min. Steps in F02 work log |
 | T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | VERIFY | grok-k7p2 | 2026-12-23 11:07 | Compiles. F03-03 confirmed then fixed. Play Mode CLI: closed chests no longer steal journal clicks. Walk/click steps in F03 work log |
-| T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | IN PROGRESS | grok-a4n8 | 2026-12-23 11:06 | T-209: F09-01 is CODE. Also EndScreen restart and MainMenu fade (F09-15, F09-20). volumeHolder is no longer persistent |
+| T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | VERIFY | grok-a4n8 | 2026-12-23 11:15 | Compiles. Play Mode: F09-01 fade then unload; Start waits for fade; restart clears ending state. Take-item with E still open. Steps in F09 work log |
 | T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | T-206: F06-01 is CODE. Needs T-122. Also F06-09, F06-10. Spawn throws are T-136 |
 | T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104. T-204: T-104 already guards the sanity callers; `TriggerMessage` still ignores play-once |
 | T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | VERIFY | grok-a4n8 | 2026-12-22 18:22 | Compiles. Play Mode: coins survive Mend; crucifix and ladder still craft. Steps in F03 work log |
