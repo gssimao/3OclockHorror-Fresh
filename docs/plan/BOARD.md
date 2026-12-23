@@ -54,7 +54,7 @@ README section 6.
 | F06 | The Watcher | [F06](features/F06-watcher.md) | DONE | T-206 |
 | F07 | The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | DONE | T-207 |
 | F08 | Puzzles | [F08](features/F08-puzzles.md) | PARTIAL | T-208 |
-| F09 | Scene flow, pause menu, game over, endings | [F09](features/F09-scene-flow-endings.md) | PARTIAL | T-209 |
+| F09 | Scene flow, pause menu, game over, endings | [F09](features/F09-scene-flow-endings.md) | DONE | T-209 |
 | F10 | Audio | [F10](features/F10-audio.md) | PARTIAL | T-210 |
 | F11 | UI and UX | [F11](features/F11-ui-ux.md) | NOT STARTED | T-401 |
 
@@ -83,7 +83,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | T-201: confirm F01-12 (two player colliders) in Play Mode; steps in F01 |
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | Q-04 answered: intended, needs its own key |
 | T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read T-203 first. Confirm F03-03 in Play Mode. Not with T-101 if both edit hub |
-| T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
+| T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | T-209: F09-01 is CODE. Also EndScreen restart and MainMenu fade (F09-15, F09-20). volumeHolder is no longer persistent |
 | T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | T-206: F06-01 is CODE. Needs T-122. Also F06-09, F06-10. Spawn throws are T-136 |
 | T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104. T-204: T-104 already guards the sanity callers; `TriggerMessage` still ignores play-once |
 | T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | VERIFY | grok-a4n8 | 2026-12-22 18:22 | Compiles. Play Mode: coins survive Mend; crucifix and ladder still craft. Steps in F03 work log |
@@ -117,6 +117,11 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-142 | Point the coin summoners at the live chests | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | F07-13. Needs Q-02. `hub.unity` lock |
 | T-143 | Confirm Creep patrol, chase, hit, and traps in Play Mode | [F07](features/F07-blind-creep-traps.md) | P2 | OPEN | — | — | F07-11, F07-03, F07-14, F07-15. Read-only; steps in F07 |
 | T-144 | Make the coin-table opener stop waiting forever | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-08, F08-10. Hint replay is T-112 |
+| T-145 | Lock pause after the player enters the ending room | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | F09-11. Needs T-119. `DoorTeleport.cs` |
+| T-146 | Set `leftSide` only when the diamond is taken | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | F09-10. `DiamondCntrl.cs` |
+| T-147 | Make the no-diamond candle sequence turn the candles off | [F09](features/F09-scene-flow-endings.md) | P2 | OPEN | — | — | F09-12. Confirm the eight candles in Play Mode |
+| T-148 | Zoom the ending 2 images that actually fade in | [F09](features/F09-scene-flow-endings.md) | P2 | OPEN | — | — | F09-13. `EndingFade.cs` |
+| T-149 | Confirm pause, endings, game over, and restart in Play Mode | [F09](features/F09-scene-flow-endings.md) | P2 | OPEN | — | — | F09-01, F09-10, F09-11, F09-14, F09-16. Read-only; steps in F09 |
 
 ## Phase 2 — Feature audits
 
@@ -132,9 +137,9 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | DONE | grok-e4c2 | 2026-12-23 06:26 | Play Mode steps for F06-11 and F06-12 are under T-137 |
 | T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | DONE | grok-b8d3 | 2026-12-23 07:22 | Play Mode steps for F07-11 are under T-140 and T-143 |
 | T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | DONE | grok-c584 | 2026-12-23 08:22 | Openers and dependency table done. Per-puzzle audits are T-211 to T-218. F08 stays PARTIAL |
-| T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | IN PROGRESS | grok-f9a2 | 2026-12-23 09:20 | |
+| T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | DONE | grok-f9a2 | 2026-12-23 09:23 | Play Mode steps for F09-16 are under T-149 |
 | T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | OPEN | — | — | |
-| T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Confirm WestHallway route |
+| T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Confirm WestHallway route. T-209: `TableManager` shows `CoinEndScene` only in a 1-second window |
 | T-212 | Audit the drawing puzzle and red book | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Curse re-fire is T-132 |
 | T-213 | Audit the pocket watch | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208. Gear grant is T-115 |
 | T-214 | Audit the padlock | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Needs T-208 and T-215. Confirm F08-12 in Play Mode first |
