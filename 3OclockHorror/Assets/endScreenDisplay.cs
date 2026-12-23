@@ -15,7 +15,7 @@ public class endScreenDisplay : MonoBehaviour
     TextMeshProUGUI am;
     [SerializeField]
     TextMeshProUGUI happened;
-    private void Awake()
+    private void PlayRandomMessage()
     {
         int random = (int)Random.Range(1,5);
         switch (random)
@@ -41,6 +41,9 @@ public class endScreenDisplay : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        // Not in Awake: the text box sets itself up in its own Awake, which may not have run yet.
+        PlayRandomMessage();
+
         esCntrl = FindObjectOfType<endScreenControl>();
         if(esCntrl.endMessage == "You ran out of time.")
         {

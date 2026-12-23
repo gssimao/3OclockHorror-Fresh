@@ -29,11 +29,11 @@ Scene files cannot be merged by hand. Take the lock before editing a scene, rele
 |---|---|---|---|
 | `hub.unity` | — | — | — |
 | `Main_Menu_Alpha_(options).unity` | — | — | — |
-| `End_Scene_Alpha.unity` | opus-r7m2 | T-124 | 2026-12-23 11:07 |
+| `End_Scene_Alpha.unity` | — | — | — |
 | `Ending.unity` | — | — | — |
 | `StartScene.unity` | — | — | — |
 | Prefabs and ScriptableObject assets | — | — | — |
-| Unity editor (Play Mode, or a scene open in the editor) | opus-r7m2 | T-124 | 2026-12-23 11:22 |
+| Unity editor (Play Mode, or a scene open in the editor) | — | — | — |
 
 The prefabs row is one lock for any edit to a `.prefab` or `.asset` file. Name the files in the `Task` column.
 
@@ -96,7 +96,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-121 | Play footsteps while walking | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-13. Journal stays active |
 | T-122 | Point candle checks at the candles that actually light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-17. T-111 must switch WatcherAI after this |
 | T-123 | Door triggers ignore non-players and survive a second body in the doorway | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-02, F02-18. Confirm in Play Mode first |
-| T-124 | Play one game-over message | [F04](features/F04-messages-narrative.md) | P1 | IN PROGRESS | opus-r7m2 | 2026-12-23 11:05 | F04-09. Needs T-103. Prefer clearing `instaPlay` on the four objects |
+| T-124 | Play one game-over message | [F04](features/F04-messages-narrative.md) | P1 | DONE | opus-r7m2 | 2026-12-23 11:30 | Checked in Play Mode; see F04 log |
 | T-125 | Assign the Blind Creep message references | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | F04-12. Needs T-106. `hub.unity` lock |
 | T-126 | Close a note when the player walks away | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | F04-10, F04-17. Confirm notes are visible in Play Mode first |
 | T-127 | Start the ending and red-book messages that never activate | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | F04-13. `hub.unity` lock |

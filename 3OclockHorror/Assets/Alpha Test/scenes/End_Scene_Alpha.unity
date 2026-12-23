@@ -281,7 +281,7 @@ MonoBehaviour:
     messagesToWrite:
     - "I need time to gather my thoughts, I\u2019ll try again another time. "
   CallHouse: {fileID: 957308673}
-  instaPlay: 1
+  instaPlay: 0
   playOnlyOnce: 1
   destroyMessage: 0
   StatueRoomMessageTriger: 0
@@ -1544,7 +1544,7 @@ MonoBehaviour:
     - I do not think in my right mind the order of events were right, I shall stop
       and try again later.
   CallHouse: {fileID: 957308673}
-  instaPlay: 1
+  instaPlay: 0
   playOnlyOnce: 1
   destroyMessage: 0
   StatueRoomMessageTriger: 0
@@ -1835,7 +1835,7 @@ MonoBehaviour:
     messagesToWrite:
     - I have failed again trying to remember that night.
   CallHouse: {fileID: 957308673}
-  instaPlay: 1
+  instaPlay: 0
   playOnlyOnce: 1
   destroyMessage: 0
   StatueRoomMessageTriger: 0
@@ -2703,7 +2703,7 @@ MonoBehaviour:
     messagesToWrite:
     - 'With my forgetfulness I am doomed to not know what happened. '
   CallHouse: {fileID: 957308673}
-  instaPlay: 1
+  instaPlay: 0
   playOnlyOnce: 1
   destroyMessage: 0
   StatueRoomMessageTriger: 0

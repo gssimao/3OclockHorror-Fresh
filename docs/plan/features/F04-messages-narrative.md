@@ -260,3 +260,15 @@ destroys itself; both instances are in `StartScene`.
   stay unobserved. Unity CLI was not installed on this machine.
 - **Follow-ups:** T-124, T-125, T-126, T-127, T-128, T-129. T-106 still owns `NPC.messageOrder`; T-125 assigns the
   `hub` references. T-112 should still make `TriggerMessage` honour play-once.
+
+### 2026-12-23 11:30 · T-124 · opus-r7m2 · DONE
+- **Changed:** `instaPlay` is off on `GameOverMessage1`–`4`, so only `endScreenDisplay` plays a line. Its random pick
+  moved from `Awake` to `Start`, after the text box has set itself up. Sentences unchanged.
+- **Files:** `3OclockHorror/Assets/endScreenDisplay.cs`,
+  `3OclockHorror/Assets/Alpha Test/scenes/End_Scene_Alpha.unity` (four `instaPlay` values),
+  `docs/plan/features/F04-messages-narrative.md`, `docs/plan/BOARD.md`
+- **Verified:** Compiles. Play Mode: died by setting sanity to 0 in `hub`, then Restart, ten times in one session,
+  after eight earlier deaths. Each load showed one sentence with nothing queued, one advance closed the box, all
+  four sentences appeared, and the log had no exceptions (the earlier `sendMessage.Awake` error is gone).
+- **Not verified:** Advancing was done by calling `ShowNewMessage`, not by clicking. Not entered through the main
+  menu, and no player build.
