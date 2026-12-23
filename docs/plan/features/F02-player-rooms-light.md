@@ -109,8 +109,8 @@ play `"Door Open"`. `TeleportPoint` (2) only stores a `room` for the Blind Creep
 `MaskInteraction` 1 (visible inside a mask), so after that destroy the mansion is visible only inside the remaining
 masks: the player's `CircleLightMask`, candle masks, window masks, and exit masks.
 
-`LightMatch.Start` sets the player mask scale to 0.85. Holding `Light` (`E` with Hold) calls `ChangeMaskSize(-0.1)`
-with no clamp (`LightMatch.cs:40-52`). `SanityManager.ChangeSanity` scales the same mask by `changeValue/100`.
+`LightMatch.Start` sets the player mask scale to 0.85. Holding `Light` (`Q` with Hold) calls `ChangeMaskSize(-0.1)`.
+`ChangeMaskSize` clamps the scale to 0.15–1.15. `SanityManager.ChangeSanity` scales the same mask by `changeValue/100`.
 `AnxEffect` adds 0.3. Hallway mode calls `TurnOffLight`, which toggles `MatchBox`. `Light.performed` is never
 unsubscribed.
 
@@ -134,13 +134,13 @@ unassigned.
 
 | ID | Pri | Label | Finding | Evidence |
 |---|---|---|---|---|
-| F02-01 | P1 | CODE | Holding `E` shrinks the player's light by 0.1 each time, permanently, with no lower limit. `E` is also the interact key. The handler is named `LosingSanity` but does not change sanity. The owner confirmed the mechanic is intended but wants it on its own key (Q-04); the tutorial script calls the same action `UseQ` | `LightMatch.cs:26, 40-43`; `Light` bound to `<Keyboard>/e` with Hold; `DeleteAfterInteract.cs:8, 44` |
+| F02-01 | P1 | CODE | T-108 moved `Light` from `E` Hold to `Q` Hold. `E` is Interact only. The handler is still named `LosingSanity` and still does not change sanity. Pending Play Mode and owner confirmation of `Q` | `LightMatch.cs`; `UniversalControls.inputactions` `Light` `<Keyboard>/q` Hold; `DeleteAfterInteract.cs` `UseQ` |
 | F02-02 | P1 | CODE | A door drops its `E` subscription when **any** collider leaves it. An enemy walking out while the player stands in the doorway makes the door stop responding until the player steps out and back in | `roomCntrl.cs:144-147` |
 | F02-03 | P2 | CODE | Each of the 53 doors runs four scene-wide searches in `Awake` (one by type, three by name). If `Player2`, `Listener`, or `TransitionPanel` is renamed or inactive at load, every door throws | `roomCntrl.cs:52-58` |
 | F02-04 | P2 | CODE | All 53 doors run `Update` every frame, though only doors with `WatchHallwayTrigger` set do anything in it | `roomCntrl.cs:81-97` |
 | F02-05 | P2 | SUSPECT | Opening an unlocked door calls `manager.Play` with no null check, unlike other call sites. If the door's cached `AudioManager` was the duplicate that destroyed itself (F10-04), the door throws. Still unconfirmed: Play Mode was not run | `roomCntrl.cs:76` |
 | F02-06 | P2 | CODE | A door sets `myRoom` to the destination immediately but moves the player 0.3 s later. In between, enemies, audio, and the clock see the player in a room they have not entered. Nothing prevents a second transition starting during the first. The early write is unambiguous in code; overlapping fades were not observed in Play Mode | `roomCntrl.cs:160-187`; `DoorTeleport.cs:46-67` |
-| F02-07 | P2 | CODE | The lit-room mask has no clamp. Sanity changes and F02-01 can push its scale to zero or below | `LightMatch.cs:48-52`; `SanityManager.cs:104` |
+| F02-07 | P2 | CODE | T-108 clamps `LightMatch.ChangeMaskSize` to 0.15–1.15, so sanity changes and the light key cannot push the mask to zero or below. Pending Play Mode | `LightMatch.cs`; `SanityManager.cs:104` |
 | F02-08 | P2 | CODE | Each candle builds and enables an input object it never reads, and searches for `Listener` to fill a field used only in commented-out code. Only one `CandleScript` is live in `hub` | `CandleScript.cs:17-26` |
 | F02-09 | P2 | CODE | Confirmed: all 35 unpacked `FlickLight`s and `Candle.prefab` share `SpriteShader.mat`. They write `_LightWave`, which that material does not have (`_Flick` is the property it stores). The shared write cannot drive the authored flicker; each mask's `alphaCutoff` still animates on its own. In the editor `SetFloat` can still dirty the material asset | `FlickLight.cs:30`; `hub` and `Candle.prefab` `lightEffect` guid `42ed5379…`; `SpriteShader.mat:93` |
 | F02-10 | P3 | CODE | Footstep logic resets its own "is playing" flag every frame, so `AudioManager.Play` would be called every frame while walking. It never gets that far: F02-13 returns first | `PlayerMovement.cs:107-120` |
@@ -253,3 +253,23 @@ unassigned.
 - **Verified:** Re-read `DoorTeleport.cs` and the four `hub` `DoorTeleport` wirings. `LadderToF3` destination `F2LadderPoint` sits under floor-3 `WestHallway`. Basement `Door` destination `EntrancePoint` is a child of `EndingRoom`, which has `room` (`roomName: EndingRoom`). The other two destinations (`EntPoint(HubWh)`, `EntPoint(HD)`) still have a `room` on an ancestor. Batch-mode compile (README section 6, log `%TEMP%\3oh-t119-compile.log`): exit 0, `CompileScripts: 19952.701ms`, `Exiting batchmode successfully now!`, return code 0, no `error CS`. **Not verified:** Play Mode. The Unity editor lock was held by T-136.
 - **To verify:** Play `hub` from the main menu. Put `Fixed_Ladder` in the journal, use `LadderToF3`, and confirm the ladder is consumed, the player arrives on floor 3, and the Console has no `InvalidOperationException`. Put `Crucifix` in the journal, use the basement `Door`, and confirm the crucifix is consumed, `PlayerMovement.myRoom` is `EndingRoom`, and walking afterward throws nothing. Also open one unlocked `DoorTeleport` (padlock door after it is solved, or a door with an empty `Key`) and confirm the fade still lands in the destination room.
 - **Follow-ups:** none. T-120 still owns writing `playerFloor` on floor changes and also edits `DoorTeleport.cs`.
+
+### 2026-12-23 09:46 · T-108 · grok-k7p2 · VERIFY
+- **Changed:** `E` only interacts. The light shrink stays on its own key: `Q` with the same Hold
+  interaction. Proposed `Q` because `DeleteAfterInteract` already treats the Light action as `UseQ`,
+  and `Q` was unbound. Holding `Q` still shrinks the mask by 0.1. `ChangeMaskSize` now clamps the
+  player mask to 0.15–1.15, so it cannot reach zero or grow without bound. Shrink amount is unchanged.
+  There is still no restore key.
+- **Files:** `3OclockHorror/Assets/Alpha Test/Scripts/LightMatch.cs`,
+  `3OclockHorror/Assets/Alpha Test/Input System/UniversalControls.inputactions`,
+  `3OclockHorror/Assets/Alpha Test/Input System/UniversalControls.cs`,
+  `docs/plan/features/F02-player-rooms-light.md`, `docs/plan/BOARD.md`
+- **Verified:** Reimport of the old wrapper failed because the July generated header did not match
+  the current Input System marker. `InputActionCodeGenerator.GenerateWrapperCode` then wrote
+  `UniversalControls.cs` from the updated asset. Generated bindings: Interact `<Keyboard>/e`, Light
+  `<Keyboard>/q` Hold. `unity recompile` exit 0. **Not verified:** Play Mode. The Unity editor lock
+  was held by T-107. Owner still needs to confirm `Q`.
+- **To verify:** Play `hub`. Hold `E` ten times and confirm the mask does not change. Interact with a
+  door, a container, and a note using `E`. Hold `Q` until the light reaches its minimum and confirm
+  it stops at the small size. Confirm `Q` does not open doors or notes.
+- **Follow-ups:** none. T-401 still owns what the light mechanic should cost and give the player.

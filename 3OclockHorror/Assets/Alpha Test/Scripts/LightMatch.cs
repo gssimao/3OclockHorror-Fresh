@@ -13,6 +13,8 @@ public class LightMatch : MonoBehaviour
     public float leanTime = 1;
     // the game will deduct .1 light at every hit by the monsters accumulating a total of 5.5 hits per game before gameover
     //at every hit the sanity should decrease by 18.18 of the 100 total
+    const float MinMaskScale = 0.15f;
+    const float MaxMaskScale = 1.15f;
     Vector3 currentMaskSize = new Vector3(0.85f, 0.85f, 0);
     AudioManager manager;
 
@@ -47,7 +49,8 @@ public class LightMatch : MonoBehaviour
     }
     public void ChangeMaskSize(float sizeChange) // a positive number will increase the size, a negative number will dicrease size
     {
-        currentMaskSize = new Vector3((currentMaskSize.x + sizeChange), (currentMaskSize.y + sizeChange), 0);
+        float next = Mathf.Clamp(currentMaskSize.x + sizeChange, MinMaskScale, MaxMaskScale);
+        currentMaskSize = new Vector3(next, next, 0);
         AjustMaskSize(currentMaskSize);
     }
     public void AjustMaskSize(Vector3 size)
