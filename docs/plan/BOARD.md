@@ -106,7 +106,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | DONE | grok-782b | 2026-12-23 02:24 | Play Mode steps for F01-12 are under T-107 |
 | T-202 | Audit F02 Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | P1 | DONE | grok-9b94 | 2026-12-23 03:25 | Play Mode steps for F02-05 are in the F02 work log |
 | T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | DONE | grok-a4n8 | 2026-12-22 18:18 | Keep ID system (Q-02). Play Mode steps in F03 for F03-02 leftovers and F03-03 |
-| T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | |
+| T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | IN PROGRESS | grok-c4e1 | 2026-12-23 04:21 | |
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | |
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | |
 | T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
