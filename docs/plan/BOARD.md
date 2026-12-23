@@ -108,7 +108,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-133 | Hide screen veins when sanity rises above 20 | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-19. Shares `SanityManager.cs` with T-103, T-104, T-116 |
 | T-134 | Stop the post-3 AM drain while time is stopped | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-18. Shares `clockCntrl.cs` with T-105 and T-116 |
 | T-135 | Confirm the death video and the Creep time-pass watch | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-22, F05-23. Play Mode first; steps in F05 |
-| T-136 | Stop Watcher jumps from throwing on a null or empty spawn | [F06](features/F06-watcher.md) | P0 | OPEN | — | — | F06-07, F06-08. `floor3Rooms[0]` is null. Player starts in `F1HubRoom` with no spawn |
+| T-136 | Stop Watcher jumps from throwing on a null or empty spawn | [F06](features/F06-watcher.md) | P0 | IN PROGRESS | opus-r7m2 | 2026-12-23 08:52 | F06-07, F06-08. `floor3Rooms[0]` is null. Player starts in `F1HubRoom` with no spawn |
 | T-137 | Make the hallway jumpscare play through once | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | F06-11, F06-12. Play Mode first; steps in F06 |
 | T-138 | Cut Watcher per-frame work and sound-flag flicker | [F06](features/F06-watcher.md) | P2 | OPEN | — | — | F06-03, F06-04. Do not change distances or the 13 s cooldown |
 | T-139 | Repair the Blind Creep floor grids and floor-3 entrances | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | F07-12. Needs T-106 and T-120. `hub.unity` lock |
