@@ -96,23 +96,22 @@ public class AbandonmentEffect : MonoBehaviour
 
     void TurnOffBeartraps()
     {
-        int total = 0;
+        if (beartraps == null)
+            return;
 
-        foreach(GameObject beartrap in beartraps)
+        List<GameObject> active = new List<GameObject>();
+
+        foreach (GameObject beartrap in beartraps)
         {
-            if(beartrap.activeSelf)
-            {
-                total++;
-            }
+            if (beartrap != null && beartrap.activeSelf)
+                active.Add(beartrap);
         }
 
-        while(total > 5)
+        while (active.Count > 5)
         {
-            int rand = Random.Range(0, total);
-
-            beartraps[rand].SetActive(false);
-
-            total--;
+            int rand = Random.Range(0, active.Count);
+            active[rand].SetActive(false);
+            active.RemoveAt(rand);
         }
     }
 }

@@ -102,7 +102,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-127 | Start the ending and red-book messages that never activate | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | F04-13. `hub.unity` lock |
 | T-128 | Play the statue-room enter message for the player | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | F04-14, F04-18 |
 | T-129 | Play the live photo-frame and ladder hints | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | F04-15, F04-16. `hub.unity` lock |
-| T-130 | Make abandonment trap shutdown safe | [F05](features/F05-clock-sanity-effects.md) | P0 | IN PROGRESS | grok-k7p2 | 2026-12-23 08:48 | F05-12, F05-14. Six null beartrap slots in `hub` |
+| T-130 | Make abandonment trap shutdown safe | [F05](features/F05-clock-sanity-effects.md) | P0 | VERIFY | grok-k7p2 | 2026-12-23 08:50 | Compiles. Play Mode steps in the F05 work log |
 | T-131 | Make abandonment see the candles that actually light | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | F05-13. Needs T-122. Not with T-130 (`AbandonmentEffect.cs`) |
 | T-132 | Make each drawing-puzzle curse fire once | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | F05-15. `drawingPuzzle.cs`; do not change first-fire amounts |
 | T-133 | Hide screen veins when sanity rises above 20 | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-19. Shares `SanityManager.cs` with T-103, T-104, T-116 |
