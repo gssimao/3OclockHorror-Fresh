@@ -372,3 +372,10 @@ to watch the Console after 30 seconds in different rooms.
   Unity CLI is not installed on this machine.
 - **Follow-ups:** T-139 (grids and floor-3 entrances), T-140 (patrol path wait), T-141 (Dining trap and player check),
   T-142 (summoners on live chests), T-143 (Play Mode confirmation). T-106 notes updated.
+
+### 2026-12-23 09:20 · T-106 · grok-a4n8 · VERIFY
+- **Changed:** The Creep FSM no longer logs `State:` every frame. A hit now plays one Creep message, in order, starting at the first line; missing `BCMessage` refs are skipped so a hit does not throw before T-125. The hit cooldown is 200/60 seconds (about 3.3 s), counted with `Time.deltaTime` instead of 200 frames. Transfer creates its room list, adds the east neighbour with `pCol + 1`, skips the player's room and the Creep's room, and clears `ChosenRoom` when the player is not on the grid or no adjacent room is usable. A chosen room with a null entrance stays put instead of throwing. Floor grids and null floor-3 entrances are still T-139.
+- **Files:** `NPC.cs`, `FiniteStateMachine.cs`, `transferState.cs`
+- **Verified:** Re-read the three scripts. `unity recompile` on the running editor: no errors or warnings. **Not verified:** Play Mode. The Unity editor lock was held by T-167.
+- **To verify:** Set `clockCntrl.Clock` to 480. Stand in a different room from the Creep for 60 seconds and confirm the Console has no per-frame `State:` lines and no transfer `NullReferenceException`. After T-125, get hit three times and confirm the three lines play one per hit. Test transfer with the player in a corner room and in a room with one neighbour: she moves to an adjacent room when one exists, and a failed search does not reuse the previous room. Confirm a second hit within about 3.3 seconds fails, and a hit after that succeeds.
+- **Follow-ups:** none. T-125 still assigns the three message objects. T-139 still repairs the grids and floor-3 entrances.

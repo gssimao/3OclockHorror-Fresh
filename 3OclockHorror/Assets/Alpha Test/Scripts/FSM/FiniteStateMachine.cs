@@ -45,7 +45,6 @@ public class FiniteStateMachine : MonoBehaviour
         {
             currentState.updateState();
         }
-        Debug.Log("State: " + currentState.StateType.ToString());
     }
 
     public FSMStateType GetState()

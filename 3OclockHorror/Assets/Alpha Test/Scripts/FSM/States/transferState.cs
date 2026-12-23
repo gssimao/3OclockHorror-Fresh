@@ -14,7 +14,7 @@ public class transferState : abstractFSMState
     * If she finds nothing, her timers will reset and she will stay in her current room.
     * In either case, she will resume idling. 
     **/
-    List<room> Rooms;
+    List<room> Rooms = new List<room>();
     room ChosenRoom;
 
     public override void OnEnable() //Ovveride on enable, set state to idle
@@ -35,12 +35,13 @@ public class transferState : abstractFSMState
 
     public override void updateState() //Update state, check if we have been going too long at this point?
     {
-        if (enteredState && ChosenRoom != null)
+        connectedPatrolPoint entrance = ChosenRoom != null ? ChosenRoom.getEntrancePoint() : null;
+        if (enteredState && ChosenRoom != null && entrance != null)
         {
             Debug.Log("Room chosen. Room: " + ChosenRoom.name);
             //Enter new chosen room.
-            executor.transform.position = ChosenRoom.getEntrancePoint().gameObject.transform.position;
-            executor.curPoint = ChosenRoom.getEntrancePoint();
+            executor.transform.position = entrance.gameObject.transform.position;
+            executor.curPoint = entrance;
             executor.pTime = 0f;
             executor.myRoom = ChosenRoom;
             fsm.enterState(FSMStateType.IDLE);
@@ -62,13 +63,25 @@ public class transferState : abstractFSMState
 
     public void ChooseRoom()
     {
+        if (Rooms == null)
+            Rooms = new List<room>();
         Rooms.Clear();
+        ChosenRoom = null;
+
+        if (executor == null || executor.rooms == null || executor.rooms.rows == null || player == null)
+        {
+            Debug.Log("Player not found, staying in room.");
+            return;
+        }
+
         int pRow = 0;
         int pCol = 0;
         bool pfound = false;
 
         for (int i = 0; i < executor.rooms.rows.Length; i++)
         { 
+            if (executor.rooms.rows[i].row == null)
+                continue;
             for (int j = 0; j < executor.rooms.rows[i].row.Length; j++)
             {
                 if (executor.rooms.rows[i].row[j] == player.myRoom)
@@ -82,105 +95,46 @@ public class transferState : abstractFSMState
             }
         }
 
-        if (pfound)
-        {
-            bool added = false;
-            if (pRow - 1 >= 0)
-            {
-                if (executor.rooms.rows[pRow - 1].row[pCol] != null)
-                {
-                    Rooms.Add(executor.rooms.rows[pRow - 1].row[pCol]);
-                    added = true;
-                }
-            }
-            if (pRow + 1 < executor.rooms.rows.Length)
-            {
-                if (executor.rooms.rows[pRow + 1].row[pCol] != null)
-                {
-                    Rooms.Add(executor.rooms.rows[pRow + 1].row[pCol]);
-                    added = true;
-                }
-            }
-            if (pCol - 1 >= 0)
-            {
-                if (executor.rooms.rows[pRow].row[pCol - 1] != null)
-                {
-                    Rooms.Add(executor.rooms.rows[pRow].row[pCol - 1]);
-                    added = true;
-                }
-            }
-            if (pCol + 1 < executor.rooms.rows[pRow].row.Length)
-            {
-                if (executor.rooms.rows[pRow].row[pCol + 1] != null)
-                {
-                    Rooms.Add(executor.rooms.rows[pRow].row[pCol++]);
-                    added = true;
-                }
-            }
-
-            if (added)
-            {
-                int rand = Random.Range(0, Rooms.Count);
-                ChosenRoom = Rooms[rand];
-
-                foreach(room room in Rooms)
-                {
-                    Debug.Log("Room Name: " + room.getName());
-                }
-
-                if (Rooms.Count <= 2)
-                {
-                    if (Rooms.Count == 2)
-                    {
-                        if (Rooms[0] == executor.myRoom && Rooms[1] == player.myRoom)
-                        {
-                            Debug.Log("No room chosen. Resetting.");
-                            ChosenRoom = null;
-                        }
-                        else if (Rooms[1] == executor.myRoom && Rooms[0] == player.myRoom)
-                        {
-                            Debug.Log("No room chosen. Resetting.");
-                            ChosenRoom = null;
-                        }
-                        else
-                        {
-                            if(Rooms[0] == executor.myRoom || Rooms[0] == player.myRoom)
-                            {
-                                ChosenRoom = Rooms[1];
-                            }
-                            if (Rooms[1] == executor.myRoom || Rooms[1] == player.myRoom)
-                            {
-                                ChosenRoom = Rooms[0];
-                            }
-                            else
-                            {
-                                while (ChosenRoom == player.myRoom || ChosenRoom == executor.myRoom)
-                                {
-                                    rand = Random.Range(0, Rooms.Count);
-                                    ChosenRoom = Rooms[rand];
-                                }
-                            }
-                        }
-                    }
-                    else
-                    {
-                        Debug.Log("No room chosen. Resetting.");
-                        ChosenRoom = null;
-                    }
-                }
-                else
-                {
-                    while (ChosenRoom == player.myRoom || ChosenRoom == executor.myRoom)
-                    {
-                        rand = Random.Range(0, Rooms.Count);
-                        ChosenRoom = Rooms[rand];
-                    }
-                }
-            }
-        }
-        else
+        if (!pfound)
         {
             Debug.Log("Player not found, staying in room.");
+            return;
         }
+
+        TryAddNeighbor(pRow - 1, pCol);
+        TryAddNeighbor(pRow + 1, pCol);
+        TryAddNeighbor(pRow, pCol - 1);
+        TryAddNeighbor(pRow, pCol + 1);
+
+        List<room> candidates = new List<room>();
+        foreach (room neighbor in Rooms)
+        {
+            if (neighbor != null && neighbor != player.myRoom && neighbor != executor.myRoom)
+                candidates.Add(neighbor);
+            if (neighbor != null)
+                Debug.Log("Room Name: " + neighbor.getName());
+        }
+
+        if (candidates.Count == 0)
+        {
+            Debug.Log("No room chosen. Resetting.");
+            ChosenRoom = null;
+            return;
+        }
+
+        ChosenRoom = candidates[Random.Range(0, candidates.Count)];
+    }
+
+    void TryAddNeighbor(int row, int col)
+    {
+        if (row < 0 || row >= executor.rooms.rows.Length)
+            return;
+        if (executor.rooms.rows[row].row == null)
+            return;
+        if (col < 0 || col >= executor.rooms.rows[row].row.Length)
+            return;
+        room neighbor = executor.rooms.rows[row].row[col];
+        if (neighbor != null)
+            Rooms.Add(neighbor);
     }
 }

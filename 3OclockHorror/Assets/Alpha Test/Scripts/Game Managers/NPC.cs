@@ -11,7 +11,7 @@ public class NPC : MonoBehaviour
     public sendMessage BCMessage1;
     public sendMessage BCMessage2;
     public sendMessage BCMessage3;
-    int messageOrder = 0;
+    int messageOrder = 1;
 
     [SerializeField]
     public ArrayLayout FirstFloor;
@@ -78,7 +78,8 @@ public class NPC : MonoBehaviour
     public bool isWanPlaying = false; //Is the Wander Sound effect playing?
     public bool isChasePlaying = false; //Is the Run Sound effect playing?
 
-    int hitTmr;
+    float hitTmr;
+    const float hitCooldownSeconds = 200f / 60f; // was 200 frames, about 3.3 s at 60 fps
 
     [SerializeField]
     Animator Fade;
@@ -108,9 +109,9 @@ public class NPC : MonoBehaviour
 
     void Update()
     {
-        if (hitTmr > 0)
+        if (hitTmr > 0f)
         {
-            hitTmr--;
+            hitTmr -= Time.deltaTime;
         }
         
     }
@@ -187,14 +188,14 @@ public class NPC : MonoBehaviour
 
         float dist = Vector2.Distance(target.transform.position, this.gameObject.transform.position);
 
-        if(clock != null && targSAN != null && dist <= 0.4 && hitTmr == 0)
+        if(clock != null && targSAN != null && dist <= 0.4 && hitTmr <= 0f)
         {
             TimePasserCanv.SetActive(true);
             timePasser.prepareAnimation();
             manager.StopAll();
             targSAN.ChangeSanity(-10);
             clock.adjustTime(120);
-            hitTmr = 200;
+            hitTmr = hitCooldownSeconds;
 
             InvManager.closeCurrInv();
             InvCanv.SetActive(false);
@@ -225,19 +226,23 @@ public class NPC : MonoBehaviour
 
     private void SendMessageInOrder()
     {
-        if(messageOrder == 1)
+        // One line per hit. The Inspector refs are still empty until T-125.
+        if (messageOrder == 1)
         {
-            BCMessage1.TriggerMessage();
+            if (BCMessage1 != null)
+                BCMessage1.TriggerMessage();
             messageOrder++;
         }
-        if (messageOrder == 2)
+        else if (messageOrder == 2)
         {
-            BCMessage2.TriggerMessage();
+            if (BCMessage2 != null)
+                BCMessage2.TriggerMessage();
             messageOrder++;
         }
-        if (messageOrder == 3)
+        else if (messageOrder == 3)
         {
-            BCMessage3.TriggerMessage();
+            if (BCMessage3 != null)
+                BCMessage3.TriggerMessage();
             messageOrder++;
         }
     }
