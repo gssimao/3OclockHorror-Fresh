@@ -52,7 +52,7 @@ README section 6.
 | F04 | Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | DONE | T-204 |
 | F05 | Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | DONE | T-205 |
 | F06 | The Watcher | [F06](features/F06-watcher.md) | DONE | T-206 |
-| F07 | The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | PARTIAL | T-207 |
+| F07 | The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | DONE | T-207 |
 | F08 | Puzzles | [F08](features/F08-puzzles.md) | NOT STARTED | T-208 |
 | F09 | Scene flow, pause menu, game over, endings | [F09](features/F09-scene-flow-endings.md) | PARTIAL | T-209 |
 | F10 | Audio | [F10](features/F10-audio.md) | PARTIAL | T-210 |
@@ -79,7 +79,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-103 | Repair the game-over sequence | [F05](features/F05-clock-sanity-effects.md) | P0 | VERIFY | opus-r7m2 | 2026-12-22 18:35 | Compiles; Play Mode steps in the F05 work log |
 | T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-a4n8 | 2026-12-22 18:25 | Compiles. Play Mode: set sanity to 65, 40, then 15; each message once, no exception. Steps in F05 work log |
 | T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-k7p2 | 2026-12-22 18:24 | Compiles. Play Mode steps in the F05 work log |
-| T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | T-204: `TheBlindCreep` `BCMessage1/2/3` are unassigned (F04-12). Wiring is T-125 |
+| T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | T-207: F07-03 is CODE. T-204: `BCMessage1/2/3` unassigned (F04-12). Wiring is T-125. Grids are T-139 |
 | T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | T-201: confirm F01-12 (two player colliders) in Play Mode; steps in F01 |
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | Q-04 answered: intended, needs its own key |
 | T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read T-203 first. Confirm F03-03 in Play Mode. Not with T-101 if both edit hub |
@@ -111,6 +111,11 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-136 | Stop Watcher jumps from throwing on a null or empty spawn | [F06](features/F06-watcher.md) | P0 | OPEN | — | — | F06-07, F06-08. `floor3Rooms[0]` is null. Player starts in `F1HubRoom` with no spawn |
 | T-137 | Make the hallway jumpscare play through once | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | F06-11, F06-12. Play Mode first; steps in F06 |
 | T-138 | Cut Watcher per-frame work and sound-flag flicker | [F06](features/F06-watcher.md) | P2 | OPEN | — | — | F06-03, F06-04. Do not change distances or the 13 s cooldown |
+| T-139 | Repair the Blind Creep floor grids and floor-3 entrances | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | F07-12. Needs T-106 and T-120. `hub.unity` lock |
+| T-140 | Make patrol wait for a path before treating arrival | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | F07-11. Play Mode first; steps in F07 |
+| T-141 | Make beartraps player-only and include the Dining trap | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | F07-14, F07-15. Confirm Dining in Play Mode first |
+| T-142 | Point the coin summoners at the live chests | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | F07-13. Needs Q-02. `hub.unity` lock |
+| T-143 | Confirm Creep patrol, chase, hit, and traps in Play Mode | [F07](features/F07-blind-creep-traps.md) | P2 | OPEN | — | — | F07-11, F07-03, F07-14, F07-15. Read-only; steps in F07 |
 
 ## Phase 2 — Feature audits
 
@@ -124,7 +129,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | DONE | grok-c4e1 | 2026-12-23 04:25 | Inventory in `docs/plan/reference/`. Play Mode steps for F04-17 are under T-126 |
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | DONE | grok-a74f | 2026-12-23 05:25 | Play Mode steps for F05-22 and F05-23 are under T-135 |
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | DONE | grok-e4c2 | 2026-12-23 06:26 | Play Mode steps for F06-11 and F06-12 are under T-137 |
-| T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | IN PROGRESS | grok-b8d3 | 2026-12-23 07:18 | |
+| T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | DONE | grok-b8d3 | 2026-12-23 07:22 | Play Mode steps for F07-11 are under T-140 and T-143 |
 | T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Large: split per puzzle into T-211 onwards before starting |
 | T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
 | T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | OPEN | — | — | |
