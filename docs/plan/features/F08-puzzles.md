@@ -622,6 +622,7 @@ that door.
 | F08-62 | P2 | CODE | `Door(HubToWestHall)` `GameActionTrigger` is auto and does not check the Player tag. Any entering collider opens `Lock` or, after a solve, starts the teleport | `GameActionTrigger.cs:22-28`; `hub` `Door(HubToWestHall)` `bAutoTrigger: 1` |
 | F08-63 | P3 | CODE | `Lock` Animator `KeepAnimatorControllerStateOnDisable` is 0, so hiding `Lock` returns it to `PadlockClosed`. After a solve the door no longer opens `Lock`. `Lock.controller` also has an unused transition with no condition and `HasExitTime` 0 | `hub` `Lock` Animator; `Lock.controller` |
 | F08-64 | P3 | CODE | `LockUnlock` has no scene attachment. Unused `LockTest.unity` holds a `Padlock` with empty fields. T-218 owns those leftovers | GUID search 2026-12-23; BASELINE section 7 |
+| F08-65 | P0 | PLAY | `Pocketwatch Puzzle` is anchored bottom-left at (978.54, 540) under the `Clock` canvas, which is about 978 × 550 at 16:9, so the panel is centred on the top-right corner of the screen. Only an edge of the watch shows; the target numbers and most of the gears are off screen. Centring it in Play Mode brought all three numbers on screen | `hub` `Clock/Pocketwatch Puzzle` RectTransform; T-161 work log |
 
 ## Tasks
 
@@ -926,6 +927,16 @@ that door.
 - **Verify:** GUID search of every listed script, recorded in the work log.
 - **Notes:** Needs T-208. Do not delete anything; deletion is T-306. Do not decide Q-03 or Q-06.
 
+### T-171 — Put the pocket-watch panel on screen
+- **Priority:** P0 · **Phase:** 1 · **Findings:** F08-65
+- **Problem:** The open watch is centred on the top-right corner of the screen, so the player cannot read the
+  numbers or reach the gears.
+- **Files:** `hub.unity` (`Clock/Pocketwatch Puzzle` RectTransform and, if needed, its scale). Scene lock.
+- **Done when:** At 16:9 and one other aspect ratio, the watch, all three gears, the three numbers and `Exit`
+  are on screen and the gears can be clicked.
+- **Verify:** Open it from the journal after midnight in Play Mode.
+- **Notes:** The panel is 868 × 479 at scale 1.42, larger than the 978 × 550 canvas, so centring alone may clip it.
+
 ## Work log
 
 ### 2026-12-23 08:22 · T-208 · grok-c584 · DONE
@@ -1058,3 +1069,16 @@ that door.
   F08-35 / T-161.
 - **Follow-ups:** none. T-161 still owns the answer hang. T-115 still owns the gear grant. T-164 still
   owns the full pocket-watch Play Mode pass.
+
+### 2026-12-23 09:55 · T-161 · opus-r7m2 · VERIFY
+- **Changed:** `Start` now redraws all three answers together until they differ, so it always finishes. Displayed
+  ranges are unchanged (big 1–12, med 1–5, small 1–2). Gear coupling untouched.
+- **Files:** `3OclockHorror/Assets/Alpha Test/Scripts/Clock Puzzle/AnswerCheckPocketWatch.cs`,
+  `docs/plan/features/F08-puzzles.md`, `docs/plan/BOARD.md`
+- **Verified:** Compiles. Play Mode in `hub`: set `Clock` to 1680, invoked the journal `Clock Puzzle` button;
+  `Start` finished and filled the three texts. The old loop, replayed with a 1000-iteration cap, got stuck on 50 of
+  3000 seeds. The new `Start` ran on all 3000 seeds, including those, with no duplicates and every value in each
+  range seen.
+- **Not verified:** The numbers cannot be seen on screen: the whole panel is placed off the top-right corner
+  (F08-65, new task T-171). No mouse clicks on the gears.
+- **To verify:** After T-171, open the watch and confirm the three numbers show.

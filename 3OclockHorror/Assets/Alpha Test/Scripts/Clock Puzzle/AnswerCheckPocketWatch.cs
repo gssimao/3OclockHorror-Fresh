@@ -37,18 +37,15 @@ public class AnswerCheckPocketWatch : MonoBehaviour
 
     private void Start()
     {
-        answerBig = Random.Range(0, 12);
-        answerMed = Random.Range(0, 5);
-        answerSmall = Random.Range(0, 2);
-        while(answerBig == answerMed || answerSmall == answerMed)
+        // The three answers must differ. Redraw all of them together: redrawing only one can never finish when the
+        // other two already hold both of the small gear's values.
+        do
         {
+            answerBig = Random.Range(0, 12);
             answerMed = Random.Range(0, 5);
-        }
-
-        while (answerBig == answerSmall || answerSmall == answerMed)
-        {
             answerSmall = Random.Range(0, 2);
         }
+        while (answerBig == answerMed || answerBig == answerSmall || answerMed == answerSmall);
 
         showAnswerBig = answerBig + 1;
         showAnswerMed = answerMed + 1;
