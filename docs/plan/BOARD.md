@@ -33,8 +33,13 @@ Scene files cannot be merged by hand. Take the lock before editing a scene, rele
 | `Ending.unity` | — | — | — |
 | `StartScene.unity` | — | — | — |
 | Prefabs and ScriptableObject assets | — | — | — |
+| Unity editor (Play Mode, or a scene open in the editor) | — | — | — |
 
-The last row is one lock for any edit to a `.prefab` or `.asset` file. Name the files in the `Task` column.
+The prefabs row is one lock for any edit to a `.prefab` or `.asset` file. Name the files in the `Task` column.
+
+The **Unity editor** row is for the one running editor all agents share. Take it before you enter Play Mode or open a
+scene through the Unity CLI, and release it when you stop. Compiling and reading the Console do not need it. Rules in
+README section 6.
 
 ## Features
 
@@ -63,7 +68,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-001 | Stop tracking generated editor files (`Logs/`, `UserSettings/`) | [F00](features/F00-project-wide.md) | P1 | DONE | opus-r7m2 | 2026-12-22 18:20 | Removes 9 files from git, not from disk (was 36 before commit `44889e9`) |
 | T-002 | Establish how work is verified (compile command, smoke test) | [F00](features/F00-project-wide.md) | P1 | VERIFY | grok-k7p2 | 2026-12-22 18:16 | Compile command recorded. Needs one Play Mode smoke run; see F00 work log |
 | T-003 | Write the single start-here file for new agents | [F00](features/F00-project-wide.md) | P1 | DONE | planning-session | 2026-12-22 18:15 | Requested by the owner |
-| T-004 | Install the Unity CLI, its MCP server, and Unity documentation access for agents | [F00](features/F00-project-wide.md) | P1 | IN PROGRESS | planning-session | 2026-12-22 18:26 | Requested by the owner. Edits `Packages/manifest.json` and `.cursor/mcp.json` |
+| T-004 | Install the Unity CLI, its MCP server, and Unity documentation access for agents | [F00](features/F00-project-wide.md) | P1 | DONE | planning-session | 2026-12-22 18:48 | Requested by the owner. Agents can compile, read the Console, run Play Mode, and read Unity docs with `unity`; see README section 6. `com.unity.pipeline` is pinned to 1.1.0 |
 
 ## Phase 1 — Stability
 

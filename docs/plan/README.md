@@ -176,7 +176,87 @@ Rules for agents:
 
 How to check work today:
 
-### Compile check (batch mode)
+### Unity tools for agents: the Unity CLI (T-004)
+
+Unity's official command-line tool, `unity` (version 1.4.0), is installed on this machine. It lets an agent compile,
+read the Console, enter Play Mode, run C# in the editor, take screenshots, and read the Unity documentation for this
+project's editor version. The project side is the package `com.unity.pipeline`, pinned to **1.1.0** in
+`3OclockHorror/Packages/manifest.json`; it runs a small local server inside the editor (ports 7800 to 7849) that the
+CLI talks to.
+
+Every command below takes `--project-path "D:\3OclockHorror-Fresh\3OclockHorror"`, or is run from inside
+`3OclockHorror/`. Add `--json` for output a script can parse.
+
+| To do this | Run |
+|---|---|
+| See whether an editor is running for the project | `unity status` |
+| Start an editor with no window (about 10 s) | `unity open "<project>" --batchmode --until-ready` |
+| Start an editor with a window | `unity open "<project>" --until-ready` |
+| Close the editor you started | `unity close "<project>"` |
+| Compile and list errors and warnings | `unity recompile --project-path "<project>"` |
+| Editor state (compiling, Play Mode, unsaved scene) | `unity command editor status` |
+| Console errors, with stack traces | `unity command console get --level error` |
+| Open a scene | `unity command scene open --path "Assets/Alpha Test/scenes/hub.unity"` |
+| Enter and leave Play Mode | `unity command editor.playmode start` and `... stop` |
+| Run C# in the editor or the running game | `unity command script eval "return UnityEngine.Time.timeScale;"`, or `--file code.cs` |
+| Screenshot of the Game view | `unity command capture game_view --output-path "<file>.png"` |
+| Send a key or a click to the running game | `unity command runtime simulate_key --key E`, `unity command runtime simulate_pointer --x 525 --y 650` |
+| List every command group, or one group's commands | `unity command`, `unity command <group>` |
+| Scripting API page for editor 6000.3, as Markdown | `unity docs AudioSource.Play --content` (run inside `3OclockHorror/`) |
+| Package documentation link | `unity docs --package com.unity.inputsystem --url` |
+| The CLI's own guide for agents | `unity skill show`; the editor-control guide is `.cursor/skills/unity-pipeline/SKILL.md` |
+
+**MCP.** The same tools are available as an MCP server named `unity`, registered in `.cursor/mcp.json` at the repository
+root. Its editor tools appear only while an editor is running for the project; with none running it offers a single
+status tool. The shell commands above do more than the MCP tools, so prefer them when you can run a shell.
+
+**Rules for sharing one editor.** Only one Unity process can have the project open, and every agent in this folder
+shares it.
+
+- Run `unity status` before anything else. If an editor is already running, use it; do not start a second one, and do
+  not run the batch-mode command below (it will fail).
+- Any agent may compile, read the Console, and read editor status at any time, except while someone else is in Play Mode:
+  a recompile ends their session. Check `playMode` in `unity command editor status` first, and wait if it is not `stopped`.
+- Before you enter Play Mode or open a scene in the editor, take the **Unity editor** row in the locks table on the
+  board. Release it when you stop.
+- Close only an editor you started, and only when `playMode` is `stopped` and `sceneDirty` is `false`. An editor with a
+  window that you did not start is probably the owner's: leave it open.
+- Never save a scene through the CLI (`scene save`, `--save`) without the scene's lock. `script eval` can change or
+  delete anything the editor can; use it to read state and to set up a test, not to edit assets.
+
+**Do not upgrade the package.** `com.unity.pipeline` 1.2.0 does not compile on editor 6000.3.5f2
+(`RuntimeHitTest.cs(104): error CS1061: 'PanelSettings' does not contain a definition for 'renderMode'`), and a package
+that fails to compile stops every script in the project from compiling. `unity pipeline upgrade` and
+`unity pipeline install` without `--version 1.1.0` both install the latest version. Leave the pin alone until the
+editor itself is upgraded.
+
+**Another machine or another clone.** Install the CLI with `winget install Unity.CLI` (Windows), run `unity auth login`
+once, then `unity mcp configure cursor --local --project-path "<that clone>\3OclockHorror"`. `.cursor/mcp.json` holds
+absolute paths for this machine; do not commit the version that command writes for a different one.
+
+### Compile check
+
+Say which of the two methods you used.
+
+**Method A: an editor is running, or you start one.** Works at any time, and is the only method that works while an
+editor has the project open.
+
+```powershell
+$project = "D:\3OclockHorror-Fresh\3OclockHorror"
+unity status                                        # is an editor already running for this project?
+unity open $project --batchmode --until-ready       # only if none is running
+unity recompile --project-path $project; "EXIT=$LASTEXITCODE"
+unity close $project                                # only if you started it
+```
+
+Exit code `0` means the scripts compiled; the output lists warnings only. Exit code `6` means compile errors; each one
+is a row starting with `error`, with file, line, and column. Exit code `12` means no editor is running for the project.
+Read `$LASTEXITCODE` straight after the command: piping the output through `Select-Object -First` loses it.
+Measured 2026-12-22: 4 to 9 seconds per run; a clean run reports 61 warnings, all of them present before this plan
+started, so do not use `--strict`. A deliberately broken probe script was reported as `error CS0029` with exit code 6,
+and the next run after deleting it returned 0.
+
+**Method B: batch mode, no editor running.**
 
 Unity is installed at `D:\Unity\6000.3.5f2\Editor\Unity.exe`. Close the Unity editor first: batch mode cannot open a
 project the editor already has open. On Windows, `Unity.exe` is a GUI-subsystem program, so a plain call from
@@ -216,12 +296,45 @@ Limits:
   `Transparent.mat.meta` and `RoomLayout.prefab.meta`; a TextMesh Pro font message on quit. None of those are compile
   failures.
 
-If the editor is already open, the compile check is the Console after the scripts reload. Say which method you used.
+If the editor is already open, use method A.
 
 ### Runtime errors
 
 The editor writes to `%LOCALAPPDATA%\Unity\Editor\Editor.log` (and `Editor-prev.log` for the previous session).
 Search it for `Exception` after a play session. This is where the `RUNTIME` findings came from.
+
+With an editor running, `unity command console get --level error --json` returns the same errors with stack traces and
+a count, without reading the log file. Two `InvalidOperationException: Insecure connection not allowed` errors from
+`AstarUpdateChecker` appear every time the editor starts (F00-12). They are not caused by game code; subtract them.
+
+### Play Mode from the command line
+
+An agent can run the game itself. What was tried on 2026-12-22, and how far it got:
+
+```powershell
+cd D:\3OclockHorror-Fresh\3OclockHorror
+unity open . --batchmode --until-ready
+unity command scene open --path "Assets/Alpha Test/scenes/Main_Menu_Alpha_(options).unity"
+unity command editor.playmode start
+unity command capture game_view --output-path "$env:TEMP\menu.png"
+unity command script eval 'UnityEngine.GameObject.Find("Start Button").GetComponent<UnityEngine.UI.Button>().onClick.Invoke(); return "ok";'
+unity command console get --level error --json
+unity command editor.playmode stop
+unity close .
+```
+
+- The menu ran and rendered, with and without an editor window, and the screenshot showed it.
+- Invoking the Start button's `onClick` moved the game on to the opening narration. `runtime simulate_pointer` at the
+  button's screen position did not; why was not investigated. Until someone finds out, drive UI buttons through
+  `onClick.Invoke()` and treat simulated clicks as unproven in this project.
+- Not tried: reaching `hub`, `runtime simulate_key` for movement and `E`, or any step of the smoke test below.
+- An editor started with `--batchmode` opens an empty scene, so open the scene you need first. Its Game view was
+  1078 by 823, not 16:9, so judge layout only from a windowed editor with the Game view set to 16:9.
+- The editor keeps running the game while it is in the background (`runInBackground: true` during Play Mode).
+
+A task may move from `VERIFY` to `DONE` on a check made this way, as long as the work log says exactly which steps
+were run and what was seen. A state set with `script eval` (for example writing a sanity value) tests the code that
+reacts to it, not the way a player reaches it; say which one you did.
 
 ### Play Mode smoke test
 

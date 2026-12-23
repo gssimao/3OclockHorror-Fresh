@@ -55,6 +55,13 @@ folder layout, and cleanup work that spans several features. Numbers come from [
 - **Files:** `docs/plan/START_HERE.md` (new), `AGENTS.md`, `docs/plan/README.md`, `docs/plan/BOARD.md`. Documentation only.
 - **Done when:** One file takes an agent from a cold start to a pushed, recorded task, with every path and command it needs, and the other documents point to it.
 
+### T-004 — Install the Unity CLI, its MCP server, and Unity documentation access for agents
+- **Priority:** P1 · **Phase:** 0 · **Findings:** F00-02
+- **Problem:** Agents could not drive the Unity editor or look up the API for this editor version, so every gameplay fix ended as `VERIFY` and API details came from memory.
+- **Files:** `3OclockHorror/Packages/manifest.json`, `3OclockHorror/Packages/packages-lock.json`, `.cursor/mcp.json`, `.cursor/skills/unity-pipeline/` (new), `docs/plan/README.md` section 6, `docs/plan/START_HERE.md`, `docs/plan/BOARD.md`.
+- **Done when:** An agent in this repository can compile, read Console errors, enter Play Mode, and read Unity documentation for editor 6000.3 from the command line or through MCP; the project still compiles; README section 6 and START_HERE say how, and what the limits are.
+- **Notes:** Requested by the owner. Uses Unity's official CLI rather than a community MCP server.
+
 ### T-303 — Remove per-frame waste in the most common components
 - **Priority:** P2 · **Phase:** 3 · **Findings:** F00-05, F02-04, F02-09, F03-08, F05-07, F07-05
 - **Problem:** A few scripts with many instances do work every frame, or heavy work at load, that is not needed.
@@ -156,3 +163,66 @@ folder layout, and cleanup work that spans several features. Numbers come from [
   After that, T-002 can move from `VERIFY` to `DONE`.
 - **Follow-ups:** none. Claim commit `5dbb151` also contained T-001's already-staged index removals because this working
   folder is shared; see T-001's log and Q-08. Later commits for this task name paths explicitly.
+
+### 2026-12-22 18:48 · T-004 · planning-session · DONE
+- **Changed:** Agents can now drive the Unity editor and read Unity's documentation from the command line. Installed
+  Unity's official CLI (`unity` 1.4.0, through `winget install Unity.CLI`, signed in to the owner's Unity account) and
+  added the package `com.unity.pipeline` 1.1.0 to the project, which is the editor-side server the CLI talks to.
+  Registered the CLI's MCP server as `unity` in `.cursor/mcp.json`, next to the existing `godot` entry, which was left
+  as it was. Added Unity's editor-control guide for agents at `.cursor/skills/unity-pipeline/`. README section 6 now
+  has the command table, the rules for sharing one editor, a second compile method (`unity recompile`), and how far
+  Play Mode from the command line was taken; START_HERE sections 1, 2, 6, and 10 point to it. The board's locks table
+  has a new **Unity editor** row.
+- **Files:** `3OclockHorror/Packages/manifest.json`, `3OclockHorror/Packages/packages-lock.json`, `.cursor/mcp.json`,
+  `.cursor/skills/unity-pipeline/SKILL.md` and `SECURITY.md`, `docs/plan/README.md`, `docs/plan/START_HERE.md`,
+  `docs/plan/BOARD.md`, `docs/plan/features/F11-ui-ux.md` (one finding). No script, scene, prefab, or asset was changed.
+  Outside the repository: the CLI itself, and a `unity` entry in the owner's user-level `C:\Users\gsall\.cursor\mcp.json`.
+- **Verified:**
+  - Compile, batch mode (README method B) with the package at 1.1.0: exit 0 in 42 s, `CompileScripts: 13031.523ms`,
+    `Exiting batchmode successfully now!`, no `error CS`.
+  - Compile, `unity recompile` against a running editor: exit 0 with 61 warnings and no errors. With a deliberately
+    broken probe script in `Assets/` it reported `error CS0029` on the right line and exited 6; after the probe and its
+    `.meta` were deleted it exited 0 again. With no editor running it exits 12.
+  - Editor control, with a window and with `--batchmode`: `editor status`, `console get --level error`, `scene open`,
+    `editor.playmode start` and `stop`, `script eval`, `capture game_view`. The main menu ran in Play Mode and the
+    screenshot showed it. Invoking the Start button's `onClick` through `script eval` moved the game to the opening
+    narration. The scene was not dirty afterwards and `git status` showed no project file changed.
+  - Documentation: `unity docs SceneManager.LoadSceneAsync --content` and `unity docs AudioSource.Play --content`
+    returned the 6000.3 scripting reference as Markdown; `unity docs --package com.unity.inputsystem --url` returned
+    the 1.17 manual link.
+  - MCP: a direct handshake with `unity mcp --tool-groups --project-path ...` returned server `unity-mcp 1.4.0` and 42
+    tools while an editor was running. In this agent session the `unity` server connected and its status tool
+    reported the editor as connected.
+- **Not verified:**
+  - Calling an editor tool through MCP from inside an agent session. The tool list in this session did not refresh
+    after the editor connected, so only the status tool was called that way. The shell commands were used instead.
+  - `runtime simulate_pointer`: a simulated click at the Start button's screen position did nothing. Cause not looked
+    into. `runtime simulate_key` was not tried.
+  - Anything past the opening narration: `hub` was not reached, and no step of the README smoke test was run. T-002
+    item 3 is still open, but an agent can now attempt it.
+  - Another machine, another clone, or an agent client that does not read `.cursor/mcp.json`.
+- **What went wrong:**
+  - The first install took the latest package, 1.2.0, which does not compile on editor 6000.3.5f2
+    (`RuntimeHitTest.cs(104,26): error CS1061` and `(104,40): error CS0122`). From about 18:26 to 18:37 the project in
+    this folder did not compile. Any compile check another agent ran in that window would have failed for this reason
+    and not because of its own change. The other compile logs in `%TEMP%` (`3oh-compile.log` 18:22, `-t103` 18:18,
+    `-t102` 18:24) are all from before it. Replaced with 1.1.0 and recorded the pin in README section 6 and START_HERE
+    section 10.
+  - The editor was open for this task from about 18:38 to 18:46, in three sessions. Batch-mode compile checks by other
+    agents would have failed during those minutes.
+  - Claim commit `c771ad2` ("T-004: claim") carries T-105's board status change and not this task's row, which went
+    out in `d71a587` ("T-105: ..."). Same cause as Q-08: one shared folder. The board content on `main` was correct
+    throughout. This task's final commit names its paths.
+- **Learned:**
+  - `Get-Process Unity` also matches the CLI (`unity.exe mcp`). To find real editors, use `unity status`, or filter
+    processes by `ExecutablePath -like 'D:\Unity\*'`.
+  - After a failed batch compile a `dotnet.exe` child of Unity can stay alive and make `Start-Process -Wait` hang.
+  - `unity docs` has no `--project-path`; run it from inside `3OclockHorror/` or pass `--editor-version 6000.3`.
+  - An editor started with `--batchmode` opens an empty scene and a Game view of 1078 by 823.
+  - The CLI's usage data collection is off (`unity analytics status`: `optedIn false`).
+- **Considered and not installed:** community MCP servers for Unity (CoplayDev/unity-mcp, IvanMurzak/Unity-MCP,
+  CoderGamester/mcp-unity) and third-party documentation servers (Context7, Codeturion/unity-api-mcp). The official CLI
+  covers both jobs with one package and no extra runtime. Unity's own in-editor MCP (`com.unity.ai.assistant`) is
+  deprecated in favour of the CLI.
+- **Follow-ups:** none added as tasks. F11-11 added (opening narration looked clipped in a headless capture; `SUSPECT`).
+  Worth the owner's attention: the six tasks now in `VERIFY` could be checked by an agent using README section 6.

@@ -33,6 +33,9 @@ All paths below are relative to the repository root unless they start with a dri
 | Scenes | `3OclockHorror/Assets/Alpha Test/scenes/` (the whole mansion is `hub.unity`) |
 | Unity editor | `D:\Unity\6000.3.5f2\Editor\Unity.exe` (version 6000.3.5f2) |
 | Unity editor log | `%LOCALAPPDATA%\Unity\Editor\Editor.log`, and `Editor-prev.log` for the session before |
+| Unity CLI: compile, Console, Play Mode, screenshots, Unity docs | `unity` on the command line; commands and rules in README section 6 |
+| Unity MCP server | `unity`, registered in `.cursor/mcp.json`; same tools as the CLI, fewer of them |
+| Guide to driving the editor from the CLI | `.cursor/skills/unity-pipeline/SKILL.md` |
 
 Script file names are unique in this project. When a finding cites `SanityManager.cs:213`, search for the file by name.
 
@@ -42,9 +45,12 @@ Script file names are unique in this project. When a finding cites `SanityManage
 2. **Read** this file to the end, then `docs/plan/README.md` sections 4 to 6, then all of `docs/plan/BOARD.md`.
 3. **Choose a handle** for this session: the name you were launched with, or `<model>-<4 random characters>`, for example
    `opus-k3f9`. Use the same handle everywhere.
-4. **Know what you can check.** Can you open the Unity editor and play the game? Most agents cannot. That does not stop
-   you from working, but it changes how you finish: a code change you could not run ends as `VERIFY`, not `DONE`,
-   with the test steps written down for someone who can.
+4. **Know what you can check.** Run `unity --version`. If it answers, you can compile the project, read the Console,
+   and run the game in Play Mode from the command line (README section 6). If it does not, you can still work, but it
+   changes how you finish: a code change you could not run ends as `VERIFY`, not `DONE`, with the test steps written
+   down for someone who can.
+5. **Look things up instead of remembering them.** Unity's API changes between versions. From inside `3OclockHorror/`,
+   `unity docs <Class.Member> --content` prints the scripting reference page for this project's editor version.
 
 If the working folder has changes that are not yours (another agent may be working in it, and the Unity editor rewrites
 files under `Logs/` and `UserSettings/`), leave them alone. Do not reset, stash, check out, or commit them.
@@ -141,10 +147,16 @@ keeps each commit about one thing.
 Be exact about what you checked. Saying "fixed" when you mean "I changed the code and it looks right" wastes the next
 person's time.
 
-- **Compile check.** Use the method in README section 6. Until task T-002 is done there is no tested command for
-  compiling without the editor; if you could not compile, say so plainly.
-- **Play Mode.** If you can run the editor, do the steps under **Verify** in your task block, then the smoke test in
-  README section 6, and look for `Exception` in the editor log.
+- **Compile check.** README section 6 has two tested methods. Run `unity status` first: if an editor is running for the
+  project, use `unity recompile --project-path "D:\3OclockHorror-Fresh\3OclockHorror"` (exit code 0 is a clean
+  compile, 6 is compile errors). If none is running, start one with `--batchmode` or use the batch-mode command.
+  If you could not compile, say so plainly.
+- **Play Mode.** The Unity CLI can enter Play Mode, run C# against the running game, read Console errors, and take
+  screenshots (README section 6, "Play Mode from the command line"). Take the **Unity editor** lock on the board
+  first. Do the steps under **Verify** in your task block as far as you can drive them, and say exactly which steps
+  you ran and which you could not.
+- **Share the editor.** Only one Unity process can have the project open. Do not start a second one, do not recompile
+  while another agent is in Play Mode, and close only an editor you started. The rules are in README section 6.
 - **If you cannot run it**, the task ends as `VERIFY`. Write the exact steps a person should take and what they should see.
 - **Documentation tasks** are checked by re-reading the source against what you wrote. Every number should come from
   something you ran or counted, not from memory.
@@ -220,6 +232,8 @@ Full list and reasons in README section 5. The ones that matter most:
   value for it can be lost without any error.
 - Do not edit `UniversalControls.cs` by hand; it is generated from `UniversalControls.inputactions`.
 - Leave `AstarPathfindingProject/`, `LeanTween/`, `TextMesh Pro/`, `Library/`, `Logs/`, and `UserSettings/` alone.
+- Do not upgrade `com.unity.pipeline` past 1.1.0 (`unity pipeline upgrade`). Version 1.2.0 does not compile on this
+  editor, and a package that does not compile stops every script in the project from compiling.
 - Do not hand-edit a scene file while the Unity editor may have it open with unsaved changes.
 - `Item` and FSM state assets store values written during play. Do not commit asset changes that only came from playing the game.
 

@@ -43,6 +43,7 @@ Counted from the scene files. All but two texts use the legacy `UnityEngine.UI.T
 | F11-08 | P3 | CODE | `Tooltip` recomputes distance and rewrites its text every frame, and its prompt text is one static string shared by everything | `Tooltip.cs:15, 24-41` |
 | F11-09 | P3 | CODE | `NotifCntrl` starts a new tween on every frame after four seconds until the first one completes | `NotifCntrl.cs:45-50` |
 | F11-10 | P3 | CODE | The ending screen shows "Final Time" twice (F09-07); message text has typos and stray characters (F04-07) | See those findings |
+| F11-11 | P2 | SUSPECT | The opening narration after **Start Story** may not fit the screen at aspect ratios other than 16:9: in one capture the first words of each line were cut off at the left edge. Seen once, in an editor with no window whose Game view was 1078 by 823. Not checked at 16:9 or in a build | Play Mode capture during T-004 (F00 work log, 2026-12-22); check in T-401 |
 
 ## Tasks
 

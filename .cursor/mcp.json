@@ -9,6 +9,15 @@
         "PYTHONUNBUFFERED": "1",
         "GODOT_PROJECT_PATH": "D:/3AM Godot/3oCH"
       }
+    },
+    "unity": {
+      "command": "C:\\Users\\gsall\\AppData\\Local\\Microsoft\\WindowsApps\\unity.exe",
+      "args": [
+        "mcp",
+        "--tool-groups",
+        "--project-path",
+        "D:\\3OclockHorror-Fresh\\3OclockHorror"
+      ]
     }
   }
 }
