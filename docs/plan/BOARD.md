@@ -69,7 +69,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
 | T-101 | Make world containers open and show their items | [F03](features/F03-inventory-containers-crafting.md) | P0 | BLOCKED | — | — | Needs Q-02. T-203 done: live chests are ID prefabs; leftovers still throw. Runtime exception, 8 times in the log |
-| T-102 | Fix the volume slider | [F10](features/F10-audio.md) | P0 | OPEN | — | — | Runtime exception, 2 times in the log |
+| T-102 | Fix the volume slider | [F10](features/F10-audio.md) | P0 | IN PROGRESS | opus-r7m2 | 2026-12-22 18:23 | Runtime exception, 2 times in the log |
 | T-103 | Repair the game-over sequence | [F05](features/F05-clock-sanity-effects.md) | P0 | VERIFY | opus-r7m2 | 2026-12-22 18:35 | Compiles; Play Mode steps in the F05 work log |
 | T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | Same file as T-103: not at the same time. Easier after T-112 |
 | T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | |
