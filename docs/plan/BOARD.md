@@ -51,7 +51,7 @@ README section 6.
 | F03 | Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | DONE | T-203 |
 | F04 | Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | DONE | T-204 |
 | F05 | Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | DONE | T-205 |
-| F06 | The Watcher | [F06](features/F06-watcher.md) | PARTIAL | T-206 |
+| F06 | The Watcher | [F06](features/F06-watcher.md) | DONE | T-206 |
 | F07 | The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | PARTIAL | T-207 |
 | F08 | Puzzles | [F08](features/F08-puzzles.md) | NOT STARTED | T-208 |
 | F09 | Scene flow, pause menu, game over, endings | [F09](features/F09-scene-flow-endings.md) | PARTIAL | T-209 |
@@ -84,7 +84,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | Q-04 answered: intended, needs its own key |
 | T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read T-203 first. Confirm F03-03 in Play Mode. Not with T-101 if both edit hub |
 | T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
-| T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | T-202: live candles are LightCandleGA, not CandleScript (F02-17). Read F02 T-122. T-205: abandonment candles are T-131 |
+| T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | T-206: F06-01 is CODE. Needs T-122. Also F06-09, F06-10. Spawn throws are T-136 |
 | T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104. T-204: T-104 already guards the sanity callers; `TriggerMessage` still ignores play-once |
 | T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | VERIFY | grok-a4n8 | 2026-12-22 18:22 | Compiles. Play Mode: coins survive Mend; crucifix and ladder still craft. Steps in F03 work log |
 | T-114 | Craft only on the workbench that is open | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Both NewWorkBenches listen to the same Craft event |
@@ -108,6 +108,9 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-133 | Hide screen veins when sanity rises above 20 | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-19. Shares `SanityManager.cs` with T-103, T-104, T-116 |
 | T-134 | Stop the post-3 AM drain while time is stopped | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-18. Shares `clockCntrl.cs` with T-105 and T-116 |
 | T-135 | Confirm the death video and the Creep time-pass watch | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | F05-22, F05-23. Play Mode first; steps in F05 |
+| T-136 | Stop Watcher jumps from throwing on a null or empty spawn | [F06](features/F06-watcher.md) | P0 | OPEN | — | — | F06-07, F06-08. `floor3Rooms[0]` is null. Player starts in `F1HubRoom` with no spawn |
+| T-137 | Make the hallway jumpscare play through once | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | F06-11, F06-12. Play Mode first; steps in F06 |
+| T-138 | Cut Watcher per-frame work and sound-flag flicker | [F06](features/F06-watcher.md) | P2 | OPEN | — | — | F06-03, F06-04. Do not change distances or the 13 s cooldown |
 
 ## Phase 2 — Feature audits
 
@@ -120,7 +123,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | DONE | grok-a4n8 | 2026-12-22 18:18 | Keep ID system (Q-02). Play Mode steps in F03 for F03-02 leftovers and F03-03 |
 | T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | DONE | grok-c4e1 | 2026-12-23 04:25 | Inventory in `docs/plan/reference/`. Play Mode steps for F04-17 are under T-126 |
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | DONE | grok-a74f | 2026-12-23 05:25 | Play Mode steps for F05-22 and F05-23 are under T-135 |
-| T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | IN PROGRESS | grok-e4c2 | 2026-12-23 06:23 | |
+| T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | DONE | grok-e4c2 | 2026-12-23 06:26 | Play Mode steps for F06-11 and F06-12 are under T-137 |
 | T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
 | T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | Large: split per puzzle into T-211 onwards before starting |
 | T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
