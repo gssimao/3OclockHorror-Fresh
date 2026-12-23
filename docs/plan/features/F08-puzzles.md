@@ -1,9 +1,9 @@
 # F08 — Puzzles
 
 **Audit:** PARTIAL (2026-12-23, T-208, grok-c584; coin table T-211, grok-e3c7; drawing and red book T-212,
-grok-7b12; pocket watch T-213, grok-k9m4; photo wall T-215, grok-w3k8). Opener scripts, the first-pass
-dependency table, the coin table, the drawing puzzle, the pocket watch, and the photo wall are done.
-Remaining puzzle logic is T-214 and T-216 to T-218. Play Mode was not run.
+grok-7b12; pocket watch T-213, grok-k9m4; photo wall T-215, grok-w3k8; padlock T-214, grok-n8q2). Opener
+scripts, the first-pass dependency table, the coin table, the drawing puzzle, the pocket watch, the photo
+wall, and the padlock are done. Remaining puzzle logic is T-216 to T-218. Play Mode was not run.
 
 ## Scope
 
@@ -66,7 +66,7 @@ panel is opened and how those flags connect. The solve logic of each puzzle is l
 | `New PuzzleTable` | floor-2 `WestHallway` | `PuzzleOpenerGA` | `CoinPuzzle` (starts inactive) | Journal `ContainerItems` ID 1 must hold Coin1–Coin4; those four items are then removed |
 | `New Photo Frame` | LivingRoom | `PhotoPuzzleOpenerGA` | `PhotoPuzzle` (starts inactive) | Journal must hold Photo 2–5; those four items are then removed |
 | `RedBook` | `BasementMainRoom` | `redbookOpener` | `RedBook` canvas (starts inactive) | Distance `< 0.25` and `E`; no item check |
-| `Door(HubToWestHall)` | hub to WestHallway | `DoorTeleport` with `RomanNumeralLocker` 1 | `Lock` canvas (starts inactive) | Padlock not yet solved (T-214) |
+| `Door(HubToWestHall)` | `F2HubRoom` to floor-2 `WestHallway` | auto `GameActionTrigger` → `DoorTeleport` with `RomanNumeralLocker` 1 | `Lock` canvas (starts inactive) | Padlock not yet solved |
 | `Clock` | UI root | `WatchCtrl` | hides HUD `Clock Base` after midnight; does not open the puzzle | `Clock.Clock >= 1680` and watch not solved |
 | `Clock Puzzle` button | journal `Character Panel` / `Puzzle Opener` | `Button` `onClick` | `Pocketwatch Puzzle` | Button starts active; `ButtonConttl.Start` hides it and nothing shows it again |
 | Beartraps | various | `ActivateBeartrap` → `HuntCheckSolved.Activate` | `BeartrapPuzzle` | Traps enabled by `clockCntrl` (F07, T-217) |
@@ -412,7 +412,7 @@ There is no solve check, no solved flag, and no reader of dates or slot order. T
 `Photo1.numeral`–`Photo4.numeral` on the four `Item`s, not the wall layout (`Padlock.cs:46-49, 62-64`).
 Dragging a photo moves the numeral with it and does not change the combination. `Lock` starts inactive, so
 `Padlock.Start` runs on first open, after `PhotoController.Start` has assigned the four photos. `hub`
-`Padlock` `Photo1`–`Photo4` start as `{fileID: 0}` (F08-12). T-214 owns the lock itself.
+`Padlock` `Photo1`–`Photo4` start as `{fileID: 0}` (F08-12). The lock itself is documented below.
 
 `Exit Button` hides `PhotoPuzzle` and calls `AllowPlayerMovementGA` on `Player2` (`hub` around lines
 152642-152667). `PhotoPuzzle` is in `PlayerMovement.Canvases`, so opening it freezes movement until that
@@ -428,6 +428,83 @@ numerals (T-214).
 **Readers of the wall.** `Padlock` is the only reader of the shuffled numerals. No door, ending, or inventory
 check reads slot occupancy or dates. `PhotoPuzzleOpenerGA.SolvedPuzzle` means the wall has been opened, not
 that anything was arranged.
+
+### Padlock (`Padlock`, `LockControl`, `Lock` canvas)
+
+The lock is the root `Lock` canvas: Screen Space Overlay, sorting order 0, scaler 1280×720, GraphicRaycaster
+on, Animator `Lock.controller`, and starts inactive (`hub` fileID `1628193632`). Children are `Loop` (the
+shackle sprite), `PadLockBody`, `Exit`, and inactive `Text` labelled `Solved!`. `Padlock` sits on
+`PadLockBody`. `hub` wiring: `doorTeleportControl` = `DoorTeleport` on `Door(HubToWestHall)`; `lock1`–`lock4`
+= `1stRotor`–`4thRotor`; `doors` = the disabled `roomCntrl` on that same door; `Photo1`–`Photo4` start
+unassigned; `isSolved` = the `Solved!` text; `lockAnim` = the `Lock` Animator. `solved` starts 0.
+
+`Door(HubToWestHall)` is on `F2HubRoom`. It has a trigger `CircleCollider2D` radius 0.485, `DoorTeleport`
+with `RomanNumeralLocker` 1, empty `Key`, destination `EntPoint(HubWh)`, and `GameActionTrigger` with
+`bAutoTrigger` 1. Walking into the trigger calls `DoorTeleport.Action`. While `RomanNumeralLocker` is true,
+that method shows `Lock` and returns without teleporting (`DoorTeleport.cs:24-27`). The other three `hub`
+`DoorTeleport`s have `RomanNumeralLocker` 0. `Door(WestHallToHub)` is an unlocked auto `roomCntrl` back to
+the floor-2 hub.
+
+`Lock` is in `PlayerMovement.Canvases` (`hub` around line 112361). While it is active, `PlayerMovement.Update`
+sets `canMove` false (`PlayerMovement.cs:68-77`). `resetState` does not restore `canMove`
+(`PlayerMovement.cs:190-197`). Close is what sets it true again.
+
+Because `Lock` starts inactive, `Padlock.Start` and each `LockControl.Start` run on the first open.
+`PhotoControllerHolder` starts active, so `PhotoController.Start` has already written `padlock.Photo1`–
+`Photo4` at scene load (`PhotoController.cs:77-96`). `Padlock.Start` then copies those four `Item.numeral`
+strings into `pass1`–`pass4` and looks up `AudioManager` with `FindObjectOfType` (`Padlock.cs:43-50`).
+`pass1`–`pass4` are never read again. `CheckAnswer` compares the live `Item.numeral` values
+(`Padlock.cs:62-64`).
+
+Each rotor is a `LockControl` with `numeral` `I` and three child Images `Left`, `Center`, and `Right`.
+Those Images start with sprite `{fileID: 0}` and `raycastTarget` 1. The rotor object itself has no Graphic.
+A click hits a child Image and bubbles to `LockControl.OnPointerClick`. `Start` paints left `X`, centre `I`,
+right `II` (`LockControl.cs:44-50`). Right click calls `UpdateNumeral`, which steps the centre down
+(`I` → `X` → `IX` …). Any other button, including left and middle, calls `UpdateNumeralReverse`, which
+steps the centre up (`I` → `II` → `III` …) (`:52-67, 69-200`). Each successful click plays `Lock Turn` if
+`manager` is set. Clicks still work after a solve; nothing disables `LockControl`.
+
+`Padlock.Update` calls `CheckAnswer` every frame while `Lock` is active (`Padlock.cs:53-56`). A match
+requires `solved` false and all four rotor strings equal to `Photo1.numeral`–`Photo4.numeral` in that UI
+order. PhotoController picks four unique values from `I`–`X`, so a rotor whose answer is `I` already
+matches at open. On a match the script sets `doors[0].locked` false, sets `solved`, clears
+`RomanNumeralLocker`, fires Animator trigger `unlock`, and plays `Success` (`:59-75`). It does not hide
+`Lock`, does not activate `isSolved`, and does not restore movement. `Lock.controller` default state is
+`PadlockClosed`; `unlock` moves to `PadlockOpen`, which rotates `Loop` and `PadLockBody`. The Animator has
+`KeepAnimatorControllerStateOnDisable` 0, so hiding `Lock` returns it to `PadlockClosed`. After a solve the
+door no longer opens `Lock`.
+
+Nothing else reads `Padlock.solved`. The live unlock is `RomanNumeralLocker`. The `doors` entry is a
+disabled `roomCntrl` (`m_Enabled: 0`, `locked: 1`); writing `locked` on it does not open the door.
+
+`Exit` is a Button whose Image is disabled (`m_Enabled: 0`). Child `Text` still says `Exit`, stays enabled,
+and has `raycastTarget` 1, so a click on the word can reach the Button. `onClick` hides `Lock`, shows
+`Message Padlock Hint`, and calls `AllowPlayerMovementGA` on `Player2` (`hub` around lines 84801-84838).
+`Message Padlock Hint` is a child of inactive `Pocketwatch Puzzle`, starts inactive, and has `instaPlay` 1
+and `playOnlyOnce` 1. `sendMessage.Awake` runs only when the object becomes active in the hierarchy
+(`sendMessage.cs:17-21`). Showing a child under an inactive parent does not play that hint. Rotor positions
+survive a close because `Lock` is only deactivated. Re-entering the door trigger shows `Lock` again until
+the combination matches.
+
+After a solve the player is still inside the door trigger, and `Lock` is still up, so movement stays frozen
+until `Exit`. `GameActionTrigger` fires `DoorTeleport.Action` on enter only (`GameActionTrigger.cs:22-28`).
+After `Exit`, the player must leave the trigger and walk in again. The second enter finds
+`RomanNumeralLocker` false and empty `Key`, then teleports to `EntPoint(HubWh)`.
+
+`LockUnlock.cs` is a distance/`E` door toggle with its own `UniversalControls`. GUID search on 2026-12-23
+found no attachment. Unused `LockTest.unity` has a `Padlock` with empty serialized fields. T-218 owns those
+leftovers.
+
+**How to open and solve it in Play Mode, from this file.** Reach `F2HubRoom` and walk into
+`Door(HubToWestHall)`. `Lock` should appear and movement should stop. Read UI Photo1–4 numerals on the
+photo wall (T-215). Left-click a rotor to step that numeral up; right-click to step it down. Match
+`1stRotor` to Photo1, `2ndRotor` to Photo2, `3rdRotor` to Photo3, `4thRotor` to Photo4. The shackle should
+open and `Success` should play. Click `Exit`. Walk out of the doorway and back in. The player should
+teleport to floor-2 `WestHallway`. Confirm the first open does not throw (F08-12) and that `Exit` can be
+clicked (F08-55).
+
+**Readers of the lock.** `DoorTeleport` on `Door(HubToWestHall)` reads `RomanNumeralLocker`. No inventory,
+ending, or clock check reads `Padlock.solved`. The photo wall writes the four `Item`s the lock compares.
 
 ### Leftover and unused openers
 
@@ -450,7 +527,7 @@ audits. Item locations are from F03.
 | Open and solve coin table | four coins; floor-2 `WestHallway` reachable | `BrokenLadder_B` via `TableManager.SendItem(2, 1)` (`TableManager.cs:277, 309`) | journal; later ladder mend |
 | Collect Photo 2–5 | DiningRoom, LivingRoom, Library chests; F1 hub workbench | photos in the journal | `PhotoPuzzleOpenerGA` |
 | Open photo wall | photos 2–5 | wall shows four shuffled photos with dates and numerals; drag does not change the lock | `Padlock` reads Photo 1–4 `numeral` |
-| Solve padlock | numerals from the four wall photos | `Door(HubToWestHall).RomanNumeralLocker = false`; `Padlock.doors` unlock | west-hall `DoorTeleport` |
+| Solve padlock | numerals from the four wall photos | `Door(HubToWestHall).RomanNumeralLocker = false`; `Lock` stays up until `Exit` | west-hall `DoorTeleport` |
 | Mend `Fixed_Ladder` | `BrokenLadder_A` (F2 workbench) + `BrokenLadder_B` | `Fixed_Ladder` | `DoorTeleport` on `LadderToF3` |
 | Reach floor 3 | `Fixed_Ladder` | floor 3 rooms | skull statues, diamond |
 | Solve skull statues | three ordered skull layouts (`UpdatePillarStage.cs:27-52`) | `SkullEnd.OpenLeftEnding` activates world `Diamond` (`hub` fileID `285560642`, starts inactive) | `DiamondCntrl` |
@@ -491,7 +568,7 @@ that door.
 | F08-09 | P2 | CODE | Both live openers play hints with `TriggerMessage`, which ignores `playOnlyOnce`. The first hint is marked play-once in `hub` and can still replay after the counter advances, and the last hint is written to replay | `PuzzleOpenerGA.cs:66`; `PhotoPuzzleOpenerGA.cs:34`; `sendMessage.cs:46-52`; `hub` hint objects `playOnlyOnce: 1`. Same cause as F04-01 / T-112 |
 | F08-10 | P2 | CODE | `PhotoPuzzleOpenerGA` calls `containerItems.ContainsItem` and `RemoveItem` with no null check. `hub` currently assigns the journal, so this throws only if that field is cleared | `PhotoPuzzleOpenerGA.cs:26, 46-49`; `hub` `New Photo Frame` `containerItems` fileID `625909797` |
 | F08-11 | P2 | CODE | `redbookOpener` shows the `RedBook` canvas and never hides it. `Exit` / `Close Book` is the close path: it hides the canvas, shows `Page1`, hides `Page3`, starts `Message Redbook Intro`, and calls `AllowPlayerMovementGA` | `redbookOpener.cs:31-43`; `hub` `RedBook/Exit` `onClick` |
-| F08-12 | P2 | SUSPECT | `Padlock.Start` copies `Photo1.numeral`–`Photo4.numeral`. T-215: `PhotoControllerHolder` starts active, so those numerals are written at scene load. `Lock` starts inactive, so `Padlock.Start` runs on first open, after the photos are assigned. `hub` `Padlock` photos start as `{fileID: 0}`. `CheckAnswer` compares live `Item.numeral`. Confirm in Play Mode that the first lock open does not throw and that the four wall numerals match | `Padlock.cs:43-49, 62-64`; `PhotoController.cs:57-96`; `hub` `Lock` `m_IsActive: 0`; `hub` `Padlock` photos `{fileID: 0}` |
+| F08-12 | P2 | SUSPECT | T-214: `PhotoControllerHolder` starts active and `Lock` starts inactive, so `PhotoController.Start` assigns `Photo1`–`Photo4` before `Padlock.Start` can run. `hub` `Padlock` photos still start as `{fileID: 0}`. `Start` copies those numerals into unused `pass1`–`pass4`; `CheckAnswer` compares live `Item.numeral` every frame while `Lock` is open. Confirm in Play Mode that the first open does not throw and that the four wall numerals match the rotors | `Padlock.cs:43-56, 62-64`; `PhotoController.cs:57-96`; `hub` `Lock` `m_IsActive: 0`; `hub` `PhotoControllerHolder` `m_IsActive: 1`; `hub` `Padlock` photos `{fileID: 0}` |
 | F08-13 | P3 | CODE | Inactive `Photo Frame` still holds `PuzzleOpenerScript` wired to the slot inventory and unused photo messages. Live opens go through `New Photo Frame` | `hub` `Photo Frame` `m_IsActive: 0`; `PuzzleOpenerScript.cs:66-108` |
 | F08-14 | P3 | CODE | `WatchCtrl.MessageBreakClock` is unassigned in `hub`. T-213 confirmed nothing in `WatchCtrl` reads it. The midnight break message that does play is `clockCntrl` `MessageMidnight` | `hub` `Clock` `WatchCtrl.MessageBreakClock: {fileID: 0}`; `WatchCtrl.cs:20`; F04 |
 | F08-15 | P1 | CODE | After a solve, `TableManager.Update` activates `CoinEndScene` only while realtime is inside a one-second window that starts two seconds later. It never hides that canvas. Closing `CoinPuzzle` during the two-second wait stops `Update`, so the slideshow never starts. `BrokenLadder_B` is already granted at the solve | `TableManager.cs:186-189, 1028-1032`; `CoinEndScene` starts inactive; F09 coin-table slideshow notes |
@@ -533,6 +610,17 @@ that door.
 | F08-51 | P3 | CODE | `PhotoRecipie` lists Photo 4, Photo 2, Photo 5, and Photo 1, and omits Photo 3. The live opener consumes Photo 2–5. The recipe sits on the journal button and `NewWorkBench` | `PhotoRecipie.asset`; `hub` `Photo Puzzle` `myRecipie`; `NewWorkBench.prefab` |
 | F08-52 | P2 | SUSPECT | `Date` and `Numeral` texts have `raycastTarget` 1. Confirm in Play Mode that a drag starting on the label still moves the photo | `hub` Photo1 `Date` / `Numeral` `m_RaycastTarget: 1`; `LPhotoCntrl` drag handlers |
 | F08-53 | P2 | CODE | `StartScene` `PhotoController` has four null `LPhotos` and a null `padlock`. `StartScene` is disabled in the build. Playing it would throw in `DistPhotos` | `StartScene.unity` `PhotoController`; `EditorBuildSettings` StartScene enabled 0; `PhotoController.cs:74-80` |
+| F08-54 | P1 | CODE | A match clears `RomanNumeralLocker` and plays the unlock animation, and leaves `Lock` active. `Lock` is in `PlayerMovement.Canvases`, so the player stays frozen until `Exit`. `isSolved` is assigned and never shown. After close, the auto door trigger fires only on enter, so the player must leave and re-enter to teleport | `Padlock.cs:59-75`; `PlayerMovement.cs:68-77, 190-197`; `GameActionTrigger.cs:22-28`; `hub` `Lock` in `Canvases`; `hub` `Solved!` `m_IsActive: 0` |
+| F08-55 | P2 | SUSPECT | `Lock` `Exit` has its Button Image disabled. Child `Text` still says `Exit` and has `raycastTarget` 1, so a click on the word may still close the lock. Confirm in Play Mode that `Exit` is visible and clickable | `hub` `Lock/Exit` Image `m_Enabled: 0`; `hub` `Lock/Exit/Text` `m_Text: Exit`, `m_RaycastTarget: 1` |
+| F08-56 | P2 | CODE | `Exit` also activates `Message Padlock Hint`. That object sits under inactive `Pocketwatch Puzzle`, starts inactive, and uses `instaPlay` 1. Activating a child of an inactive parent does not run `sendMessage.Awake`, so the hint does not play | `hub` `Lock/Exit` `onClick`; `hub` `Message Padlock Hint` parent `Pocketwatch Puzzle` `m_IsActive: 0`; `sendMessage.cs:17-21` |
+| F08-57 | P2 | CODE | `Padlock.solved` is never read. `pass1`–`pass4` are written in `Start` and never read. The live gate is `DoorTeleport.RomanNumeralLocker` | `Padlock.cs:10, 37-40, 46-49, 70-71`; code search 2026-12-23 |
+| F08-58 | P2 | CODE | `Padlock.doors` holds the `roomCntrl` on `Door(HubToWestHall)`, and that component is disabled. Solve writes `locked = false` on it. The live path is `DoorTeleport`, whose `roomCntrl` never runs | `Padlock.cs:66-69`; `hub` `Door(HubToWestHall)` `roomCntrl` `m_Enabled: 0` |
+| F08-59 | P2 | CODE | `Padlock.Start` and `CheckAnswer` use `Photo1`–`Photo4` and `manager.Play` with no null check. `LockControl.OnPointerClick` does check `manager`. A missing photo throws on first open and every frame the lock stays open | `Padlock.cs:45-49, 62-64, 74`; `LockControl.cs:63-66` |
+| F08-60 | P2 | CODE | Right click steps a rotor down (`I` to `X`). Left or middle click steps it up (`I` to `II`). All four rotors start at `I` | `LockControl.cs:9, 52-67`; `hub` four `LockControl.numeral: I` |
+| F08-61 | P2 | SUSPECT | Rotor `Left` / `Center` / `Right` Images start with sprite `{fileID: 0}` until `LockControl.Start`. The rotor object has no Graphic. Confirm in Play Mode that a click on a numeral turns that rotor | `hub` `1stRotor/Left` sprite `{fileID: 0}`, `m_RaycastTarget: 1`; `LockControl.cs:7, 44-48` |
+| F08-62 | P2 | CODE | `Door(HubToWestHall)` `GameActionTrigger` is auto and does not check the Player tag. Any entering collider opens `Lock` or, after a solve, starts the teleport | `GameActionTrigger.cs:22-28`; `hub` `Door(HubToWestHall)` `bAutoTrigger: 1` |
+| F08-63 | P3 | CODE | `Lock` Animator `KeepAnimatorControllerStateOnDisable` is 0, so hiding `Lock` returns it to `PadlockClosed`. After a solve the door no longer opens `Lock`. `Lock.controller` also has an unused transition with no condition and `HasExitTime` 0 | `hub` `Lock` Animator; `Lock.controller` |
+| F08-64 | P3 | CODE | `LockUnlock` has no scene attachment. Unused `LockTest.unity` holds a `Padlock` with empty fields. T-218 owns those leftovers | GUID search 2026-12-23; BASELINE section 7 |
 
 ## Tasks
 
@@ -608,7 +696,7 @@ that door.
   this file.
 - **Notes:** Needs T-208 and T-215 for the numeral source. T-215: Lock starts inactive, so Padlock.Start
   should run after PhotoController.Start. Confirm F08-12 in Play Mode before writing a fix. Wall numerals
-  are UI Photo1–4, in that order.
+  are UI Photo1–4, in that order. Audit done by T-214; Play Mode confirmation is T-169.
 
 ### T-215 — Audit the photo wall
 - **Priority:** P1 · **Phase:** 2
@@ -798,6 +886,34 @@ that door.
 - **Notes:** Read-only. T-160 to T-163 should wait for this result if the click or open path is part of
   the fix. T-115 still owns the gear grant. T-105 still owns midnight timing.
 
+### T-168 — Hide the padlock after a solve and restore movement
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F08-54, F08-56
+- **Problem:** A correct combination unlocks the west-hall door and leaves the `Lock` canvas up. The player
+  stays frozen until `Exit`. `Exit` also tries to play a padlock hint that sits under an inactive parent.
+- **Files:** `Padlock.cs`
+- **Done when:** A match hides `Lock` (or otherwise lets the player move) and the west-hall door can be
+  entered. The unused `Solved!` text may appear; do not change the four-numeral answer. The padlock hint
+  stays unplayed unless a later message task asks for it.
+- **Verify:** In Play Mode, open the lock, enter the four wall numerals, and confirm movement returns and
+  `Door(HubToWestHall)` can be entered after leaving and re-entering the trigger. Close with `Exit` on a
+  failed attempt and confirm movement returns.
+- **Notes:** Confirm F08-55 in T-169 before changing the `Exit` button. Do not change click direction or
+  the photo-wall numerals. `hub.unity` lock only if the close path must change in the scene.
+
+### T-169 — Confirm the padlock open, clicks, solve, and close in Play Mode
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F08-12, F08-54, F08-55, F08-60, F08-61
+- **Problem:** The padlock audit was done from scripts and `hub` YAML. First open, rotor clicks, `Exit`,
+  and the west-hall teleport still need a play session.
+- **Files:** Read-only.
+- **Done when:** The work log records whether the first lock open throws, whether left and right clicks
+  step the rotors, whether `Exit` closes the lock, whether a match unlocks the door, and whether the
+  player must leave and re-enter after close.
+- **Verify:** Open the photo wall and write down UI Photo1–4 numerals. Walk into `Door(HubToWestHall)`.
+  Click each rotor with left and right mouse. Enter the combination. Click `Exit`. Leave the doorway and
+  walk in again. Confirm arrival in floor-2 `WestHallway`.
+- **Notes:** Read-only. T-156 still owns a possible collider bypass of this door. T-166 still owns the
+  photo-wall numeral read.
+
 ### T-218 — Audit unused, tutorial, and amulet puzzle scripts
 - **Priority:** P2 · **Phase:** 2
 - **Problem:** Nine scripts are unused or live only in disabled `StartScene` or the amulet test scene. Their
@@ -898,3 +1014,24 @@ that door.
 - **Follow-ups:** T-165 (snap back / fixed-slot overlap), T-166 (Play Mode confirmation). T-214 still owns
   the padlock. T-144 still owns the opener null check. T-309 still owns Item asset runtime state. T-129 /
   F04-15 still own the unused all-photos hint.
+
+### 2026-12-23 15:23 · T-214 · grok-n8q2 · DONE
+- **Changed:** F08 now records how the west-hall padlock opens, how each rotor steps, how the four photo
+  numerals are checked, what a match unlocks, how `Exit` closes the canvas, and every reader of the lock.
+  F08-12 was re-checked: `Lock` starts inactive and `PhotoControllerHolder` starts active, so
+  `PhotoController.Start` assigns the photos before `Padlock.Start`. New findings F08-54 to F08-64. F08
+  stays PARTIAL until T-216 to T-218 finish.
+- **Files:** `docs/plan/features/F08-puzzles.md`, `docs/plan/BOARD.md`
+- **Verified:** Read `Padlock.cs`, `LockControl.cs`, `LockUnlock.cs`, `DoorTeleport.cs`,
+  `GameActionTrigger.cs`, `PhotoController.cs`, `PlayerMovement.cs` canvas freeze, `AllowPlayerMovementGA.cs`,
+  `sendMessage.cs` `instaPlay`, `roomCntrl.cs` lock path, `AudioManager.Play`, `Item.cs` numeral, and
+  `Lock.controller` / `PadlockOpen.anim` / `PadlockClosed.anim` from top to bottom. GUID search of
+  `Padlock`, `LockControl`, and `LockUnlock` in `.unity` / `.prefab` / `.asset`. Read `hub` YAML for `Lock`,
+  `PadLockBody`, four rotors, `Loop`, `Exit`, `Solved!`, `Door(HubToWestHall)`, `DoorTeleport`
+  `RomanNumeralLocker`, disabled `roomCntrl`, `Message Padlock Hint`, `PhotoControllerHolder`,
+  `PlayerMovement.Canvases`, and the live `AudioManager` sound names `Lock Turn` and `Success`. Unity CLI
+  is not installed. **Not verified:** Play Mode open, rotor clicks, first-open throw, `Exit` click, solve,
+  or west-hall teleport.
+- **Follow-ups:** T-168 (hide lock after solve), T-169 (Play Mode confirmation). T-166 still owns the
+  photo-wall numeral read. T-156 still owns a collider bypass of the padlock door. T-218 still owns
+  unused `LockUnlock`.
