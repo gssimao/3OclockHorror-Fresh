@@ -61,7 +61,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 |---|---|---|---|---|---|---|---|
 | T-000 | Create the plan, the rules of engagement, and the baseline | [F00](features/F00-project-wide.md) | P0 | DONE | planning-session | 2026-12-22 15:45 | |
 | T-001 | Stop tracking generated editor files (`Logs/`, `UserSettings/`) | [F00](features/F00-project-wide.md) | P1 | IN PROGRESS | opus-r7m2 | 2026-12-22 18:14 | Removes 9 files from git, not from disk (was 36 before commit `44889e9`) |
-| T-002 | Establish how work is verified (compile command, smoke test) | [F00](features/F00-project-wide.md) | P1 | OPEN | — | — | Editor must be closed for batch mode |
+| T-002 | Establish how work is verified (compile command, smoke test) | [F00](features/F00-project-wide.md) | P1 | IN PROGRESS | grok-k7p2 | 2026-12-22 18:14 | Editor must be closed for batch mode |
 | T-003 | Write the single start-here file for new agents | [F00](features/F00-project-wide.md) | P1 | DONE | planning-session | 2026-12-22 18:15 | Requested by the owner |
 
 ## Phase 1 — Stability
