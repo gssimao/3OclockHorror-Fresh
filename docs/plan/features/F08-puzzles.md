@@ -1,7 +1,8 @@
 # F08 — Puzzles
 
-**Audit:** PARTIAL (2026-12-23, T-208, grok-c584; coin table T-211, grok-e3c7). Opener scripts, the first-pass
-dependency table, and the coin table are done. Remaining puzzle logic is T-212 to T-218. Play Mode was not run.
+**Audit:** PARTIAL (2026-12-23, T-208, grok-c584; coin table T-211, grok-e3c7; drawing and red book T-212,
+grok-7b12). Opener scripts, the first-pass dependency table, the coin table, and the drawing puzzle are done.
+Remaining puzzle logic is T-213 to T-218. Play Mode was not run.
 
 ## Scope
 
@@ -62,7 +63,7 @@ panel is opened and how those flags connect. The solve logic of each puzzle is l
 |---|---|---|---|---|
 | `New PuzzleTable` | floor-2 `WestHallway` | `PuzzleOpenerGA` | `CoinPuzzle` (starts inactive) | Journal `ContainerItems` ID 1 must hold Coin1–Coin4; those four items are then removed |
 | `New Photo Frame` | LivingRoom | `PhotoPuzzleOpenerGA` | `PhotoPuzzle` (starts inactive) | Journal must hold Photo 2–5; those four items are then removed |
-| `RedBook` | (world object, tag `Interactible`) | `redbookOpener` | `RedBook` canvas (starts inactive) | Distance `< 0.25` and `E`; no item check |
+| `RedBook` | `BasementMainRoom` | `redbookOpener` | `RedBook` canvas (starts inactive) | Distance `< 0.25` and `E`; no item check |
 | `Door(HubToWestHall)` | hub to WestHallway | `DoorTeleport` with `RomanNumeralLocker` 1 | `Lock` canvas (starts inactive) | Padlock not yet solved (T-214) |
 | `Clock` | UI root | `WatchCtrl` | child of `Clock` after midnight | `Clock.Clock >= 1680` and watch not solved (T-213) |
 | Beartraps | various | `ActivateBeartrap` → `HuntCheckSolved.Activate` | `BeartrapPuzzle` | Traps enabled by `clockCntrl` (F07, T-217) |
@@ -111,12 +112,105 @@ plays `Message All Photo Found`.
 
 ### `redbookOpener`
 
+The world book is `BasementMainRoom/RedBook`, tag `Interactible`, local position about `(-0.86, -0.17)`. It has
+a trigger `CircleCollider2D` of radius 0.295 and a solid `PolygonCollider2D`. There is no `GameActionTrigger`
+and no interaction prompt. The basement is reached from `Outside` through auto door `Outside/OutsideToBasement`
+(`roomCntrl`, destination `BasementMainRoom/BasementToOutside/OToR`). `RoomBeforeHallway/OutsideToBasement`
+leads to `Outside`, not to the basement.
+
 Each `Update`, if the player is within 0.25 of the world `RedBook` and `E` is triggered and the `RedBook` canvas
 is inactive, it shows that canvas (`redbookOpener.cs:31-38`). The first open writes a task-list line about the
 weird symbol (`:39-42`). `Listener` is assigned and never read. The script never hides the canvas. `RedBook` is
-in `PlayerMovement.Canvases`, so opening it freezes movement. How the book closes, and how `DrawingPanel` inside
-it is used, is T-212. `DrawingPanel` itself starts active; it is hidden only because the parent `RedBook` canvas
-starts inactive.
+in `PlayerMovement.Canvases`, so opening it freezes movement (`PlayerMovement.cs:68-77`). `DrawingPanel` itself
+starts active; it is hidden only because the parent `RedBook` canvas starts inactive.
+
+### Drawing puzzle and red book
+
+`RedBook` is a Screen Space Overlay canvas, sorting order 0, scaler 1280×720, and starts inactive (`hub` fileID
+`1493573191`). Children: `RedBook Progression Message` (inactive), `Page3` (inactive), `Page1` (active),
+`Answers` (active, anchored `x: 2587`, off the visible page), `Page2` (inactive), `Exit`, and `LinePrefab`
+(active, also at `x: 2587`).
+
+Page 1 holds the rules text signed `R.W.`, a hint that one working symbol lights a door, `DrawingPanel`, and
+`NextPage`. Page 2 shows `Second Page drawings 1.png` on `Drawings`. Page 3 describes the three curse rituals:
+anxiety (larger light, 30-second room limit), abandonment (fewer hauntings, sanity drain with no lit candles),
+and profane (lose almost all sanity, extra time). `NextPage` / `PrevPage` swap those three pages with
+`SetActive`.
+
+`Exit` (`Close Book`) hides the `RedBook` canvas, shows `Page1`, hides `Page3`, activates
+`Message Redbook Intro`, and calls `AllowPlayerMovementGA.Action` on `Player2` (`hub` Exit `onClick`). That
+message is `instaPlay` and `playOnlyOnce` (`sendMessage.cs:17-22`). `RedBook Progression Message` is also
+`instaPlay` and stays inactive; opening the book never starts it (F04-13, T-127). Close does not hide `Page2`
+and does not reset the drawing.
+
+#### Draw and check
+
+`drawingPuzzle` and the live `DrawingHolder` sit on `RedBook/Page1/DrawingPanel`. The live board has 16
+`DrawPoint`s: four `LeftLeft`, one `MidLeft`, six `Mid`, one `MidRight`, four `RightRight`. Each live point has
+a raycast `Image` and a trigger `CircleCollider2D` of radius 11.39, and `PuzzleCntrl` points at `drawingPuzzle`.
+The other 112 `DrawPoint`s are the seven answer boards under `Answers`. Those have `PuzzleCntrl` unassigned, no
+collider, and the default UI sprite. They are the check keys, not a second playable grid.
+
+Left click on a live point selects it and stores its `Image` (`DrawPoint.cs:26-33`). `Update` paints the
+selected image red (`drawingPuzzle.cs:90-93`). A second left click on a different point calls `DrawLine`
+(`DrawPoint.cs:34-36`). Clicking the already selected point does nothing. Right click / `UI.OtherSelect`
+clears the selection (`drawingPuzzle.cs:85-87`). `DrawLine` ignores a pair that is already connected. Otherwise
+it instantiates `LinePrefab` under `Line Parent`, rotates and stretches it between the two points, height 5,
+and adds each point to the other's `connections` and sets both `isOn` (`:113-145, 148-172`).
+
+`LinePrefab` is tagged `RedBookLine`. It has a kinematic `Rigidbody2D`, a non-trigger `BoxCollider2D`, and
+`RedBookLineCntrl`, which after one frame sets that collider size to the line's rect (`RedBookLineCntrl.cs:12-20`).
+Each live `DrawPoint.OnTriggerEnter2D` sets `isOn` when a `RedBookLine` overlaps and logs the point name
+(`DrawPoint.cs:41-47`). A line can therefore light a point it crosses, not only its two endpoints.
+
+`Check` calls `checkAnswer`. `Reset` destroys every child of `Line Parent`, clears live connections and `isOn`,
+and drops the selection (`drawingPuzzle.cs:194-202`). A failed check plays `"Book fail"` and leaves the drawing.
+A successful check plays `"Book success"`, writes one task-list line the first time, and resets the board
+(`:290-305`). `Start` finds `AudioManager` with `FindObjectOfType` (`:77-80`). `Awake` builds
+`UniversalControls`; `OnDisable` disables them; there is no `OnEnable` (`:67-75`). Hiding `Page1` or the
+`RedBook` canvas disables `DrawingPanel`.
+
+#### The seven answers
+
+`compareBoards` walks the five columns in list order. A point fails if `isOn` differs from the answer, or if
+the answer point is `ISCAP` and the live point has no connections (`drawingPuzzle.cs:308-381`). The line graph
+itself is not compared. Extra lines between already-on points still match. `1` means `isOn`, `C` means `ISCAP`.
+List order is the Inspector order on that board.
+
+| Board | Field | Symbol light | leftLeft | midLeft | mid | midRight | rightRight |
+|---|---|---|---|---|---|---|---|
+| `SelfSymbol` | `answerOne` | `sym1` `Symbol 1` | 0 1 0 0 | 1C | 1 1C 1 1C 1 0 | 1C | 0 1 0 0 |
+| `BlindCreepSymbol` | `answerTwo` | `sym2` `Symbol 2` | 0 0 1 1 | 1C | 1 1C 1 1 0 1 | 1 | 0 0 1 0 |
+| `HunterSymbol` | `answerThree` | `sym3` `Symbol 3` | 0 1 1 0 | 1 | 1 1 0 1 1 0 | 1 | 1 1 0 0 |
+| `WatcherSymbol` | `answerFour` | `sym4` `Symbol 4` | 1 1 1 1 | 1C | 1 1 1 1 1 1 | 1C | 1 1 1 1 |
+| `AnxietyBoard` | `anxBoard` | none | 0 0 1 1 | 1C | 0 1 1 0 0 0 | 1C | 0 0 1 1 |
+| `AbandonmentBoard` | `abanBoard` | none | 1 0 1 0 | 0 | 1 1C 1 1C 1 0 | 0 | 1 1 1 0 |
+| `ProfaneBoard` | `profBoard` | none | 0 1 0 0 | 1C | 1 1 1C 1 1 0 | 0 | 0 1 1 0 |
+
+A door-symbol match sets `symOne`–`symFour` and calls `symbolUpdater.UpdateSprite`, which swaps the basement
+door sprite and sets `active` (`symbolUpdater.cs:12-16`). Those four flags stay true, so each door symbol
+succeeds only once. The three curse flags `anx`, `abn`, and `prof` are never set true (`drawingPuzzle.cs:62-64,
+262-288`), so the same curse can fire again (F05-15, T-132). Anxiety calls `activateAnxiety` (eye canvas and
+`ChangeMaskSize(0.3)`). Abandonment sets `AbandonmentEffect.Activate`. Profane calls `activateProfane`, which
+sets sanity to 20 and `clockCntrl.activateProfane` (`profaneEffect.cs:25-31`; `clockCntrl.cs:234-239`). First-fire
+amounts stay as F05 recorded them.
+
+One check can match more than one board, because each `if` is independent. After a door symbol succeeds, that
+board is skipped; a curse board is never skipped.
+
+#### Readers of the symbols and curses
+
+`Symbol 1`–`Symbol 4` are children of `BasementMainRoom/Door`. The live door script is `DoorTeleport`, which
+needs the Crucifix and does not read `symbolUpdater` (F02, F09, T-119). Disabled `rightendingdoor` on the same
+door would require the Crucifix on empty slot inventory `PlyInventory` and `symbolUpdater.active` on Symbol 1–3
+only (`rightendingdoor.cs:87-100`; `hub` `symbols` list). Symbol 4 is not in that list. Because the component is
+disabled, the four lights currently change the door art and nothing else.
+
+`libupdaterfin` is on `Library`. The only caller is **Stay** on `LeftEndScreen`, which swaps the library sprite
+after the diamond ending (`hub` Stay `onClick`). It does not read the drawing puzzle.
+
+`AllowPlayerMovementGA` on close sets `canMove` true (`AllowPlayerMovementGA.cs:8-11`). The next
+`PlayerMovement.Update` sets it false again if any canvas in `Canvases` is still active.
 
 ### Coin table (`TableManager` and `CoinEnding`)
 
@@ -221,7 +315,7 @@ audits. Item locations are from F03.
 | Take the diamond | statue puzzle done | `PlayerMovement.leftSide = true` (`DiamondCntrl.cs:56`) | `AltarCntrl` ending branch |
 | Mend `Crucifix` | CrucifixA (NEBedroom1) + CrucifixB (MasterBedroom) | `Crucifix` | basement ending `Door` |
 | Enter ending room | `Crucifix`; T-119 currently throws on unlock | `EndingRoom` | altar / diamond endings |
-| Drawing / red book | open `RedBook` | four door symbols (`drawingPuzzle.cs:210-260`); three curse effects (F05-15) | leftover `rightendingdoor` (component disabled, F03); status effects |
+| Drawing / red book | reach `BasementMainRoom` and open `RedBook` | four door sprites (`drawingPuzzle.cs:210-260`); three curse effects (F05-15) | leftover `rightendingdoor` (component disabled, F03; checks Symbol 1–3 only); live `DoorTeleport` ignores the symbols; status effects |
 | Pocket watch | midnight (`Clock >= 1680`) | `WatchCtrl.solved`; 1 AM / 2 AM lines | `clockCntrl` (F05-05). Gears still go to the empty slot inventory (F03-18, T-115) |
 | Scavenger hunt | beartrap step-in after trap time | disables that trap; fail teleports to basement | F07 traps. Not on the ending path from this first pass |
 
@@ -237,7 +331,8 @@ The coin table sits in floor-2 `WestHallway`. Scene wiring puts the padlock on `
 `F2HubRoom`. Floor-3 `WestHallway` is a separate room and needs the ladder that the coin reward unlocks.
 T-156 still confirms in Play Mode that no collider gap skips the padlock. The drawing-puzzle symbols were the
 old key for `rightendingdoor`; that component is disabled, and the live ending door is the crucifix
-`DoorTeleport` (F02, F03).
+`DoorTeleport` (F02, F03). The red book itself is in `BasementMainRoom` and is not on the path that unlocks
+that door.
 
 ## Findings
 
@@ -248,12 +343,12 @@ old key for `rightendingdoor`; that component is disabled, and the live ending d
 | F08-03 | P2 | CODE | Three gear scripts share most of their code and differ mainly in which neighbours they turn | `RotationBigGear.cs`, `RotationMedGear.cs`, `RotationSmallGear.cs`; BASELINE section 8 |
 | F08-04 | P2 | CODE | The old input API is still used next to the new one: `GearRotation` reads mouse buttons with `Input.GetMouseButtonUp` (3 instances in `hub`) and `RotationBigGear` reads `Input.mousePosition` | `GearRotation.cs:28, 34`; `RotationBigGear.cs:161, 167` |
 | F08-05 | P2 | CODE | `HuntCheckSolved` makes 12 scene-wide lookups by name or type, four of them for `"BeartrapPuzzle"` | `HuntCheckSolved.cs` |
-| F08-06 | P2 | CODE | The drawing board is 128 `DrawPoint` objects in `hub`. How much work they do has not been measured | `hub.unity` component count |
+| F08-06 | P2 | CODE | `hub` has 128 `DrawPoint` objects. 16 are the live board: each has `PuzzleCntrl`, a trigger circle, and click handling. The other 112 are answer keys under off-screen `Answers`: no collider, `PuzzleCntrl` unassigned. Live points still log every `RedBookLine` overlap | GUID count 2026-12-23; `DrawPoint.cs:41-47`; `hub` `RedBook/Answers` anchored `x: 2587` |
 | F08-07 | P3 | CODE | Nine of the 39 scripts are unused or tutorial-only, and four `Turn` actions are near copies. T-208 confirmed `riddleOpener`, `mover`, and `PhotoPuzzle` are unattached | BASELINE sections 7 and 8; GUID search 2026-12-23 |
 | F08-08 | P1 | CODE | `PuzzleOpenerGA.RecieveContainer` waits until `bRecieved` is true and never times out. `bRecieved` is never cleared. If the ID 1 container never answers, `E` on the coin table starts a coroutine that waits forever. A later press starts another. If a reply arrives with a null container, the next press skips the wait because `bRecieved` is already true and logs `"No container received."` again | `PuzzleOpenerGA.cs:32-56` |
 | F08-09 | P2 | CODE | Both live openers play hints with `TriggerMessage`, which ignores `playOnlyOnce`. The first hint is marked play-once in `hub` and can still replay after the counter advances, and the last hint is written to replay | `PuzzleOpenerGA.cs:66`; `PhotoPuzzleOpenerGA.cs:34`; `sendMessage.cs:46-52`; `hub` hint objects `playOnlyOnce: 1`. Same cause as F04-01 / T-112 |
 | F08-10 | P2 | CODE | `PhotoPuzzleOpenerGA` calls `containerItems.ContainsItem` and `RemoveItem` with no null check. `hub` currently assigns the journal, so this throws only if that field is cleared | `PhotoPuzzleOpenerGA.cs:26, 46-49`; `hub` `New Photo Frame` `containerItems` fileID `625909797` |
-| F08-11 | P2 | CODE | `redbookOpener` shows the `RedBook` canvas and never hides it. Closing has to come from a button or another script; T-212 must name that path | `redbookOpener.cs:31-43` |
+| F08-11 | P2 | CODE | `redbookOpener` shows the `RedBook` canvas and never hides it. `Exit` / `Close Book` is the close path: it hides the canvas, shows `Page1`, hides `Page3`, starts `Message Redbook Intro`, and calls `AllowPlayerMovementGA` | `redbookOpener.cs:31-43`; `hub` `RedBook/Exit` `onClick` |
 | F08-12 | P2 | SUSPECT | `Padlock.Start` copies `Photo1.numeral`–`Photo4.numeral`. `PhotoController.Start` writes those numerals. If `Padlock.Start` runs first, the stored pass strings are empty or stale. `CheckAnswer` compares against the live `Item.numeral`, so the lock may still open; the copied `pass1`–`pass4` fields would still be wrong | `Padlock.cs:43-49, 62-64`; `PhotoController.cs:57-75`; `hub` `Padlock` photos start as `{fileID: 0}` |
 | F08-13 | P3 | CODE | Inactive `Photo Frame` still holds `PuzzleOpenerScript` wired to the slot inventory and unused photo messages. Live opens go through `New Photo Frame` | `hub` `Photo Frame` `m_IsActive: 0`; `PuzzleOpenerScript.cs:66-108` |
 | F08-14 | P2 | CODE | `WatchCtrl.MessageBreakClock` is unassigned in `hub`. Nothing in the current `WatchCtrl` body calls it, so this is unused wiring unless T-213 finds a caller | `hub` `Clock` `WatchCtrl.MessageBreakClock: {fileID: 0}`; `WatchCtrl.cs:20` |
@@ -267,6 +362,15 @@ old key for `rightendingdoor`; that component is disabled, and the live ending d
 | F08-22 | P2 | CODE | `CoinEnding.Start` runs only the first time `CoinEndScene` activates. Tick 1 shows `chest2` and `ladder` together, then fades `chest1` again. The slideshow exit hides only `CoinEndScene`; `CoinPuzzle` stays open until its own `Exit Button` | `CoinEnding.cs:30-46, 82-126`; `hub` `CoinEndScene` exit `onClick` |
 | F08-23 | P1 | CODE | If the journal has no null slot when the table is solved, `ReceiveItem` leaves `BrokenLadder_B` in `VirtualContainer`. Opening the table removes the four coins first, which usually frees slots. A full journal still drops the reward | `ContainerItems.cs:102-113`; `Task_Inv` five slots; F03-17 |
 | F08-24 | P1 | CODE | Scene wiring: the coin table is in floor-2 `WestHallway`. The floor-2 hub entrance is padlock `Door(HubToWestHall)`. Floor-3 `WestHallway` is a different room and needs `Fixed_Ladder`. A Play Mode walk is still required to rule out a collider gap | `hub` `New PuzzleTable` parent `WestHallway` `floorNum` 2; `Door(HubToWestHall)` `RomanNumeralLocker` 1; `LadderToF3` |
+| F08-25 | P1 | CODE | `drawingPuzzle.OnDisable` disables its `UniversalControls`, and there is no `OnEnable`. After the first close, or after leaving Page 1, right-click deselect stops. Left-click drawing uses the Event System and still works | `drawingPuzzle.cs:67-75, 85-87`; `DrawPoint.cs:26-37`; `hub` `Page1` / `RedBook` start state |
+| F08-26 | P2 | CODE | `compareBoards` matches the `isOn` pattern and requires each answer `ISCAP` point to have at least one connection. It does not compare which points are joined. A different line graph with the same lit points succeeds | `drawingPuzzle.cs:308-381` |
+| F08-27 | P2 | SUSPECT | Live points are triggers and lines are kinematic non-triggers, so a line can set `isOn` on a point it crosses. An `ISCAP` point lit only by a crossing still fails the connection check. Confirm in Play Mode whether a correct-looking drawing can fail, or a loose drawing can pass, because of crossings | `DrawPoint.cs:41-47`; `hub` live `CircleCollider2D` `m_IsTrigger: 1`; `LinePrefab` `BoxCollider2D` `m_IsTrigger: 0`; `drawingPuzzle.cs:318-320` |
+| F08-28 | P2 | SUSPECT | Instantiated lines keep `Image.raycastTarget` 1. A line may sit on top of a point and eat the next click. Confirm in Play Mode before changing raycasts | `hub` `LinePrefab` Image `m_RaycastTarget: 1`; `drawingPuzzle.cs:152-171` |
+| F08-29 | P1 | CODE | `Exit` shows `Page1` and hides `Page3`, and does not hide `Page2`. Closing from page 2 leaves Page 1 and Page 2 both active. Close also leaves the current drawing in place | `hub` `RedBook/Exit` `onClick`; `Page2` starts inactive |
+| F08-30 | P2 | CODE | The 112 answer `DrawPoint`s have `PuzzleCntrl` unassigned. They sit on `Answers` at `x: 2587`, off the 1280-wide canvas, so a click is unlikely. A click that reached one would call `getSelected` on a null puzzle | `DrawPoint.cs:29-36`; `hub` answer `PuzzleCntrl: {fileID: 0}` |
+| F08-31 | P2 | CODE | Disabled `rightendingdoor` checks `symbolUpdater.active` on Symbol 1–3 only. Symbol 4 / Watcher is never required by that leftover. Live `DoorTeleport` reads none of the four | `rightendingdoor.cs:94-99`; `hub` `Door` `symbols` three entries; `DoorTeleport` enabled |
+| F08-32 | P3 | CODE | `checkAnswer` logs `"Correct"` on each door-symbol match, and each live `DrawPoint` logs every line overlap | `drawingPuzzle.cs:218, 231, 244, 257`; `DrawPoint.cs:43` |
+| F08-33 | P2 | CODE | A failed check leaves the drawing. There is no undo for one line; `Reset` is the only clear. Clicking the selected point again does not deselect it | `drawingPuzzle.cs:302-305`; `DrawPoint.cs:29-36` |
 
 ## Tasks
 
@@ -404,6 +508,45 @@ old key for `rightendingdoor`; that component is disabled, and the live ending d
 - **Notes:** Read-only. T-214 owns the padlock itself. T-155 should wait for the F08-21 result if that click
   path is part of the fix.
 
+### T-157 — Keep red-book right-click working after a close or page turn
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F08-25
+- **Problem:** Hiding the drawing panel disables the puzzle input object and nothing turns it back on, so
+  right-click deselect dies after the first close or page turn.
+- **Files:** `drawingPuzzle.cs`
+- **Done when:** After closing and reopening the book, and after leaving Page 1 and returning, right-click
+  still clears the selected point. Left-click drawing still works. Do not change the seven answer patterns.
+- **Verify:** In Play Mode, open the book, select a point, right-click to deselect. Close and reopen, then
+  turn to page 2 and back, and confirm right-click still deselects.
+- **Notes:** Same missing `OnEnable` pattern as T-155 / F08-17. Curse re-fire stays T-132.
+
+### T-158 — Close the red book onto one page
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F08-29
+- **Problem:** `Close Book` from page 2 shows Page 1 and leaves Page 2 active, so both pages stay up.
+- **Files:** `hub.unity` (scene lock). Add a small close script only if button wiring cannot hide Page 2, and
+  list that script here first.
+- **Done when:** Closing from page 1, 2, or 3 leaves only Page 1 active the next time the book opens, and the
+  canvas is hidden. Do not change the intro message or the movement restore.
+- **Verify:** Open the book, go to page 2, close, reopen, and confirm only Page 1 is visible. Repeat from
+  page 3.
+- **Notes:** Scene lock required. Whether close should also reset the drawing is not decided; leave the
+  drawing as it is unless the owner asks.
+
+### T-159 — Confirm the red book, drawing check, and basement symbols in Play Mode
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F08-25, F08-27, F08-28, F08-29, F08-31
+- **Problem:** The drawing audit was done from scripts and `hub` YAML. Line crossings, line raycasts, close
+  from page 2, and whether the four door lights do anything still need a play session.
+- **Files:** Read-only.
+- **Done when:** The work log records whether the book opens in the basement, whether one matching door
+  symbol lights one door sprite, whether a curse symbol fires, whether lines block clicks, whether crossed
+  points count as on, and whether close from page 2 leaves two pages visible.
+- **Verify:** From `Outside`, take `OutsideToBasement` into `BasementMainRoom`. Stand at the world `RedBook`
+  and press `E`. Draw one door symbol from page 2 or 3, press Check, and look at the basement door. Draw one
+  curse and watch the matching effect. Draw a line across a point without using it as an endpoint. Click a
+  point under a drawn line. Close from page 2 and reopen. Close, reopen, and try right-click deselect.
+- **Notes:** Read-only. T-157 and T-158 should wait for this result if the click or close path is part of
+  the fix. T-127 still owns `RedBook Progression Message`. T-132 still owns curse re-fire. T-119 still owns
+  the crucifix door.
+
 ### T-218 — Audit unused, tutorial, and amulet puzzle scripts
 - **Priority:** P2 · **Phase:** 2
 - **Problem:** Nine scripts are unused or live only in disabled `StartScene` or the amulet test scene. Their
@@ -451,3 +594,22 @@ old key for `rightendingdoor`; that component is disabled, and the live ending d
   Mode solve, double-click turns (F08-21), slideshow timing, or a collider bypass of the padlock.
 - **Follow-ups:** T-155 (solve, close, reset, reward), T-156 (Play Mode confirmation). T-144 still owns the
   opener wait. T-214 still owns the padlock. F03-17 still owns the five-slot journal.
+
+### 2026-12-23 12:23 · T-212 · grok-7b12 · DONE
+- **Changed:** F08 now records how the basement red book opens, draws, checks, resets, pages, and closes; the
+  seven answer patterns; the four door lights; the three curse calls; and every reader of those flags.
+  F08-06 and F08-11 were corrected. New findings F08-25 to F08-33. F08 stays PARTIAL until T-213 to T-218
+  finish.
+- **Files:** `docs/plan/features/F08-puzzles.md`, `docs/plan/BOARD.md`
+- **Verified:** Read `drawingPuzzle.cs`, `DrawPoint.cs`, `DrawingHolder.cs`, `RedBookLineCntrl.cs`,
+  `redbookOpener.cs`, `symbolUpdater.cs`, `libupdaterfin.cs`, `rightendingdoor.cs`, `AnxEffect.cs`,
+  `AbandonmentEffect.cs`, `profaneEffect.cs`, `clockCntrl.activateProfane`, `AllowPlayerMovementGA.cs`,
+  `PlayerMovement.cs` canvas freeze, `TaskListTracker.updateList`, and `sendMessage` `instaPlay`. GUID
+  search of the seven in-scope scripts plus `rightendingdoor`. Read `hub` YAML for world `RedBook`, the
+  `RedBook` canvas, three pages, `Exit`, `Check`, `Reset`, `LinePrefab`, 16 live points, seven answer
+  boards, four door symbols, basement doors, `Library` `libupdaterfin`, and `PlayerMovement.Canvases`.
+  Unity CLI is not installed. **Not verified:** Play Mode open, draw, check, line clicks, curse fire, or
+  close from page 2.
+- **Follow-ups:** T-157 (right-click after close), T-158 (close from page 2), T-159 (Play Mode
+  confirmation). T-127 still owns the progression message. T-132 still owns curse re-fire. T-119 still owns
+  the crucifix door.
