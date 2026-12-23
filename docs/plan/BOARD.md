@@ -27,7 +27,7 @@ Scene files cannot be merged by hand. Take the lock before editing a scene, rele
 
 | Scene | Held by | Task | Since |
 |---|---|---|---|
-| `hub.unity` | — | — | — |
+| `hub.unity` | grok-a4n8 | T-171 | 2026-12-23 09:51 |
 | `Main_Menu_Alpha_(options).unity` | — | — | — |
 | `End_Scene_Alpha.unity` | — | — | — |
 | `Ending.unity` | — | — | — |
@@ -134,7 +134,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-159 | Confirm the red book, drawing check, and basement symbols in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-25, F08-27, F08-28, F08-29, F08-31. Read-only; steps in F08 |
 | T-160 | Let the player open the pocket watch after midnight | [F08](features/F08-puzzles.md) | P0 | VERIFY | grok-k7p2 | 2026-12-23 09:26 | Compiles. Play Mode: Clock 1680, journal Clock Puzzle, HUD stays hidden until solve. Steps in F08 work log |
 | T-161 | Stop the pocket-watch answer picker hanging | [F08](features/F08-puzzles.md) | P0 | VERIFY | opus-r7m2 | 2026-12-23 09:55 | Picker fixed and tested in Play Mode. Numbers not visible until T-171 |
-| T-171 | Put the pocket-watch panel on screen | [F08](features/F08-puzzles.md) | P0 | OPEN | — | — | F08-65. `hub.unity` lock. Panel is centred on the top-right corner |
+| T-171 | Put the pocket-watch panel on screen | [F08](features/F08-puzzles.md) | P0 | IN PROGRESS | grok-a4n8 | 2026-12-23 09:51 | F08-65. `hub.unity` lock. Panel is centred on the top-right corner |
 | T-162 | Keep pocket-watch gears turning after a close | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-36. Confirm F08-41 in T-164 before changing clicks |
 | T-163 | Play watch success once and close without opening the journal | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-37, F08-38, F08-42. `hub.unity` lock if Exit or Canvases change |
 | T-164 | Confirm the pocket watch in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-34, F08-35, F08-36, F08-37, F08-38, F08-41. Read-only; steps in F08 |
