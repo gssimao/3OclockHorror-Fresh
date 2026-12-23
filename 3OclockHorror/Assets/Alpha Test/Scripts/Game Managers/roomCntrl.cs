@@ -33,6 +33,7 @@ public class roomCntrl : MonoBehaviour
 
     bool opened = false;
     private UniversalControls uControls;
+    int playerOverlap;
 
     [Space]
     public bool WatchHallwayTrigger = false;
@@ -61,7 +62,12 @@ public class roomCntrl : MonoBehaviour
     }
     private void OnDisable()
     {
-        uControls.Disable(); 
+        playerOverlap = 0;
+        if (uControls != null)
+        {
+            uControls.Player.Interact.performed -= Interact;
+            uControls.Disable();
+        }
     }
     private void Interact(InputAction.CallbackContext c)
     {
@@ -113,17 +119,7 @@ public class roomCntrl : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
-        if(collision.gameObject.tag == "Player" && transitionOnOff) // no need to press the interact button
-        {
-            CameraCrossfade(playerMovementScript.gameObject, entrancePointRoom, DestinationRoom);
-            
-        }
-        else if (collision.gameObject.tag == "Player" ) // need to press interact button
-        {
-            uControls.Player.Interact.performed += Interact;
-        }
-        else
+        if (!IsPlayerCollider(collision))
         {
             //Same logic flow, just uses an NPC class instead of a playermovement class
             NPC exe = collision.gameObject.GetComponent<NPC>();
@@ -138,12 +134,41 @@ public class roomCntrl : MonoBehaviour
                     exe.myRoom = CurrentRoom;
                 }
             }
+            return;
+        }
 
+        playerOverlap++;
+        if (playerOverlap > 1)
+            return;
+
+        if(transitionOnOff) // no need to press the interact button
+        {
+            CameraCrossfade(playerMovementScript.gameObject, entrancePointRoom, DestinationRoom);
+            
+        }
+        else // need to press interact button
+        {
+            uControls.Player.Interact.performed -= Interact;
+            uControls.Player.Interact.performed += Interact;
         }
     }
     private void OnTriggerExit2D(Collider2D collision)
     {
+        if (!IsPlayerCollider(collision) || playerOverlap <= 0)
+            return;
+        playerOverlap--;
+        if (playerOverlap > 0)
+            return;
         uControls.Player.Interact.performed -= Interact;
+    }
+
+    static bool IsPlayerCollider(Collider2D collision)
+    {
+        if (collision == null)
+            return false;
+        if (collision.CompareTag("Player"))
+            return true;
+        return collision.GetComponentInParent<PlayerMovement>() != null;
     }
 
     public void CameraCrossfade(GameObject playerObject, GameObject entranceP, room Room)

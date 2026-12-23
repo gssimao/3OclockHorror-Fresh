@@ -33,7 +33,7 @@ Scene files cannot be merged by hand. Take the lock before editing a scene, rele
 | `Ending.unity` | — | — | — |
 | `StartScene.unity` | — | — | — |
 | Prefabs and ScriptableObject assets | — | — | — |
-| Unity editor (Play Mode, or a scene open in the editor) | grok-a4n8 | T-107 | 2026-12-23 09:45 |
+| Unity editor (Play Mode, or a scene open in the editor) | — | — | — |
 
 The prefabs row is one lock for any edit to a `.prefab` or `.asset` file. Name the files in the `Task` column.
 
@@ -80,7 +80,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-a4n8 | 2026-12-22 18:25 | Compiles. Play Mode: set sanity to 65, 40, then 15; each message once, no exception. Steps in F05 work log |
 | T-105 | Clock correctness (hour events, profane effect, `ResumeTime`) | [F05](features/F05-clock-sanity-effects.md) | P1 | VERIFY | grok-k7p2 | 2026-12-22 18:24 | Compiles. Play Mode steps in the F05 work log |
 | T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | VERIFY | grok-a4n8 | 2026-12-23 09:20 | Compiles. Play Mode: Clock 480, 60 s transfer, three hits, 3.3 s cooldown. Steps in F07 work log |
-| T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | IN PROGRESS | grok-a4n8 | 2026-12-23 09:42 | T-201: confirm F01-12 (two player colliders) in Play Mode; steps in F01 |
+| T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | DONE | grok-a4n8 | 2026-12-23 09:51 | Play Mode: F01-12 overlap 2; note and candle toggle once; overlap count; enemy left door still took E. F02-18 remains T-123 |
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | VERIFY | grok-k7p2 | 2026-12-23 09:46 | Compiles. Proposed key `Q`. Play Mode: hold E, interact, hold Q to min. Steps in F02 work log |
 | T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read T-203 first. Confirm F03-03 in Play Mode. Not with T-101 if both edit hub |
 | T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | T-209: F09-01 is CODE. Also EndScreen restart and MainMenu fade (F09-15, F09-20). volumeHolder is no longer persistent |

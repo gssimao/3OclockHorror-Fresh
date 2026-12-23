@@ -35,6 +35,7 @@ public class invInput : MonoBehaviour
     GameObject escCanv;
 
     [SerializeField] private bool bTriggerActive;
+    int triggerCount;
     public List<GameActions> defaultAction;
     public List<GameActions> exitActions;
     [SerializeField] private bool JournalActive = false;
@@ -125,11 +126,14 @@ public class invInput : MonoBehaviour
     //if the player happens to not be touching anything we want to pull up the journal.
     private void TriggerActive()
     {
-        bTriggerActive = true;
+        triggerCount++;
+        bTriggerActive = triggerCount > 0;
     }
     private void TriggerInactive()
     {
-        bTriggerActive = false;
+        if (triggerCount > 0)
+            triggerCount--;
+        bTriggerActive = triggerCount > 0;
     }
 
 

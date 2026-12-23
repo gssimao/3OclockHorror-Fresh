@@ -21,6 +21,29 @@ public class TryingToLeaveEndingRoom : MonoBehaviour
         uControls.Enable();
     }
 
+    private void OnDisable()
+    {
+        if (uControls != null)
+            uControls.Disable();
+    }
+
+    private void OnEnable()
+    {
+        if (uControls == null)
+            uControls = new UniversalControls();
+        uControls.Enable();
+    }
+
+    private void OnDestroy()
+    {
+        if (uControls != null)
+        {
+            uControls.Disable();
+            uControls.Dispose();
+            uControls = null;
+        }
+    }
+
     void Update()
     {
         dist = Vector3.Distance(this.transform.position, player.transform.position);
