@@ -43,7 +43,7 @@ The last row is one lock for any edit to a `.prefab` or `.asset` file. Name the 
 | F00 | Project-wide: repository, structure, cross-cutting cleanup | [F00](features/F00-project-wide.md) | DONE | T-000 |
 | F01 | Input and interaction | [F01](features/F01-input-interaction.md) | PARTIAL | T-201 |
 | F02 | Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | PARTIAL | T-202 |
-| F03 | Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | PARTIAL | T-203 |
+| F03 | Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | DONE | T-203 |
 | F04 | Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | PARTIAL | T-204 |
 | F05 | Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | PARTIAL | T-205 |
 | F06 | The Watcher | [F06](features/F06-watcher.md) | PARTIAL | T-206 |
@@ -68,7 +68,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
-| T-101 | Make world containers open and show their items | [F03](features/F03-inventory-containers-crafting.md) | P0 | BLOCKED | — | — | Needs T-203 and Q-02. Runtime exception, 8 times in the log |
+| T-101 | Make world containers open and show their items | [F03](features/F03-inventory-containers-crafting.md) | P0 | BLOCKED | — | — | Needs Q-02. T-203 done: live chests are ID prefabs; leftovers still throw. Runtime exception, 8 times in the log |
 | T-102 | Fix the volume slider | [F10](features/F10-audio.md) | P0 | OPEN | — | — | Runtime exception, 2 times in the log |
 | T-103 | Repair the game-over sequence | [F05](features/F05-clock-sanity-effects.md) | P0 | IN PROGRESS | opus-r7m2 | 2026-12-22 18:17 | |
 | T-104 | Make sanity threshold messages fire once and never throw | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | Same file as T-103: not at the same time. Easier after T-112 |
@@ -76,10 +76,13 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-106 | Blind Creep correctness (messages, transfer state, hit timer) | [F07](features/F07-blind-creep-traps.md) | P1 | OPEN | — | — | |
 | T-107 | Interaction triggers respond only to the player and clean up | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | |
 | T-108 | Move the light mechanic off `E` and clamp the light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | Q-04 answered: intended, needs its own key |
-| T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Shares files with T-101: not at the same time |
+| T-109 | Fix container event subscriptions | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read T-203 first. Confirm F03-03 in Play Mode. Not with T-101 if both edit hub |
 | T-110 | Make scene transitions safe (main menu, restart) | [F09](features/F09-scene-flow-endings.md) | P1 | OPEN | — | — | |
 | T-111 | Watcher correctness (stale player room, candles) | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | |
 | T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104 |
+| T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | OPEN | — | — | Mend can consume coins and photos. Independent of Q-02 |
+| T-114 | Craft only on the workbench that is open | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Both NewWorkBenches listen to the same Craft event |
+| T-115 | Stop WatchCtrl granting gears to the empty slot inventory | [F03](features/F03-inventory-containers-crafting.md) | P1 | OPEN | — | — | Read F08 before keeping or dropping the gear items |
 
 ## Phase 2 — Feature audits
 
@@ -89,7 +92,7 @@ Audits read code and write documentation. They do not edit project files, so any
 |---|---|---|---|---|---|---|---|
 | T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | |
 | T-202 | Audit F02 Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | |
-| T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | IN PROGRESS | grok-a4n8 | 2026-12-22 18:14 | **Do first.** Unblocks T-101 and T-308 |
+| T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | DONE | grok-a4n8 | 2026-12-22 18:18 | Keep ID system (Q-02). Play Mode steps in F03 for F03-02 leftovers and F03-03 |
 | T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | |
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | OPEN | — | — | |
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | OPEN | — | — | |
@@ -111,7 +114,7 @@ Do not start these until the feature they touch has `Audit: DONE` and its phase 
 | T-305 | Logging cleanup | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |
 | T-306 | Delete scripts that nothing uses (33 candidates) | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Re-check each by GUID on the day |
 | T-307 | Remove or archive scenes that are not in the build | [F00](features/F00-project-wide.md) | P3 | BLOCKED | — | — | Needs Q-03 and Q-06 |
-| T-308 | Retire the inventory system that is not kept | [F03](features/F03-inventory-containers-crafting.md) | P1 | BLOCKED | — | — | Needs T-203, T-101, and Q-02 |
+| T-308 | Retire the inventory system that is not kept | [F03](features/F03-inventory-containers-crafting.md) | P1 | BLOCKED | — | — | Needs T-101 and Q-02. T-203 recommends retiring Inv2 |
 | T-309 | Keep runtime state out of `Item` assets | [F03](features/F03-inventory-containers-crafting.md) | P2 | OPEN | — | — | |
 | T-310 | Merge near-duplicate scripts | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | After T-208 |
 | T-311 | Project layout and naming | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | Last in phase 3; run alone |
