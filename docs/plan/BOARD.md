@@ -97,7 +97,7 @@ Audits read code and write documentation. They do not edit project files, so any
 
 | ID | Task | Feature | Pri | Status | Owner | Updated | Notes |
 |---|---|---|---|---|---|---|---|
-| T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | OPEN | — | — | |
+| T-201 | Audit F01 Input and interaction | [F01](features/F01-input-interaction.md) | P1 | IN PROGRESS | grok-a7k2 | 2026-12-23 01:24 | |
 | T-202 | Audit F02 Player, rooms, doors, light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | |
 | T-203 | Audit F03 Inventory, containers, crafting | [F03](features/F03-inventory-containers-crafting.md) | P0 | DONE | grok-a4n8 | 2026-12-22 18:18 | Keep ID system (Q-02). Play Mode steps in F03 for F03-02 leftovers and F03-03 |
 | T-204 | Audit F04 Messages, notes, narrative text | [F04](features/F04-messages-narrative.md) | P1 | OPEN | — | — | |
