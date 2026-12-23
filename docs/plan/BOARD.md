@@ -148,6 +148,11 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-173 | Show the skull riddle for the current stage | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-67. Owner may leave the riddles hidden |
 | T-174 | Put the Library journal line on its own row | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-68, F08-69. T-112 still owns `TriggerMessage` |
 | T-175 | Confirm the skull statues in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-66, F08-67, F08-71, F08-73. Read-only; steps in F08 |
+| T-176 | Keep the hunt panel open on the first trap | [F08](features/F08-puzzles.md) | P0 | OPEN | — | — | F08-76, F08-86. Confirm F08-76 in T-180 first if Play Mode is available |
+| T-177 | Keep the hunt solved after the answer button | [F08](features/F08-puzzles.md) | P0 | OPEN | — | — | F08-77, F08-81, F08-82. `hub.unity` lock if `AnswerButton` wiring changes |
+| T-178 | Stop hunt rerolls while the panel is open and freeze movement | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-78, F08-79, F08-83. Confirm F08-84 in T-180 before changing gear input |
+| T-179 | Make a hunt timeout clear the live traps | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-80. Do not change the basement teleport or the 3 s jumpscare |
+| T-180 | Confirm the scavenger hunt in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-76, F08-77, F08-78, F08-79, F08-80, F08-81, F08-84. Read-only; steps in F08 |
 
 ## Phase 2 — Feature audits
 
@@ -171,7 +176,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-214 | Audit the padlock | [F08](features/F08-puzzles.md) | P1 | DONE | grok-n8q2 | 2026-12-23 15:23 | Play Mode steps for F08-12, F08-54, F08-55, F08-60, and F08-61 are under T-169 |
 | T-215 | Audit the photo wall | [F08](features/F08-puzzles.md) | P1 | DONE | grok-w3k8 | 2026-12-23 14:24 | Play Mode steps for F08-12, F08-44, F08-45, F08-47, and F08-52 are under T-166 |
 | T-216 | Audit the skull statues | [F08](features/F08-puzzles.md) | P1 | DONE | grok-h4t9 | 2026-12-23 16:25 | Play Mode steps for F08-66, F08-67, F08-71, and F08-73 are under T-175 |
-| T-217 | Audit the scavenger-hunt gear puzzle | [F08](features/F08-puzzles.md) | P1 | IN PROGRESS | grok-q2m8 | 2026-12-23 17:19 | Needs T-208. Tutorial branch needs Q-03 |
+| T-217 | Audit the scavenger-hunt gear puzzle | [F08](features/F08-puzzles.md) | P1 | DONE | grok-q2m8 | 2026-12-23 17:21 | Play Mode steps for F08-76, F08-77, F08-78, F08-79, F08-80, F08-81, and F08-84 are under T-180 |
 | T-218 | Audit unused, tutorial, and amulet puzzle scripts | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | Needs T-208. Do not delete; Q-03 and Q-06 |
 
 ## Phase 3 — Efficiency and structure

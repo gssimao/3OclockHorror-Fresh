@@ -2,9 +2,9 @@
 
 **Audit:** PARTIAL (2026-12-23, T-208, grok-c584; coin table T-211, grok-e3c7; drawing and red book T-212,
 grok-7b12; pocket watch T-213, grok-k9m4; photo wall T-215, grok-w3k8; padlock T-214, grok-n8q2; skull
-statues T-216, grok-h4t9). Opener scripts, the first-pass dependency table, the coin table, the drawing
-puzzle, the pocket watch, the photo wall, the padlock, and the skull statues are done. Remaining puzzle
-logic is T-217 and T-218. Play Mode was not run.
+statues T-216, grok-h4t9; scavenger hunt T-217, grok-q2m8). Opener scripts, the first-pass dependency
+table, the coin table, the drawing puzzle, the pocket watch, the photo wall, the padlock, the skull
+statues, and the scavenger hunt are done. Remaining puzzle logic is T-218. Play Mode was not run.
 
 ## Scope
 
@@ -51,6 +51,9 @@ test scenes. T-211 GUID search: `TableManager` once in `hub` on `CoinPuzzle/tabl
 T-216 GUID search: `Turn1GA`, `Turn2GA`, `Turn3GA`, `Turn4GA`, `UpdatePillarStage`, `SkullEnd`, and
 `pillarCntrl` each once in `hub`, and nowhere else. Unused `Test Scenes/Statues Puzzle/Statue Puzzle.unity`
 still holds an older four-skull controller.
+T-217 GUID search: `HuntCheckSolved` once in `hub` on `BeartrapPuzzle/AnswerCheck`, and once in disabled
+`StartScene` on `BeartrapPuzzle/AnswerCheck`. `GearRotation` three times in `hub` on `Gear1`–`Gear3`, and
+three times in `StartScene`. Neither GUID appears in a prefab or asset.
 
 ## How it works today
 
@@ -73,7 +76,7 @@ panel is opened and how those flags connect. The solve logic of each puzzle is l
 | `Door(HubToWestHall)` | `F2HubRoom` to floor-2 `WestHallway` | auto `GameActionTrigger` → `DoorTeleport` with `RomanNumeralLocker` 1 | `Lock` canvas (starts inactive) | Padlock not yet solved |
 | `Clock` | UI root | `WatchCtrl` | hides HUD `Clock Base` after midnight; does not open the puzzle | `Clock.Clock >= 1680` and watch not solved |
 | `Clock Puzzle` button | journal `Character Panel` / `Puzzle Opener` | `Button` `onClick` | `Pocketwatch Puzzle` | `WatchCtrl` hides it until `Clock` 1680, then shows it |
-| Beartraps | various | `ActivateBeartrap` → `HuntCheckSolved.Activate` | `BeartrapPuzzle` | Traps enabled by `clockCntrl` (F07, T-217) |
+| Beartraps | 13 rooms listed below | `ActivateBeartrap` → `HuntCheckSolved.Activate` | `BeartrapPuzzle` (starts inactive) | `clockCntrl` enables `TrapControl` at `Clock` 1680 (F07) |
 | Skull statues | `StatueRoom` | `Turn1GA`–`Turn4GA` on `E` | world statues, not a gated panel | floor 3; three ordered layouts |
 
 `New PuzzleTable` and `New Photo Frame` each have two `GameActionTrigger`s. The auto one (`bAutoTrigger` 1) runs
@@ -606,6 +609,134 @@ the diamond in the Library (F09).
 `leftSide`. No inventory or clock check reads `stg1`–`stg3`. T-146 owns `leftSide` being set before
 the diamond is taken.
 
+### Scavenger hunt (`HuntCheckSolved`, `GearRotation`)
+
+The hunt is a timed three-gear panel. Trap enable, Dining, and the missing player check live in F07.
+This section is the panel, the gears, and what a solve or a fail does.
+
+**When traps appear.** `clockCntrl` on `Player2` sets `TrapControl` active when `Clock >= 1680`
+(`clockCntrl.cs:161-168`; `hub` `TrapTime: 1680`). `TrapController.Awake` collects tagged `Beartrap`
+objects, hides them, and hides `TrapControl` (`TrapController.cs:57-65`). The first `Update` after
+enable turns the collected traps on. `DeactivateTraps` hides that list and zeros `wait`. After about
+120 s, inactive collected traps turn on again (F07-16). `Beartrap Dining` starts inactive, so it never
+joins the list (F07-14 / T-141). `ActivateBeartrap.OnTriggerEnter2D` has no player check (F07-15).
+
+**The 13 `hub` traps.** Each has tag `Beartrap`, a trigger `BoxCollider2D`, and `ActivateBeartrap`
+pointing at `AnswerCheck` and `BeartrapPuzzle`.
+
+| Trap | Parent object | `roomName` / floor | Starts |
+|---|---|---|---|
+| `Beartrap LivRoom` | `LivingRoom` | LivingRoom / 1 | active |
+| `Beartrap Kitchen` | `KitchenRoom ` | Kitchen / 1 | active |
+| `Beartrap Collection` | `CollectionsRoom ` | Collections / 1 | active |
+| `Beartrap Hall` | `Hallway` | Hallway / 1 | active |
+| `Beartrap Dining` | `DiningRoom ` | DiningRoom / 1 | inactive |
+| `Beartrap B1` | `NEBedroom1` | NEBedroom / 2 | active |
+| `Beartrap B2` | `NEBedroom2` | NEBathroom / 2 | active |
+| `Beartrap B3` | `NEBedroom3` | SEBedroom / 2 | active |
+| `Beartrap Child's` | `Child'sRoom` | Child's Room / 2 | active |
+| `Beartrap SE` | `RoomBeforeHallway` | SEBathroom / 2 | active |
+| `Beartrap Hub2` | `F2HubRoom` | F2HubRoom / 2 | active |
+| `Beartrap 3FHallway Left` | floor-3 `WestHallway` | WestHallway / 3 | active |
+| `Beartrap 3FHallway right` | `EastHallway` | EastHallway / 3 | active |
+
+A step-in calls `HuntCheckSolved.Activate(Puzzle, this.gameObject)`, then `RestartingPuzzle`
+(`ActivateBeartrap.cs:12-18`). `CanTrigger` starts true. A solve calls `ChangeTrigger(false, broken)`
+on that one trap, which swaps the sprite and stops that trap from opening again
+(`HuntCheckSolved.cs:107-109`; `ActivateBeartrap.cs:21-26`).
+
+**Panel.** `BeartrapPuzzle` is a Screen Space Camera canvas on `Main Camera`, sorting order 5, scaler
+1920×1080, and starts inactive (`hub` fileID `383886580`). Children: `Gear1`, `Gear2`, `Gear3`,
+`Answer1`–`Answer3` (texts start `"1"`), `AnswerCheck`, `SolvedText` (`Puzzle Solved!`, Text component
+`m_Enabled: 0`), `Timer` (starts `0:00`), inactive `Door`, `ExitButton`, `AnswerButton`, and world
+sprite `Trap`. `AnswerCheck` holds `HuntCheckSolved`. Because the canvas starts inactive, `Awake` and
+`Start` wait until the first `SetActive(true)`.
+
+`hub` `HuntCheckSolved` fields: `Player` and `playermovement` are `Player2`; `TP` is
+`BasementMainRoom/HunterTPPoint`; `basement` is `BasementMainRoom`; `TrapCtrl` is `Player2/TrapControl`;
+`Gear1`–`Gear3` and the three answer texts are the panel children; `Solved` and `SolvedText` are both
+`SolvedText`; `TimerText` is `Timer`; `JumpscareCanvas` is root `Jumpscare`; `broken` is assigned;
+`SoundTrack` is `Player2`'s `FloorAudioController`; `isTutorial` 0; `timercheck` 1; `plyinv`,
+`NeedKeyMessage`, `enterTheHouse`, and `KeyPopUp` are unassigned. `ST_Cntrl.huntTrap` points at
+`AnswerCheck` and is never read (`ST_Cntrl.cs:9`).
+
+**First open and `Awake`.** `Activate` sets `BeartrapPuzzle` active (`HuntCheckSolved.cs:158`). That
+runs `AnswerCheck.Awake`. `Awake` finds `Timer`, `ExitButton`, `SolvedText`, and `BeartrapPuzzle`.
+`GameObject.Find("Jumpscare")` misses because `Jumpscare` starts inactive, so the else branch shows
+`ExitButton`. The last line hides `BeartrapPuzzle` again (`:74-91`). `SetActive(true)` therefore ends
+with the canvas inactive. `Start` does not run while the object stays inactive. The trap still calls
+`RestartingPuzzle`, which can run on the inactive component and writes the three answer texts.
+`Activate` still calls `StopSoundTrack` and `Play("Hunter")` (`:169-172`). A later trap can
+`SetActive(true)` again; `Awake` does not run twice, so that later open can stay up. Confirm the first
+open in Play Mode (F08-76).
+
+**Answers and the timer.** `RestartingPuzzle` calls `SetSolveToFalse`, rolls each answer with
+`Random.Range(0, 5)` (0–4), and rerolls only while all three are equal (`:177-188`). Two matching
+answers are allowed. Displayed texts are answer+1, so 1–5 (`:190-196`). If `TrapCtrl.triggered` is 0,
+the timer is set to 15 s, then `triggered` increments (`:204-209`). Later calls leave a timer that is
+still above 1. `SetSolveToFalse` sets `solved` and `lost` false and, outside the tutorial, sets
+`timeractive` and `timercheck` true (`:130-138`). The serialized `timer` default is 10; the 15 s value
+comes from `RestartingPuzzle`.
+
+`Update` counts down only while `!lost && !solved && timercheck && timeractive` (`:221-226`). It writes
+the remaining time to two decimals, hides `ExitButton`, and at `timer <= 0` runs the fail path.
+
+**Gears.** Each gear is a UI-layer sprite with `GearRotation`, a non-trigger `CircleCollider2D`, and
+start `movement` 0. Scale is about 290.75. Anchors: `Gear1` (−50, −173), `Gear2` (48, −353), `Gear3`
+(149, −174). Right click (`GetMouseButtonUp(1)`) increments `movement`; left click decrements. Both
+wrap 0–5 and LeanTween to 0°, 60°, 120°, 180°, 240°, or 300° in 0.3 s, then play `Gear Turn`
+(`GearRotation.cs:26-39`). `UniversalControls` is created in `Awake` and disabled in `OnDisable`, and
+is never read. `RestartingPuzzle` does not reset `movement` or the sprite rotation. Slot 5 is reachable
+and is never an answer, because answers stop at 4. `Main Camera` has URP and Cinemachine components and
+no `Physics2DRaycaster`. Whether a click turns a gear needs Play Mode (F08-84), same class of check as
+F08-41.
+
+**Answer button.** `AnswerButton` `onClick` calls `checkAnswer`, then `SetSolveToFalse` (`hub` around
+lines 131946-131972). `checkAnswer` succeeds when the three `movement` values equal the three answers
+and `!lost` (`:95-97`). Success sets the timer to 15, shows `ExitButton`, sets `solved`, activates
+`SolvedText`, hides `BeartrapPuzzle`, and plays `Success`. Outside the tutorial it disables the trap
+that opened the panel, stops `Hunter`, clears `StopALL`, and calls `CheckFloor` (`:100-113`). Hiding
+the canvas means `Puzzle Solved!` does not stay on screen, and that Text component is disabled anyway.
+The following `SetSolveToFalse` clears `solved` (`:130-133`). The next live trap can open the hunt
+again. Other traps stay active; only the trap that opened this attempt is disabled, and only if
+`checkAnswer` saw a match before `solved` was cleared.
+
+**Exit.** `ExitButton` `onClick` calls `ExitPuzzle`, then `SetSolveToFalse` (`hub` around lines
+105935-105960). `ExitPuzzle` calls `TrapCtrl.DeactivateTraps`, `RestartingPuzzle`, and hides the canvas
+(`:140-148`). It does not clear `StopALL` (F10-16 / T-152). Solve and timeout do restore floor music.
+`BeartrapPuzzle` is not in `PlayerMovement.Canvases` (`hub` around line 112357), so the player can walk
+while the timer is running.
+
+**Fail.** At timeout, outside the tutorial, `Update` stops `Hunter`, restores floor music, shows
+`ExitButton`, sets `lost`, activates `Jumpscare`, moves `Player2` to `HunterTPPoint`, sets `myRoom` to
+`BasementMainRoom`, re-enables `playermovement`, hides the canvas, and calls `RestartingPuzzle`
+(`:227-245`). `RestartingPuzzle` immediately clears `lost`. `DeactivateTraps` on this path is commented
+out, so the other traps stay live. `Jumpscare` is a Screen Space Overlay canvas with `JumpscareCtrl`,
+a `VideoPlayer` (`PlayOnAwake` 1, no loop) targeting `Main Camera`. `JumpscareCtrl` hides the object
+after 3 s (`JumpscareCtrl.cs:17-24`). The serialized `JumpscareCanvas` reference is what timeout uses;
+`Awake` does not replace it when `Find` misses.
+
+**Tutorial branch (`StartScene`, disabled in the build, Q-03).** `StartScene` `HuntCheckSolved` has
+`isTutorial` 1, `timercheck` 0, null `TP` / `TrapCtrl` / `basement` / `SoundTrack` / `JumpscareCanvas`,
+and assigned `enterTheHouse`, `KeyPopUp`, `NeedKeyMessage`, and `plyinv`. `Update` forces `timer` to 0
+and skips the fail teleport (`:218-219, 229-241`). Solve does not touch traps or floor music. If the
+journal lacks `enterTheHouse.key`, it shows `KeyPopUp`; otherwise it calls `TryToEnter`
+(`:116-126`). `EnterTheHouse` opens `BTPuzzle` from the front door. Inactive `BearTrap` still has
+`ActivateBeartrap`. T-218 owns the unused tutorial scripts. Do not decide Q-03 here.
+
+**How to solve it in Play Mode, from this file.** Set `Clock` to 1680 and wait until a trap is
+visible. Step on one trap. Write down whether `BeartrapPuzzle` stays open, whether `Hunter` plays, and
+whether floor music stops. If the panel stays closed, step on a second trap. Read `Answer1`–`Answer3`.
+Left-click and right-click each gear and write down whether it turns. Match each gear's slot to
+displayed number − 1 (slot 0 is the start facing). Press `AnswerButton`. Write down whether the panel
+closes, whether that trap's sprite changes, and whether a later trap opens the hunt again. On a fresh
+attempt, press `ExitButton` without solving and listen for floor music (T-152). On another attempt, let
+the timer reach 0 and confirm `Jumpscare`, the basement teleport, and whether traps stay live. Walk
+while the panel is open.
+
+**Readers of the solve.** Nothing outside this puzzle reads `HuntCheckSolved.solved` in `hub`.
+`EnterTheHouse` reads it only in disabled `StartScene`. The hunt is not on the ending path.
+
 ### Leftover and unused openers
 
 `PuzzleOpenerScript` is a distance/`E` toggle written for the slot inventory. In `hub` it lives on inactive
@@ -636,7 +767,7 @@ audits. Item locations are from F03.
 | Enter ending room | `Crucifix`; T-119 code no longer throws, Play Mode still VERIFY | `EndingRoom` | altar / diamond endings |
 | Drawing / red book | reach `BasementMainRoom` and open `RedBook` | four door sprites (`drawingPuzzle.cs:210-260`); three curse effects (F05-15) | leftover `rightendingdoor` (component disabled, F03; checks Symbol 1–3 only); live `DoorTeleport` ignores the symbols; status effects |
 | Pocket watch | midnight (`Clock >= 1680`); journal `Clock Puzzle` button (shown from 1680) | `WatchCtrl.solved`; HUD `Clock Base`; 1 AM / 2 AM lines | `clockCntrl` (F05-05). Scene gears, not the Gear 1–3 items (F03-18, T-115). Open path is F08-34 |
-| Scavenger hunt | beartrap step-in after trap time | disables that trap; fail teleports to basement | F07 traps. Not on the ending path from this first pass |
+| Scavenger hunt | `Clock` 1680; step on a live trap | first open currently hides the panel in `Awake`; a later open can show three gears and a 15 s timer. A match disables that one trap. Fail shows `Jumpscare` and teleports to `BasementMainRoom/HunterTPPoint`. `AnswerButton` then clears `solved` | Nothing in `hub` reads `solved`. Not on the ending path |
 
 Endings, from F09 and the ending-room scripts (full ending audit is T-209):
 
@@ -661,7 +792,7 @@ that door.
 | F08-02 | P2 | CODE | `TableManager` is 1,123 lines (853 non-blank) in one class, the largest script in the project. It contains 16 `Debug.Log` strings; 14 are commented out and 2 live calls log an out-of-bounds `tablePosition` | `TableManager.cs`; count on 2026-12-23 |
 | F08-03 | P2 | CODE | Three gear scripts share most of their code and differ mainly in which neighbours they turn | `RotationBigGear.cs`, `RotationMedGear.cs`, `RotationSmallGear.cs`; BASELINE section 8 |
 | F08-04 | P2 | CODE | `GearRotation` still reads mouse buttons with `Input.GetMouseButtonUp` (3 hunt instances in `hub`). The `RotationBigGear` `Input.mousePosition` lines sit inside a comment block and do not run. Live watch gears read `UI.Select` and `UI.OtherSelect` | `GearRotation.cs:28, 34`; `RotationBigGear.cs:38, 50, 157-167` |
-| F08-05 | P2 | CODE | `HuntCheckSolved` makes 12 scene-wide lookups by name or type, four of them for `"BeartrapPuzzle"` | `HuntCheckSolved.cs` |
+| F08-05 | P2 | CODE | `HuntCheckSolved` makes 10 live scene-wide lookups by name or type, four of them for `"BeartrapPuzzle"`. Two more `Find` calls sit in comments | `HuntCheckSolved.cs:77-91, 104, 148, 244`; commented `:214, 248` |
 | F08-06 | P2 | CODE | `hub` has 128 `DrawPoint` objects. 16 are the live board: each has `PuzzleCntrl`, a trigger circle, and click handling. The other 112 are answer keys under off-screen `Answers`: no collider, `PuzzleCntrl` unassigned. Live points still log every `RedBookLine` overlap | GUID count 2026-12-23; `DrawPoint.cs:41-47`; `hub` `RedBook/Answers` anchored `x: 2587` |
 | F08-07 | P3 | CODE | Nine of the 39 scripts are unused or tutorial-only, and four `Turn` actions are near copies. T-208 confirmed `riddleOpener`, `mover`, and `PhotoPuzzle` are unattached. T-216 confirmed `Turn1GA`–`Turn4GA`, `UpdatePillarStage`, `SkullEnd`, and `pillarCntrl` each once in `hub` | BASELINE sections 7 and 8; GUID search 2026-12-23 |
 | F08-08 | P1 | CODE | `PuzzleOpenerGA.RecieveContainer` waits until `bRecieved` is true and never times out. `bRecieved` is never cleared. If the ID 1 container never answers, `E` on the coin table starts a coroutine that waits forever. A later press starts another. If a reply arrives with a null container, the next press skips the wait because `bRecieved` is already true and logs `"No container received."` again | `PuzzleOpenerGA.cs:32-56` |
@@ -732,6 +863,21 @@ that door.
 | F08-73 | P2 | SUSPECT | Each `E` starts a new `TriggerAction` coroutine. A second press before the first finishes can turn twice. Confirm in Play Mode before changing input | `GameActionTrigger.cs:124-143`; skull `delay: 0` |
 | F08-74 | P3 | CODE | Each stage logs a debug line. `pillarCntrl.updatePilar` is misspelled. The script folder is named `Skull Puzlle Game Actions` | `UpdatePillarStage.cs:31, 40, 49`; `pillarCntrl.cs:18` |
 | F08-75 | P3 | CODE | Unused `Statue Puzzle.unity` still has an older four-skull controller. The live scripts are attached only in `hub` | GUID search 2026-12-23; `Statue Puzzle.unity` |
+| F08-76 | P0 | CODE | `AnswerCheck` is a child of inactive `BeartrapPuzzle`, so `HuntCheckSolved.Awake` runs on the first open. `Awake` finds `BeartrapPuzzle` and sets it inactive. The first trap therefore opens the canvas and `Awake` closes it in the same call. `Activate` still stops floor music and plays `Hunter`. A later trap can open the canvas because `Awake` does not run twice | `HuntCheckSolved.cs:74-91, 152-173`; `hub` `BeartrapPuzzle` `m_IsActive: 0`; `AnswerCheck` father `BeartrapPuzzle` |
+| F08-77 | P0 | CODE | `AnswerButton` calls `checkAnswer` and then `SetSolveToFalse`. A match sets `solved` and hides the panel; `SetSolveToFalse` clears `solved` on the next call in the same click. The next live trap can open the hunt again | `hub` `AnswerButton` `onClick`; `HuntCheckSolved.cs:95-113, 130-138` |
+| F08-78 | P1 | CODE | Every trap step-in calls `RestartingPuzzle`, including while the panel is already open. That rerolls the three answers and increments `TrapCtrl.triggered`. After the first restart, the timer is reset to 15 only when it is already below 1 | `ActivateBeartrap.cs:16-17`; `HuntCheckSolved.cs:177-209` |
+| F08-79 | P1 | CODE | `BeartrapPuzzle` is not in `PlayerMovement.Canvases`, so the player can walk during the 15 s timer and step on another trap | `PlayerMovement.cs:68-77`; `hub` `Player2` `Canvases`; `BeartrapPuzzle` fileID `383886580` |
+| F08-80 | P1 | CODE | Timeout teleports to `HunterTPPoint`, sets `myRoom` to `BasementMainRoom`, and shows `Jumpscare`. `RestartingPuzzle` then clears `lost`. `DeactivateTraps` on this path is commented out, so the other traps stay live | `HuntCheckSolved.cs:227-245`; `hub` `HunterTPPoint` parent `BasementMainRoom` |
+| F08-81 | P1 | CODE | A match activates `SolvedText` and immediately hides `BeartrapPuzzle`, so `Puzzle Solved!` never stays up. The `SolvedText` Text component is also disabled | `HuntCheckSolved.cs:102-104`; `hub` `SolvedText` Text `m_Enabled: 0`, `m_Text: Puzzle Solved!` |
+| F08-82 | P1 | CODE | A solve disables only the trap that opened the panel. The other collected traps stay active | `HuntCheckSolved.cs:107-109`; `ActivateBeartrap.cs:21-26` |
+| F08-83 | P2 | CODE | Each gear has six slots, 0–5. Answers are `Random.Range(0, 5)`, so slot 5 (300°) is never required. Displayed numbers are answer+1 (1–5). `RestartingPuzzle` does not reset `movement` or the gear rotation | `GearRotation.cs:7-8, 41-59`; `HuntCheckSolved.cs:180-196`; `hub` three gears `movement: 0` |
+| F08-84 | P2 | SUSPECT | Hunt gears use `OnMouseOver` and a `CircleCollider2D`. `Main Camera` has no `Physics2DRaycaster`. Confirm in Play Mode that a left or right click on a gear turns it | `GearRotation.cs:26-39`; `hub` `Gear1`–`Gear3`; `Main Camera` components |
+| F08-85 | P2 | CODE | The answer reroll repeats only while all three values are equal. Two gears can share a target | `HuntCheckSolved.cs:180-188` |
+| F08-86 | P2 | CODE | `GameObject.Find("Jumpscare")` misses because `Jumpscare` starts inactive. `Awake` then takes the else branch and shows `ExitButton`. Timeout still uses the serialized `JumpscareCanvas` | `HuntCheckSolved.cs:80-89, 240`; `hub` `Jumpscare` `m_IsActive: 0`; `HuntCheckSolved.JumpscareCanvas` assigned |
+| F08-87 | P2 | CODE | `GearRotation` builds `UniversalControls` and never reads it. Turns use `Input.GetMouseButtonUp`. `manager.Play("Gear Turn")` has no null check | `GearRotation.cs:11-20, 28-38` |
+| F08-88 | P2 | CODE | `hub` leaves `plyinv`, `NeedKeyMessage`, `enterTheHouse`, and `KeyPopUp` unassigned. `HunterTrapActive` is set true and then false in the same `Activate` call. `ST_Cntrl.huntTrap` is assigned and never read | `hub` `AnswerCheck` fields; `HuntCheckSolved.cs:157, 175`; `ST_Cntrl.cs:9` |
+| F08-89 | P3 | CODE | `Activate` logs `"False TimerCheck"` or `"True TimerCheck"` on every open | `HuntCheckSolved.cs:160-167` |
+| F08-90 | P3 | CODE | Disabled `StartScene` holds the tutorial branch: `isTutorial` 1, no timer fail, key popup or `EnterTheHouse.TryToEnter`. Inactive `BearTrap` still has `ActivateBeartrap`. Fate depends on Q-03. T-218 owns the unused tutorial scripts | `StartScene` `AnswerCheck` `isTutorial: 1`; `HuntCheckSolved.cs:116-126, 218-219`; `EditorBuildSettings` StartScene enabled 0 |
 
 ## Tasks
 
@@ -863,7 +1009,8 @@ that door.
   board.
 - **Verify:** Another agent can step on a live trap and either solve or fail the gear puzzle using only this
   file.
-- **Notes:** Needs T-208. Trap enable time is F07. Tutorial branch depends on Q-03.
+- **Notes:** Needs T-208. Trap enable time is F07. Tutorial branch depends on Q-03. Done 2026-12-23 by
+  grok-q2m8. Play Mode steps are under T-180.
 
 ### T-155 — Make the coin table grant once and keep the slideshow up
 - **Priority:** P1 · **Phase:** 1 · **Findings:** F08-15, F08-16, F08-17, F08-18, F08-22, F08-23
@@ -1089,6 +1236,77 @@ that door.
 - **Verify:** GUID search of every listed script, recorded in the work log.
 - **Notes:** Needs T-208. Do not delete anything; deletion is T-306. Do not decide Q-03 or Q-06.
 
+### T-176 — Keep the hunt panel open on the first trap
+- **Priority:** P0 · **Phase:** 1 · **Findings:** F08-76, F08-86
+- **Problem:** The first beartrap opens `BeartrapPuzzle`, then `HuntCheckSolved.Awake` hides it again.
+  Floor music stops and `Hunter` plays with no panel on screen.
+- **Files:** `HuntCheckSolved.cs`
+- **Done when:** The first live trap leaves `BeartrapPuzzle` active; `Awake` does not hide the canvas it
+  sits on; a later trap still opens the panel; `Jumpscare` can still be shown on timeout.
+- **Verify:** Set `Clock` to 1680, step on the first live trap, and confirm the gear panel stays open.
+  Step on a second trap after closing and confirm it opens again. Let one attempt time out and confirm
+  `Jumpscare` appears.
+- **Notes:** Confirm F08-76 in T-180 first if Play Mode is available. Do not change the 15-second timer
+  or the fail teleport. T-152 still owns exit music.
+
+### T-177 — Keep the hunt solved after the answer button
+- **Priority:** P0 · **Phase:** 1 · **Findings:** F08-77, F08-81, F08-82
+- **Problem:** `AnswerButton` clears `solved` in the same click that solves the hunt, so a later trap
+  opens the panel again. The solved line never stays on screen.
+- **Files:** `HuntCheckSolved.cs`. `hub.unity` only if the `AnswerButton` `onClick` list must change
+  (scene lock).
+- **Done when:** A match leaves `solved` true; later traps do not reopen the hunt; the trap that opened
+  the attempt stays disabled; the player can see that the attempt succeeded, or the panel closes with
+  that trap broken and no second open.
+- **Verify:** Solve one hunt, walk onto another live trap, and confirm the panel stays closed. Confirm
+  the solved trap sprite changed. Confirm whether `Puzzle Solved!` is visible.
+- **Notes:** Do not change the three answer ranges. T-176 must land first if the first open still hides
+  the panel. Other traps staying active after a solve is F08-82; disable the rest only if the owner
+  wants the hunt to end after one solve.
+
+### T-178 — Stop hunt rerolls while the panel is open and freeze movement
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F08-78, F08-79, F08-83
+- **Problem:** The player can walk during the timer, and stepping on another trap rerolls the answers
+  mid-attempt. Closing and reopening can keep a leftover timer and leftover gear facings.
+- **Files:** `HuntCheckSolved.cs`, `GearRotation.cs`. `hub.unity` if `BeartrapPuzzle` is added to
+  `PlayerMovement.Canvases` (scene lock).
+- **Done when:** While `BeartrapPuzzle` is open, walking does not move the player and a second trap does
+  not reroll the answers; a new open starts from 15 s with the three gears at slot 0, or the leftover
+  state is written down as intended.
+- **Verify:** Open the hunt, try to walk, and step onto a second trap if movement still works. Close
+  with `ExitButton`, wait a few seconds, open again, and write down the timer and the three gear
+  facings.
+- **Notes:** Confirm F08-84 in T-180 before changing gear input. Do not change the 15-second length.
+  T-141 still owns the player check on the trap collider.
+
+### T-179 — Make a hunt timeout clear the live traps
+- **Priority:** P1 · **Phase:** 1 · **Findings:** F08-80
+- **Problem:** A timeout teleports the player to the basement and leaves the other traps active, so the
+  hunt can start again at once.
+- **Files:** `HuntCheckSolved.cs`
+- **Done when:** After a timeout, the collected traps are inactive until `TrapController` turns them on
+  again, or the current leave-them-on behaviour is written down as intended. The basement teleport and
+  `Jumpscare` still happen.
+- **Verify:** Let the timer reach 0. Confirm `Jumpscare`, the move to `HunterTPPoint`, and whether a
+  remaining trap can still open the panel before the 120 s refresh.
+- **Notes:** Do not change the teleport destination or the 3 s jumpscare hide. Trap refresh timing stays
+  F07-16.
+
+### T-180 — Confirm the scavenger hunt in Play Mode
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F08-76, F08-77, F08-78, F08-79, F08-80, F08-81, F08-84
+- **Problem:** The hunt audit was done from scripts and `hub` YAML. First open, gear clicks, solve,
+  exit music, and timeout still need a play session.
+- **Files:** Read-only.
+- **Done when:** The work log records whether the first trap leaves the panel open, whether gear clicks
+  turn, whether a solve stays solved, whether exit restores floor music, and whether timeout jumpscares
+  and teleports.
+- **Verify:** Set `Clock` to 1680. Step on one live trap and write down the panel, `Hunter`, and floor
+  music. If the panel is closed, step on a second trap. Click each gear with left and right. Solve with
+  `AnswerButton` and try another trap. On a new attempt, exit without solving and listen for music. On
+  another attempt, wait out the timer. Walk while the panel is open.
+- **Notes:** Read-only. T-141 still owns Dining and the player check. T-152 still owns exit music.
+  T-143 still owns Creep and trap Play Mode.
+
 ### T-171 — Put the pocket-watch panel on screen
 - **Priority:** P0 · **Phase:** 1 · **Findings:** F08-65
 - **Problem:** The open watch is centred on the top-right corner of the screen, so the player cannot read the
@@ -1271,3 +1489,22 @@ that door.
   T-174 (journal line and finish message), T-175 (Play Mode confirmation). T-119 still owns the ladder
   Play Mode check. T-146 still owns `leftSide`. T-128 still owns the statue-room enter message. T-112
   still owns `TriggerMessage`.
+
+### 2026-12-23 17:21 · T-217 · grok-q2m8 · DONE
+- **Changed:** F08 now records how a beartrap opens the hunt, the first-open `Awake` hide, gear input,
+  the 15 s timer, the answer button, exit, timeout, and the disabled tutorial branch. New findings
+  F08-76 to F08-90. F08-05 now counts 10 live lookups. F08 stays PARTIAL until T-218 finishes.
+- **Files:** `docs/plan/features/F08-puzzles.md`, `docs/plan/BOARD.md`
+- **Verified:** Read `HuntCheckSolved.cs`, `GearRotation.cs`, `ActivateBeartrap.cs`, `TrapController.cs`,
+  `JumpscareCtrl.cs`, `ST_Cntrl.cs`, `EnterTheHouse.cs`, `FrontDoorPuzzle.cs`, `clockCntrl.cs` trap
+  enable, `FloorAudioController.cs` `StopSoundTrack` / `CheckFloor`, and `PlayerMovement.cs` `Canvases`
+  from top to bottom. GUID search of `HuntCheckSolved` and `GearRotation` in `.unity` / `.prefab` /
+  `.asset`. Read `hub` YAML for `BeartrapPuzzle`, `AnswerCheck`, `Gear1`–`Gear3`, `Answer1`–`Answer3`,
+  `AnswerButton`, `ExitButton`, `Timer`, `SolvedText`, `Jumpscare`, `TrapControl`, `HunterTPPoint`,
+  `BasementMainRoom`, all 13 traps, `Player2` `Canvases`, and `Main Camera`. Read `StartScene`
+  `AnswerCheck`, inactive `BearTrap`, and `EditorBuildSettings`. Unity CLI is not installed. **Not
+  verified:** Play Mode first open, gear clicks, solve, exit music, timeout, or walking during the timer.
+- **Follow-ups:** T-176 (first open stays up), T-177 (solve stays solved), T-178 (no mid-open reroll,
+  freeze movement), T-179 (timeout clears traps), T-180 (Play Mode confirmation). T-152 still owns exit
+  music. T-141 still owns Dining and the player check. T-218 still owns unused tutorial scripts. Q-03
+  still decides `StartScene`.
