@@ -41,11 +41,20 @@ Counted from the scene files. All but two texts use the legacy `UnityEngine.UI.T
 | F11-06 | P2 | CODE | Player-facing text is hard-coded in scripts in places (door hints, the notification title, ending titles), which blocks consistent wording and any translation | `roomCntrl.cs:215`; `NotifCntrl.cs:19`; `EndingFade.cs:96, 126, 156` |
 | F11-07 | P3 | CODE | Legacy `Text` is used for nearly all UI. It scales less cleanly than TextMeshPro, which is already installed | Table above |
 | F11-08 | P3 | CODE | `Tooltip` recomputes distance and rewrites its text every frame, and its prompt text is one static string shared by everything | `Tooltip.cs:15, 24-41` |
-| F11-09 | P1 | RUNTIME | `NotifCntrl` starts a new 1.5 s tween on every frame after four seconds until the first one completes, and clears `hasPlayed` every frame, so `"Writing"` is requested again each frame. At a high frame rate this exhausts LeanTween's tween pool: `moveY` returns null, `.setOnComplete` throws, `resetCanvas` never runs, and it throws every frame from then on. Seen during T-136: about 2,000 errors (half LeanTween "run out of available spaces", half `NullReferenceException` at `NotifCntrl.cs:48`) within 30 s of entering `hub` in a windowless editor with an uncapped frame rate. At a capped 60 fps it would start about 90 tweens per notification and may not overflow | `NotifCntrl.cs:36-51`; Unity Console during T-136 (F06 work log, 2026-12-23) |
+| F11-09 | P1 | RUNTIME | `NotifCntrl` starts a new 1.5 s tween on every frame after four seconds until the first one completes, and clears `hasPlayed` every frame, so `"Writing"` is requested again each frame. At a high frame rate this exhausts LeanTween's tween pool: `moveY` returns null, `.setOnComplete` throws, `resetCanvas` never runs, and it throws every frame from then on. Seen during T-136: about 2,000 errors (half LeanTween "run out of available spaces", half `NullReferenceException` at `NotifCntrl.cs:48`) within 30 s of entering `hub` in a windowless editor with an uncapped frame rate. At a capped 60 fps it would start about 90 tweens per notification and may not overflow Fixed by T-167 | `NotifCntrl.cs:36-51` (before T-167); Unity Console during T-136 (F06 work log, 2026-12-23) |
 | F11-10 | P3 | CODE | The ending screen shows "Final Time" twice (F09-07); message text has typos and stray characters (F04-07) | See those findings |
 | F11-11 | P2 | SUSPECT | The opening narration after **Start Story** may not fit the screen at aspect ratios other than 16:9: in one capture the first words of each line were cut off at the left edge. Seen once, in an editor with no window whose Game view was 1078 by 823. Not checked at 16:9 or in a build | Play Mode capture during T-004 (F00 work log, 2026-12-22); check in T-401 |
+| F11-12 | P3 | CODE | A journal entry that arrives while the notification is already on screen gets no showing of its own: `SetActive(true)` on an active canvas does nothing and the timer is not restarted, so the new text can vanish within moments and is then reset to the default. Seen during T-167: a message sent while the opening alert was sliding out disappeared with it | `TaskListTracker.cs:61-65, 87-97`; `NotifCntrl.cs` `OnEnable`, `resetCanvas` |
 
 ## Tasks
+
+### T-170 — Show a journal entry that arrives while the notification is up
+- **Priority:** P3 · **Phase:** 4 · **Findings:** F11-12
+- **Problem:** A second entry can be on screen for a moment or not at all.
+- **Files:** `NotifCntrl.cs`, `TaskListTracker.cs`.
+- **Done when:** An entry sent while the notification is visible or sliding out is shown for the full four seconds.
+- **Verify:** In Play Mode, call `TaskListTracker.DisplayMessage` twice, two and five seconds apart.
+- **Notes:** How two entries should queue or replace each other is visible to the player: settle it with T-401 or the owner.
 
 ### T-167 — Slide the journal notification out once
 - **Priority:** P1 · **Phase:** 1 · **Findings:** F11-09
@@ -72,4 +81,9 @@ Message text cleanup (T-402) is specified in [F04](F04-messages-narrative.md).
 
 ## Work log
 
-_No entries yet._
+### 2026-12-23 09:40 · T-167 · opus-r7m2 · DONE
+- **Changed:** The journal notification now starts exactly one slide-out per showing, so it can no longer flood LeanTween and throw, at any frame rate. `"Writing"` is requested once per showing (`hasPlayed` is cleared when the cycle ends, not every frame after four seconds). A slide-out interrupted by the canvas being hidden is cancelled on the next showing. The 4 s hold and 1.5 s slide are unchanged.
+- **Files:** `3OclockHorror/Assets/Alpha Test/Scripts/InGame Actions/NotifCntrl.cs`
+- **Verified:** `unity recompile` exit 0 (the build then included another agent's uncommitted Blind Creep edits). Play Mode in `hub`, windowless editor at about 288 fps, assembly reloads locked: ran 63 s and triggered `TaskListTracker.DisplayMessage` twice with `script eval`. The second showing slid in to y=50, held, slid out, deactivated the canvas, and reset the text, about 5.5 s in all. The full Editor log from the start of that run had one exception, the known `AstarUpdateChecker` one; no `NotifCntrl` frame and no LeanTween overflow. **Not verified:** that the sound is audible once (no audio check), a journal entry made by real play, or a windowed build.
+- **Two traps for anyone testing in Play Mode:** (1) `unity command console get` returns only the newest 100 entries, so a flood hides everything else; search `%LOCALAPPDATA%\Unity\Editor\Editor.log` instead. (2) While agents share this folder, a saved script can make the editor reload assemblies mid-run, which nulls private fields and produces false `NullReferenceException`s (seen in `PlayerMovement`, `Writer`, `CallHouseText`). Run `UnityEditor.EditorApplication.LockReloadAssemblies()` through `script eval` for the duration, then `UnlockReloadAssemblies()`.
+- **Follow-ups:** T-170 (entry arriving while the notification is up).

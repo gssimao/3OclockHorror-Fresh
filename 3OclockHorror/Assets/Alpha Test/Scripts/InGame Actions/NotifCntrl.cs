@@ -13,6 +13,7 @@ public class NotifCntrl : MonoBehaviour
     float x = 0; //Float for tracking time
 
     public bool hasPlayed = false;
+    bool slidingOut = false;
     AudioManager manager;
     public Text notifText;
 
@@ -24,6 +25,9 @@ public class NotifCntrl : MonoBehaviour
 
     private void OnEnable()
     {
+        // A slide-out cut off by the canvas being hidden must not finish later and hide this showing.
+        LeanTween.cancel(Notification);
+        slidingOut = false;
         LeanTween.moveY(Notification, 50, 1.5f);
         if (manager != null)
         {
@@ -43,10 +47,10 @@ public class NotifCntrl : MonoBehaviour
             }
 
             x += Time.deltaTime;
-            if (x > 4)
+            if (x > 4 && !slidingOut)
             {
+                slidingOut = true;
                 LeanTween.moveY(Notification, -50, 1.5f).setOnComplete(resetCanvas);
-                hasPlayed = false;
             }
         }
     }
@@ -56,6 +60,8 @@ public class NotifCntrl : MonoBehaviour
     void resetCanvas()
     {
         x = 0;
+        hasPlayed = false;
+        slidingOut = false;
 
         /*Vector3 orgPos = new Vector3(Notification.transform.position.x, -100f, Notification.transform.position.z);
         Notification.transform.position = orgPos;*/
