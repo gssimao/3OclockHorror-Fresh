@@ -1,10 +1,11 @@
 # F08 — Puzzles
 
-**Audit:** PARTIAL (2026-12-23, T-208, grok-c584; coin table T-211, grok-e3c7; drawing and red book T-212,
+**Audit:** DONE (2026-12-23, T-208, grok-c584; coin table T-211, grok-e3c7; drawing and red book T-212,
 grok-7b12; pocket watch T-213, grok-k9m4; photo wall T-215, grok-w3k8; padlock T-214, grok-n8q2; skull
-statues T-216, grok-h4t9; scavenger hunt T-217, grok-q2m8). Opener scripts, the first-pass dependency
-table, the coin table, the drawing puzzle, the pocket watch, the photo wall, the padlock, the skull
-statues, and the scavenger hunt are done. Remaining puzzle logic is T-218. Play Mode was not run.
+statues T-216, grok-h4t9; scavenger hunt T-217, grok-q2m8; unused, tutorial, and amulet T-218, grok-p5n2).
+Opener scripts, the first-pass dependency table, the coin table, the drawing puzzle, the pocket watch,
+the photo wall, the padlock, the skull statues, the scavenger hunt, and the leftover scripts are done.
+Play Mode was not run.
 
 ## Scope
 
@@ -33,9 +34,10 @@ statues, and the scavenger hunt are done. Remaining puzzle logic is T-218. Play 
 | | `Alpha Test/Scripts/InGame Actions/` | `EnterTheHouse.cs` ‡ | 127 | 0 |
 | Amulet | `Alpha Test/Scripts/Amulet Puzzle/` | `BackImage.cs` †, `Combination.cs` † | 475 | 0 |
 
-Lines are total lines including blanks. † appears unused (BASELINE section 7; GUID search on 2026-12-23 found no
-attachment for `riddleOpener`, `mover`, `PhotoPuzzle`, `photoTracker`, or `LockUnlock`). ‡ attached only in
-`StartScene`, which is disabled in the build. The Amulet puzzle exists only in
+Lines are total lines including blanks. † unused: T-218 GUID search on 2026-12-23 found no attachment in any
+`.unity`, `.prefab`, `.asset`, `.controller`, `.anim`, or `.playable` for `riddleOpener`, `mover`,
+`PhotoPuzzle`, `photoTracker`, or `LockUnlock`, and no other project script names those classes.
+‡ attached only in `StartScene`, which is disabled in the build. The Amulet puzzle exists only in
 `Test Scenes/Amulet/Amulet Scene.unity`; see Q-06.
 
 Callers that live in other features, read for T-208 and not owned here: `GameActionTrigger.cs` and `invInput.cs`
@@ -54,6 +56,14 @@ still holds an older four-skull controller.
 T-217 GUID search: `HuntCheckSolved` once in `hub` on `BeartrapPuzzle/AnswerCheck`, and once in disabled
 `StartScene` on `BeartrapPuzzle/AnswerCheck`. `GearRotation` three times in `hub` on `Gear1`–`Gear3`, and
 three times in `StartScene`. Neither GUID appears in a prefab or asset.
+T-218 GUID search (145 `.unity` / `.prefab` / `.asset` / `.controller` / `.anim` / `.playable` files):
+`riddleOpener` `8d2752fc5de7c2f44a19617a7d5dca2a`, `mover` `91c22f5384b71c24abc601b5f5dff7c1`,
+`PhotoPuzzle` `2853aa8e2445c3246919fe2fd245784a`, `photoTracker` `7ba527985a9ee2f48897b3404b1eb526`,
+and `LockUnlock` `b33cff841cbc93246a63885a97e455b4` appear nowhere. `FrontDoorPuzzle`
+`c5018f41bb4fb1749bddd644d9c0f711` once on disabled `StartScene` `BearTrap`. `EnterTheHouse`
+`fdbeae8c7944eaf4392eed6d345622a3` once on `StartScene` `FrontDoor`. `BackImage`
+`81a640371bd32ee4398fc27f65ac8dfe` three times and `Combination` `96885d86c38e2d94ab0c6676a3fa3f43`
+once, both only in `Test Scenes/Amulet/Amulet Scene.unity`.
 
 ## How it works today
 
@@ -499,9 +509,8 @@ until `Exit`. `GameActionTrigger` fires `DoorTeleport.Action` on enter only (`Ga
 After `Exit`, the player must leave the trigger and walk in again. The second enter finds
 `RomanNumeralLocker` false and empty `Key`, then teleports to `EntPoint(HubWh)`.
 
-`LockUnlock.cs` is a distance/`E` door toggle with its own `UniversalControls`. GUID search on 2026-12-23
-found no attachment. Unused `LockTest.unity` has a `Padlock` with empty serialized fields. T-218 owns those
-leftovers.
+`LockUnlock.cs` is a distance/`E` door toggle with its own `UniversalControls`. T-218 GUID search found
+no attachment. Unused `LockTest.unity` has a `Padlock` with empty serialized fields, and no `LockUnlock`.
 
 **How to open and solve it in Play Mode, from this file.** Reach `F2HubRoom` and walk into
 `Door(HubToWestHall)`. `Lock` should appear and movement should stop. Read UI Photo1–4 numerals on the
@@ -722,7 +731,7 @@ and assigned `enterTheHouse`, `KeyPopUp`, `NeedKeyMessage`, and `plyinv`. `Updat
 and skips the fail teleport (`:218-219, 229-241`). Solve does not touch traps or floor music. If the
 journal lacks `enterTheHouse.key`, it shows `KeyPopUp`; otherwise it calls `TryToEnter`
 (`:116-126`). `EnterTheHouse` opens `BTPuzzle` from the front door. Inactive `BearTrap` still has
-`ActivateBeartrap`. T-218 owns the unused tutorial scripts. Do not decide Q-03 here.
+`ActivateBeartrap`. Full tutorial wiring is in the T-218 section below. Do not decide Q-03 here.
 
 **How to solve it in Play Mode, from this file.** Set `Clock` to 1680 and wait until a trap is
 visible. Step on one trap. Write down whether `BeartrapPuzzle` stays open, whether `Hunter` plays, and
@@ -741,11 +750,140 @@ while the panel is open.
 
 `PuzzleOpenerScript` is a distance/`E` toggle written for the slot inventory. In `hub` it lives on inactive
 `Photo Frame`, so none of its `Update` runs. Its photo-intro fields still point at unused message objects
-(F04-15). `havePhoto` and `allPhotoFounds` are written only by unused `PhotoPuzzle.cs`.
+(F04-15). `havePhoto` and `allPhotoFounds` are written only by unused `PhotoPuzzle.cs`. The live photo
+opener is `PhotoPuzzleOpenerGA` on `New Photo Frame`.
 
-`riddleOpener` shows a riddle canvas when the player is within 0.45 and presses `E` (`riddleOpener.cs:31-41`).
-GUID search found no attachment. `mover.cs` is entirely commented out. `PhotoPuzzle.cs` says it is no longer
-needed; its remaining `StartPhotoPuzzle` looks up `"Photo Frame"` by name.
+### Unused scripts (`riddleOpener`, `mover`, `PhotoPuzzle`, `photoTracker`, `LockUnlock`)
+
+T-218 read each file from top to bottom and searched every scene and asset by GUID on 2026-12-23. None of
+these five is attached. No other project script names the class. Deletion waits for T-306 and a fresh GUID
+check that day. Do not decide Q-03 or Q-06 here.
+
+`riddleOpener` builds `UniversalControls` in `Awake` and disables them in `OnDisable`. Each `Update`, if
+`player` is within 0.45, `E` shows `riddleCanv` and `riddle` (`riddleOpener.cs:29-41`). Nothing hides those
+objects. `Listener` and `interactKey` are serialized and never read. A missing `player` would throw on the
+distance line.
+
+`mover` is an empty `MonoBehaviour`. The whole A* patrol body, including `Start`, `FixedUpdate`, and the
+`Pathfinding` using, sits inside a block comment (`mover.cs:7-104`). Live creep patrol is F07.
+
+`PhotoPuzzle` is marked `// no longer needed`. The only live method is `StartPhotoPuzzle`
+(`PhotoPuzzle.cs:31-45`). Nothing calls it. If it ran, it would activate each `LPhotoCntrl` in `photos`,
+`Find("Photo Frame")`, and set that object's `PuzzleOpenerScript.havePhoto` true. `GameObject.Find` skips
+inactive objects, and `hub` `Photo Frame` starts inactive, so the find would return null and
+`GetComponent` would throw. The loop also `RemoveAt(i)` while `i` advances, so it skips every other entry.
+The old `Start` and `Update` that hid photos and consumed inventory items are commented out.
+
+`photoTracker.Update` waits until every object in `photos` is active, then writes
+`"\n -The photos appear to have some order to them, what could it be?"` once through `taskManager`
+(`photoTracker.cs:16-34`). An empty list would count as all active and write the line on the first frame.
+The live photo wall does not use this script (T-215).
+
+`LockUnlock` is a second door lock, separate from `Padlock`. `Awake` builds `UniversalControls`. Each
+`Update` measures `Vector3.Distance` to `player`. Inside 0.6 it writes `textBox` and, on `E`, unlocks or
+re-locks (`LockUnlock.cs:36-90`). If `hasKey` is true, unlock also needs `haveKey`; this script never sets
+`haveKey`. After 5 s the text clears (`:93-101`). It never opens or closes a door collider. `hub` uses
+`Padlock` and `DoorTeleport` instead (T-214).
+
+### Tutorial front door (`StartScene`, disabled in the build, Q-03)
+
+`StartScene` is listed in the build and disabled (`EditorBuildSettings` enabled 0). Playing it in the
+editor is the only way this path runs. `FrontDoor` is tag `Interactible`, local position about
+`(0.814, -0.063)`, with `EnterTheHouse`, a disabled trigger `CircleCollider2D`, and an enabled trigger
+`BoxCollider2D`. `EnterTheHouse` ignores those colliders and uses distance 0.5 to `player`
+(`EnterTheHouse.cs:32, 54-62`).
+
+`E` calls `TryToEnter` (`:59-62`). Four branches (`:65-91`):
+
+| Hunt solved | Journal holds `Key (Tuitorial Room)` | What happens |
+|---|---|---|
+| no | no | `BTPuzzle` (`BeartrapPuzzle`) shown; `hintMessage` `Need Key Message` plays |
+| no | yes | `BTPuzzle` shown; no hint |
+| yes | no | `hint2Message` `Key Hint 2` plays; `Dark Key Sprite` shown |
+| yes | yes | `Enterthehouse`: fade, additive load of `Main_Menu_Alpha_(options)`, unload `StartScene` |
+
+`Need Key Message` lines: `"The front of the house was as welcoming as a cemetery."` then
+`"I remember the front door was locked. The key, I found in one of the corpses in the front of the house."`
+`playOnlyOnce` 0, `destroyMessage` 1. `Key Hint 2` repeats the second line only, `destroyMessage` 0.
+Both use `TriggerMessage`, which ignores play-once (F04-01, T-112).
+
+`GetlockSolved` copies `EntrancePuzzle.solved` into `lockSolved` and never clears that latch
+(`:92-97`). `StartScene` `AnswerButton` calls only `checkAnswer`, so a match leaves `solved` true.
+`hub` `AnswerButton` also calls `SetSolveToFalse` (F08-77); this scene does not.
+
+`Enterthehouse` starts `LoadYourAsyncScene` (`:104-126`): show `Fade`, set `fadeOut`, wait
+`GetCurrentAnimatorStateInfo(0).length` with no extra frame for the trigger to take, load
+`sceneName` (`Main_Menu_Alpha_(options)`) additively, then unload the current scene. The shipped flow
+starts at the menu and loads `hub` (F09). This tutorial would return to the menu, not enter the mansion.
+`Start` finds `AudioManager` and never uses it. `Listener` is assigned and never read.
+
+`GiveKey` on active `DeadGuy` grants the same key asset on `E` within 0.6, shows `Key Sprite`,
+`UseInventory`, and inactive `DeadGuy But black and white`, and plays `"Key pickup"`
+(`GiveKey.cs:46-58`). Each press calls `AddItem` again. The key asset `ItemName` is empty
+(`Key (Tuitorial Room).asset`). The copy of `GiveKey` on `DeadGuy But black and white` is disabled and
+has empty popup fields. `GiveKey` is group D in BASELINE section 7; T-218 read it only as the key source
+for `EnterTheHouse`.
+
+`FrontDoorPuzzle` sits on inactive `BearTrap` with the component disabled. `Update` is empty
+(`FrontDoorPuzzle.cs:10-13`). `AnswerCheck` and `Puzzle` duplicate the live `ActivateBeartrap` on the
+same object. `BearTrap` starts inactive, so stepping cannot open the hunt. The door opens
+`BeartrapPuzzle` instead.
+
+`StartScene` `HuntCheckSolved` is `isTutorial` 1, `timercheck` 0, null `TP` / `TrapCtrl` / `basement` /
+`SoundTrack` / `JumpscareCanvas`, and assigned `enterTheHouse`, `KeyPopUp` (`Dark Key Sprite`, starts
+inactive), `NeedKeyMessage`, and `plyinv`. `BeartrapPuzzle` starts inactive. `AnswerCheck` is its child,
+so the first `SetActive(true)` runs `Awake`, which finds `BeartrapPuzzle` and hides it again
+(`HuntCheckSolved.cs:74-91`), the same first-open hide as F08-76. There is no `Jumpscare` object, so
+`Awake` takes the else branch and shows `ExitButton`. `Update` forces `timer` to 0 and, because
+`timercheck` is 0, never runs the fail teleport (`:218-226`). Solve does not touch traps or floor music.
+Without the key it shows `Dark Key Sprite`; with the key it calls `TryToEnter` (`:116-126`).
+`ExitPuzzle` hides the canvas and, in the tutorial, skips `RestartingPuzzle` (`:140-148`).
+`StartScene` `AnswerButton` does not call `SetSolveToFalse`. `ExitButton` calls only `ExitPuzzle`.
+
+**How to walk it in Play Mode, from this file, only if Q-03 keeps the scene.** Open `StartScene` and
+enter Play Mode. Press `E` at `FrontDoor` and write down whether `BeartrapPuzzle` stays open. If it
+closes, open it again. Match the three gears and press `AnswerButton` with no key: write down whether
+`Dark Key Sprite` appears. Take the key from `DeadGuy`, solve or re-enter, and confirm the fade loads
+the main menu. Do not treat a skip of this scene as a shipped-game failure.
+
+### Amulet (`BackImage`, `Combination`; test scene only, Q-06)
+
+The puzzle lives only in unused `Test Scenes/Amulet/Amulet Scene.unity`. Three UI-layer stars sit under
+`Canvas` (Screen Space Camera, `Main Camera`, plane distance 100): `Back` (`bigStar`, circle radius
+2.715), `Middle` (`medStar`, 1.875), and `Front` (`smallStar`, 0.935). Each has `BackImage`, a
+`SpriteRenderer`, and a non-trigger `CircleCollider2D`. All three start `StarLocation` 0 and point
+`combination` at `Combination Holder`.
+
+`BackImage.OnMouseOver` turns on `UI.OtherSelect` (right) by +1 and `UI.Select` (left) by −1, wraps 0–3,
+LeanTweens `rotateZ` to 0°, 90°, 180°, or 270° in 1 s, and calls `combine.callImage`
+(`BackImage.cs:28-55`). `Start` caches `Combination` from the assigned object (`:23-26`). A missing
+`combination` throws on the first hover click. `Main Camera` is perspective, at about
+`(661.42, 337.1, 23.76)`, with URP additional camera data and no `Physics2DRaycaster`. Whether a click
+hits a star needs Play Mode (F08-102).
+
+`Combination.Start` sets every one of the 24 `Image`s to alpha 0.1 (`Combination.cs:68-99`).
+`callImage` reads the three `StarLocation`s and shows one symbol per star only when that symbol's
+`*V` flag is true (`:101-108, 171-400`). Mapping:
+
+| Star | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Back | Player1 | Blind1 | Watcher1 | Hunter1 |
+| Middle | Watcher2 | Hunter2 | Blind2 | Player2 |
+| Front | Watcher3 | Player3 | Blind3 | Hunter3 |
+
+A shown symbol uses alpha 1; a hidden one uses 0.1 (`:403-417`). All twelve `*V` flags start 0 in the
+scene. `revelImage` is the only writer of those flags (`:110-167`). Nothing in any scene or script calls
+`revelImage`; the only mention is a comment in `BackImage`. Blind cases are spelled `"Bind1"`,
+`"Bind2"`, and `"Bind3"`. `callImage` ends with the comment `//test if that is the correct answer` and
+does not test. There is no solved flag, door, item, or ending read. Spinning the stars in the current
+scene cannot reveal a symbol.
+
+**How to walk it in Play Mode, from this file, only if Q-06 keeps the scene.** Open `Amulet Scene` and
+enter Play Mode. Hover each star, left-click and right-click, and write down whether it turns and
+whether any symbol appears. Confirm `Combination.Start` does not throw.
+
+**Readers.** Nothing in `hub` or the other build scenes reads `BackImage` or `Combination`. The drawing
+puzzle's four door symbols are a separate leftover (T-212).
 
 ### First-pass dependency table
 
@@ -794,7 +932,7 @@ that door.
 | F08-04 | P2 | CODE | `GearRotation` still reads mouse buttons with `Input.GetMouseButtonUp` (3 hunt instances in `hub`). The `RotationBigGear` `Input.mousePosition` lines sit inside a comment block and do not run. Live watch gears read `UI.Select` and `UI.OtherSelect` | `GearRotation.cs:28, 34`; `RotationBigGear.cs:38, 50, 157-167` |
 | F08-05 | P2 | CODE | `HuntCheckSolved` makes 10 live scene-wide lookups by name or type, four of them for `"BeartrapPuzzle"`. Two more `Find` calls sit in comments | `HuntCheckSolved.cs:77-91, 104, 148, 244`; commented `:214, 248` |
 | F08-06 | P2 | CODE | `hub` has 128 `DrawPoint` objects. 16 are the live board: each has `PuzzleCntrl`, a trigger circle, and click handling. The other 112 are answer keys under off-screen `Answers`: no collider, `PuzzleCntrl` unassigned. Live points still log every `RedBookLine` overlap | GUID count 2026-12-23; `DrawPoint.cs:41-47`; `hub` `RedBook/Answers` anchored `x: 2587` |
-| F08-07 | P3 | CODE | Nine of the 39 scripts are unused or tutorial-only, and four `Turn` actions are near copies. T-208 confirmed `riddleOpener`, `mover`, and `PhotoPuzzle` are unattached. T-216 confirmed `Turn1GA`–`Turn4GA`, `UpdatePillarStage`, `SkullEnd`, and `pillarCntrl` each once in `hub` | BASELINE sections 7 and 8; GUID search 2026-12-23 |
+| F08-07 | P3 | CODE | Nine of the 39 scripts are unused or tutorial-only, and four `Turn` actions are near copies. T-218 GUID search: `riddleOpener`, `mover`, `PhotoPuzzle`, `photoTracker`, and `LockUnlock` are unattached; `FrontDoorPuzzle` and `EnterTheHouse` only in disabled `StartScene`; `BackImage` and `Combination` only in the amulet test scene. T-216 confirmed `Turn1GA`–`Turn4GA`, `UpdatePillarStage`, `SkullEnd`, and `pillarCntrl` each once in `hub` | BASELINE sections 7 and 8; GUID search 2026-12-23 |
 | F08-08 | P1 | CODE | `PuzzleOpenerGA.RecieveContainer` waits until `bRecieved` is true and never times out. `bRecieved` is never cleared. If the ID 1 container never answers, `E` on the coin table starts a coroutine that waits forever. A later press starts another. If a reply arrives with a null container, the next press skips the wait because `bRecieved` is already true and logs `"No container received."` again | `PuzzleOpenerGA.cs:32-56` |
 | F08-09 | P2 | CODE | Both live openers play hints with `TriggerMessage`, which ignores `playOnlyOnce`. The first hint is marked play-once in `hub` and can still replay after the counter advances, and the last hint is written to replay | `PuzzleOpenerGA.cs:66`; `PhotoPuzzleOpenerGA.cs:34`; `sendMessage.cs:46-52`; `hub` hint objects `playOnlyOnce: 1`. Same cause as F04-01 / T-112 |
 | F08-10 | P2 | CODE | `PhotoPuzzleOpenerGA` calls `containerItems.ContainsItem` and `RemoveItem` with no null check. `hub` currently assigns the journal, so this throws only if that field is cleared | `PhotoPuzzleOpenerGA.cs:26, 46-49`; `hub` `New Photo Frame` `containerItems` fileID `625909797` |
@@ -851,7 +989,7 @@ that door.
 | F08-61 | P2 | SUSPECT | Rotor `Left` / `Center` / `Right` Images start with sprite `{fileID: 0}` until `LockControl.Start`. The rotor object has no Graphic. Confirm in Play Mode that a click on a numeral turns that rotor | `hub` `1stRotor/Left` sprite `{fileID: 0}`, `m_RaycastTarget: 1`; `LockControl.cs:7, 44-48` |
 | F08-62 | P2 | CODE | `Door(HubToWestHall)` `GameActionTrigger` is auto and does not check the Player tag. Any entering collider opens `Lock` or, after a solve, starts the teleport | `GameActionTrigger.cs:22-28`; `hub` `Door(HubToWestHall)` `bAutoTrigger: 1` |
 | F08-63 | P3 | CODE | `Lock` Animator `KeepAnimatorControllerStateOnDisable` is 0, so hiding `Lock` returns it to `PadlockClosed`. After a solve the door no longer opens `Lock`. `Lock.controller` also has an unused transition with no condition and `HasExitTime` 0 | `hub` `Lock` Animator; `Lock.controller` |
-| F08-64 | P3 | CODE | `LockUnlock` has no scene attachment. Unused `LockTest.unity` holds a `Padlock` with empty fields. T-218 owns those leftovers | GUID search 2026-12-23; BASELINE section 7 |
+| F08-64 | P3 | CODE | `LockUnlock` has no scene attachment. Unused `LockTest.unity` holds a `Padlock` with empty fields and no `LockUnlock`. T-218 re-checked the GUID | GUID search 2026-12-23; BASELINE section 7 |
 | F08-65 | P0 | PLAY | `Pocketwatch Puzzle` is anchored bottom-left at (978.54, 540) under the `Clock` canvas, which is about 978 × 550 at 16:9, so the panel is centred on the top-right corner of the screen. Only an edge of the watch shows; the target numbers and most of the gears are off screen. Centring it in Play Mode brought all three numbers on screen | `hub` `Clock/Pocketwatch Puzzle` RectTransform; T-161 work log |
 | F08-66 | P1 | CODE | Stage candles toggle. `Candle Left` starts lit. Stage 1 turns Left off and lights Mid. Stage 2 turns Mid off and lights Right. Stage 3 turns Right off. After the solve all three statue candles are dark. Their Flame colliders are disabled, so the player cannot light them by hand | `UpdatePillarStage.cs:33-34, 42-43, 51`; `LightCandleGA.cs:18-47`; `hub` `Candle Left` `lightOn: 1`; `Candle Mid` / `Candle Right` `lightOn: 0`; Flame collider `m_Enabled: 0` |
 | F08-67 | P1 | CODE | `SkullRiddleCanvas` and `Riddle1`–`Riddle3` start inactive. Nothing activates them. The canvas Button only hides them. The three stage hints never appear | `hub` `SkullRiddleCanvas` `m_IsActive: 0`, scale 0; `Riddle1`–`Riddle3` `m_IsActive: 0`; Button `onClick` only `SetActive` false; GUID / code search 2026-12-23 |
@@ -877,7 +1015,21 @@ that door.
 | F08-87 | P2 | CODE | `GearRotation` builds `UniversalControls` and never reads it. Turns use `Input.GetMouseButtonUp`. `manager.Play("Gear Turn")` has no null check | `GearRotation.cs:11-20, 28-38` |
 | F08-88 | P2 | CODE | `hub` leaves `plyinv`, `NeedKeyMessage`, `enterTheHouse`, and `KeyPopUp` unassigned. `HunterTrapActive` is set true and then false in the same `Activate` call. `ST_Cntrl.huntTrap` is assigned and never read | `hub` `AnswerCheck` fields; `HuntCheckSolved.cs:157, 175`; `ST_Cntrl.cs:9` |
 | F08-89 | P3 | CODE | `Activate` logs `"False TimerCheck"` or `"True TimerCheck"` on every open | `HuntCheckSolved.cs:160-167` |
-| F08-90 | P3 | CODE | Disabled `StartScene` holds the tutorial branch: `isTutorial` 1, no timer fail, key popup or `EnterTheHouse.TryToEnter`. Inactive `BearTrap` still has `ActivateBeartrap`. Fate depends on Q-03. T-218 owns the unused tutorial scripts | `StartScene` `AnswerCheck` `isTutorial: 1`; `HuntCheckSolved.cs:116-126, 218-219`; `EditorBuildSettings` StartScene enabled 0 |
+| F08-90 | P3 | CODE | Disabled `StartScene` holds the tutorial branch: `isTutorial` 1, no timer fail, key popup or `EnterTheHouse.TryToEnter`. Inactive `BearTrap` still has `ActivateBeartrap`. Fate depends on Q-03. T-218 recorded the front-door wiring | `StartScene` `AnswerCheck` `isTutorial: 1`; `HuntCheckSolved.cs:116-126, 218-219`; `EditorBuildSettings` StartScene enabled 0 |
+| F08-91 | P3 | CODE | `riddleOpener`, `mover`, `PhotoPuzzle`, `photoTracker`, and `LockUnlock` have no attachment in any scene, prefab, or asset, and no other project script names those classes. T-306 deletes unused scripts after a fresh GUID check | GUID search 2026-12-23, 145 asset files; class-name search |
+| F08-92 | P3 | CODE | `mover` is an empty `MonoBehaviour`. The A* patrol body is entirely commented out | `mover.cs:7-104` |
+| F08-93 | P3 | CODE | Nothing calls `PhotoPuzzle.StartPhotoPuzzle`. If it ran, `Find("Photo Frame")` would miss inactive `hub` `Photo Frame` and throw. The loop `RemoveAt`s while the index advances, so it skips entries | `PhotoPuzzle.cs:31-45`; `hub` `Photo Frame` `m_IsActive: 0` |
+| F08-94 | P3 | CODE | `photoTracker` writes a journal line when every listed photo is active. An empty list would fire on the first frame. The live photo wall does not use it | `photoTracker.cs:16-34` |
+| F08-95 | P3 | CODE | `riddleOpener` shows `riddleCanv` and `riddle` on `E` within 0.45 and never hides them. `Listener` and `interactKey` are unused | `riddleOpener.cs:11-16, 29-41` |
+| F08-96 | P3 | CODE | `LockUnlock` toggles `isLocked` on `E` within 0.6 and writes `textBox` for 5 s. It never sets `haveKey` and never opens a door collider | `LockUnlock.cs:36-101` |
+| F08-97 | P3 | CODE | `FrontDoorPuzzle` is attached once on inactive `StartScene` `BearTrap`, component disabled, `Update` empty. Live open of `BeartrapPuzzle` is `EnterTheHouse`, not this script and not the inactive trap | `StartScene` `BearTrap` `m_IsActive: 0`; `FrontDoorPuzzle` `m_Enabled: 0`; `FrontDoorPuzzle.cs:10-13` |
+| F08-98 | P2 | CODE | `EnterTheHouse.TryToEnter` needs both a solved hunt and `Key (Tuitorial Room)`. Success fades and loads `Main_Menu_Alpha_(options)`, not `hub`. `GetlockSolved` latches. `manager` and `Listener` are unused. Fate depends on Q-03 | `EnterTheHouse.cs:65-97, 104-126`; `StartScene` `FrontDoor` `sceneName: Main_Menu_Alpha_(options)` |
+| F08-99 | P2 | CODE | First `StartScene` open of inactive `BeartrapPuzzle` would run `HuntCheckSolved.Awake`, which hides that canvas, same cause as F08-76. `AnswerButton` calls only `checkAnswer`. Tutorial `ExitPuzzle` skips `RestartingPuzzle`. `timercheck` 0 so the fail path never runs | `StartScene` `BeartrapPuzzle` `m_IsActive: 0`; `AnswerButton` `onClick` only `checkAnswer`; `HuntCheckSolved.cs:74-91, 116-126, 140-148, 218-226` |
+| F08-100 | P2 | CODE | Hunt solve without the key shows `Dark Key Sprite`. `GiveKey` on `DeadGuy` shows a different object, `Key Sprite`, and `AddItem`s the key on every `E`. The key asset `ItemName` is empty. Disabled `GiveKey` on `DeadGuy But black and white` has empty popups | `HuntCheckSolved.cs:118-121`; `GiveKey.cs:46-58`; `StartScene` `Dark Key Sprite` / `Key Sprite`; `Key (Tuitorial Room).asset` `ItemName` empty |
+| F08-101 | P2 | CODE | Amulet `revelImage` is never called, and every `*V` flag starts 0, so `callImage` always hides every symbol. There is no answer check, solved flag, or reader in a build scene. Fate depends on Q-06 | `Combination.cs:46-60, 101-108, 110-167`; `Amulet Scene` all `*V: 0`; GUID / code search 2026-12-23 |
+| F08-102 | P2 | SUSPECT | Amulet stars use `OnMouseOver` and `CircleCollider2D` on layer 5. `Main Camera` is perspective and has no `Physics2DRaycaster`. Confirm in Play Mode that a click turns a star, if Q-06 keeps the scene | `BackImage.cs:28-55`; `Amulet Scene` `Back` / `Middle` / `Front`; `Main Camera` components |
+| F08-103 | P3 | CODE | `revelImage` cases for the Blind symbols are spelled `"Bind1"`, `"Bind2"`, and `"Bind3"`. `callImage` ends with a comment to test the answer and does not test | `Combination.cs:107, 119, 135, 151` |
+| F08-104 | P3 | CODE | `EnterTheHouse.LoadYourAsyncScene` waits the current animator state's length immediately after `SetTrigger("fadeOut")`, with no extra frame for the trigger to take. `StartScene` is disabled, so a build never runs this | `EnterTheHouse.cs:111-116`; `EditorBuildSettings` StartScene enabled 0 |
 
 ## Tasks
 
@@ -1235,6 +1387,34 @@ that door.
   summarised, and T-306 / T-307 notes are updated. `Audit: DONE` is set only if T-211 to T-217 are also done.
 - **Verify:** GUID search of every listed script, recorded in the work log.
 - **Notes:** Needs T-208. Do not delete anything; deletion is T-306. Do not decide Q-03 or Q-06.
+  Done 2026-12-23 by grok-p5n2. Play Mode of the disabled tutorial and the amulet test scene is T-181
+  and T-182.
+
+### T-181 — Confirm the StartScene front door, key, and hunt tutorial in Play Mode
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F08-98, F08-99, F08-100, F08-104
+- **Problem:** The tutorial audit was done from scripts and `StartScene` YAML. First open, key grant,
+  solve, and the menu load still need a play session, and only if Q-03 keeps the scene.
+- **Files:** Read-only.
+- **Done when:** The work log records whether the first door open leaves `BeartrapPuzzle` up, whether
+  a solve without the key shows `Dark Key Sprite`, whether `DeadGuy` grants the key, and whether a
+  solved door with the key fades to the main menu. If Q-03 cuts the scene, close this with that note.
+- **Verify:** Open `StartScene` in the editor and enter Play Mode. Press `E` at `FrontDoor`. If the
+  panel is closed, open it again. Solve with no key. Take the key from `DeadGuy`. Solve or re-enter
+  and watch the fade.
+- **Notes:** Read-only. Do not decide Q-03. Do not enable `StartScene` in the build. T-180 still owns
+  the `hub` hunt Play Mode check.
+
+### T-182 — Confirm the amulet stars and symbols in Play Mode
+- **Priority:** P2 · **Phase:** 1 · **Findings:** F08-101, F08-102
+- **Problem:** The amulet audit was done from scripts and the test-scene YAML. Star clicks and symbol
+  visibility still need a play session, and only if Q-06 keeps the puzzle.
+- **Files:** Read-only.
+- **Done when:** The work log records whether left and right click turn each star, and whether any
+  symbol appears. If Q-06 cuts the puzzle, close this with that note.
+- **Verify:** Open `Test Scenes/Amulet/Amulet Scene.unity` and enter Play Mode. Hover `Back`,
+  `Middle`, and `Front`. Left-click and right-click each. Write down turns and whether a symbol
+  becomes fully visible.
+- **Notes:** Read-only. Do not decide Q-06. Nothing in `hub` uses this puzzle.
 
 ### T-176 — Keep the hunt panel open on the first trap
 - **Priority:** P0 · **Phase:** 1 · **Findings:** F08-76, F08-86
@@ -1508,3 +1688,25 @@ that door.
   freeze movement), T-179 (timeout clears traps), T-180 (Play Mode confirmation). T-152 still owns exit
   music. T-141 still owns Dining and the player check. T-218 still owns unused tutorial scripts. Q-03
   still decides `StartScene`.
+
+### 2026-12-23 18:25 · T-218 · grok-p5n2 · DONE
+- **Changed:** F08 now records the five unattached puzzle leftovers, the disabled `StartScene` front
+  door and hunt tutorial, and the amulet test-scene stars. New findings F08-91 to F08-104. F08-07,
+  F08-64, and F08-90 were re-checked. F08 `Audit: DONE`. Nothing under `3OclockHorror/` was edited.
+  Q-03 and Q-06 were not decided.
+- **Files:** `docs/plan/features/F08-puzzles.md`, `docs/plan/features/F00-project-wide.md`,
+  `docs/plan/BOARD.md`
+- **Verified:** Read `riddleOpener.cs`, `mover.cs`, `PhotoPuzzle.cs`, `photoTracker.cs`,
+  `LockUnlock.cs`, `FrontDoorPuzzle.cs`, `EnterTheHouse.cs`, `BackImage.cs`, and `Combination.cs`
+  from top to bottom. Also read `PuzzleOpenerScript.cs`, `HuntCheckSolved.cs`, `ActivateBeartrap.cs`,
+  `GiveKey.cs`, and `ImagePopUp.cs` where the tutorial path uses them. GUID search of the nine T-218
+  scripts across 145 `.unity` / `.prefab` / `.asset` / `.controller` / `.anim` / `.playable` files,
+  then a class-name search. Read `StartScene` YAML for `FrontDoor`, `BearTrap`, `BeartrapPuzzle`,
+  `AnswerCheck`, `AnswerButton`, `ExitButton`, `Need Key Message`, `Key Hint 2`, `Dark Key Sprite`,
+  `DeadGuy`, and `Fade`. Read `Amulet Scene` YAML for `Back`, `Middle`, `Front`,
+  `Combination Holder`, and `Main Camera`. Read `EditorBuildSettings` and
+  `Key (Tuitorial Room).asset`. Unity CLI is not installed. **Not verified:** Play Mode of
+  `StartScene` or the amulet scene. Those steps are T-181 and T-182.
+- **Follow-ups:** T-181 (StartScene Play Mode, only if Q-03 keeps the scene), T-182 (amulet Play Mode,
+  only if Q-06 keeps the puzzle). T-306 still deletes unused scripts after a fresh GUID check.
+  T-307 still waits on Q-03 and Q-06.

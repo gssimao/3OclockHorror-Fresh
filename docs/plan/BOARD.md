@@ -53,7 +53,7 @@ README section 6.
 | F05 | Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | DONE | T-205 |
 | F06 | The Watcher | [F06](features/F06-watcher.md) | DONE | T-206 |
 | F07 | The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | DONE | T-207 |
-| F08 | Puzzles | [F08](features/F08-puzzles.md) | PARTIAL | T-208 |
+| F08 | Puzzles | [F08](features/F08-puzzles.md) | DONE | T-208 |
 | F09 | Scene flow, pause menu, game over, endings | [F09](features/F09-scene-flow-endings.md) | DONE | T-209 |
 | F10 | Audio | [F10](features/F10-audio.md) | DONE | T-210 |
 | F11 | UI and UX | [F11](features/F11-ui-ux.md) | NOT STARTED | T-401 |
@@ -153,6 +153,8 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-178 | Stop hunt rerolls while the panel is open and freeze movement | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-78, F08-79, F08-83. Confirm F08-84 in T-180 before changing gear input |
 | T-179 | Make a hunt timeout clear the live traps | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-80. Do not change the basement teleport or the 3 s jumpscare |
 | T-180 | Confirm the scavenger hunt in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-76, F08-77, F08-78, F08-79, F08-80, F08-81, F08-84. Read-only; steps in F08 |
+| T-181 | Confirm the StartScene front door, key, and hunt tutorial in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-98, F08-99, F08-100, F08-104. Read-only. Only if Q-03 keeps `StartScene` |
+| T-182 | Confirm the amulet stars and symbols in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-101, F08-102. Read-only. Only if Q-06 keeps the puzzle |
 
 ## Phase 2 — Feature audits
 
@@ -167,7 +169,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-205 | Audit F05 Clock, sanity, status effects | [F05](features/F05-clock-sanity-effects.md) | P1 | DONE | grok-a74f | 2026-12-23 05:25 | Play Mode steps for F05-22 and F05-23 are under T-135 |
 | T-206 | Audit F06 The Watcher | [F06](features/F06-watcher.md) | P1 | DONE | grok-e4c2 | 2026-12-23 06:26 | Play Mode steps for F06-11 and F06-12 are under T-137 |
 | T-207 | Audit F07 The Blind Creep and traps | [F07](features/F07-blind-creep-traps.md) | P1 | DONE | grok-b8d3 | 2026-12-23 07:22 | Play Mode steps for F07-11 are under T-140 and T-143 |
-| T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | DONE | grok-c584 | 2026-12-23 08:22 | Openers and dependency table done. Per-puzzle audits are T-211 to T-218. F08 stays PARTIAL |
+| T-208 | Audit F08 Puzzles | [F08](features/F08-puzzles.md) | P1 | DONE | grok-c584 | 2026-12-23 08:22 | Openers and dependency table done. Per-puzzle audits T-211 to T-218 are DONE. F08 Audit DONE |
 | T-209 | Audit F09 Scene flow and endings | [F09](features/F09-scene-flow-endings.md) | P1 | DONE | grok-f9a2 | 2026-12-23 09:23 | Play Mode steps for F09-16 are under T-149 |
 | T-210 | Audit F10 Audio | [F10](features/F10-audio.md) | P1 | DONE | grok-d4k7 | 2026-12-23 10:24 | Play Mode steps for F10-14, F10-15, F10-16, F10-18 are under T-154 |
 | T-211 | Audit the coin table | [F08](features/F08-puzzles.md) | P1 | DONE | grok-e3c7 | 2026-12-23 11:22 | Play Mode steps for F08-15, F08-21, and F08-24 are under T-156 |
@@ -177,7 +179,7 @@ Audits read code and write documentation. They do not edit project files, so any
 | T-215 | Audit the photo wall | [F08](features/F08-puzzles.md) | P1 | DONE | grok-w3k8 | 2026-12-23 14:24 | Play Mode steps for F08-12, F08-44, F08-45, F08-47, and F08-52 are under T-166 |
 | T-216 | Audit the skull statues | [F08](features/F08-puzzles.md) | P1 | DONE | grok-h4t9 | 2026-12-23 16:25 | Play Mode steps for F08-66, F08-67, F08-71, and F08-73 are under T-175 |
 | T-217 | Audit the scavenger-hunt gear puzzle | [F08](features/F08-puzzles.md) | P1 | DONE | grok-q2m8 | 2026-12-23 17:21 | Play Mode steps for F08-76, F08-77, F08-78, F08-79, F08-80, F08-81, and F08-84 are under T-180 |
-| T-218 | Audit unused, tutorial, and amulet puzzle scripts | [F08](features/F08-puzzles.md) | P2 | IN PROGRESS | grok-p5n2 | 2026-12-23 18:23 | Needs T-208. Do not delete; Q-03 and Q-06 |
+| T-218 | Audit unused, tutorial, and amulet puzzle scripts | [F08](features/F08-puzzles.md) | P2 | DONE | grok-p5n2 | 2026-12-23 18:25 | Play Mode steps for F08-98 to F08-102 are under T-181 and T-182. Q-03 and Q-06 still open |
 
 ## Phase 3 — Efficiency and structure
 
@@ -190,11 +192,11 @@ Do not start these until the feature they touch has `Audit: DONE` and its phase 
 | T-303 | Remove per-frame waste in the most common components | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | After T-301 |
 | T-304 | Replace object lookups by name and type | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Needs T-302 |
 | T-305 | Logging cleanup | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |
-| T-306 | Delete scripts that nothing uses (33 candidates) | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Re-check each by GUID on the day |
-| T-307 | Remove or archive scenes that are not in the build | [F00](features/F00-project-wide.md) | P3 | BLOCKED | — | — | Needs Q-03 and Q-06 |
+| T-306 | Delete scripts that nothing uses (33 candidates) | [F00](features/F00-project-wide.md) | P2 | OPEN | — | — | Re-check each by GUID on the day. T-218: F08 leftovers still unattached; tutorial and amulet wait for Q-03 and Q-06 |
+| T-307 | Remove or archive scenes that are not in the build | [F00](features/F00-project-wide.md) | P3 | BLOCKED | — | — | Needs Q-03 and Q-06. T-218 recorded StartScene and Amulet Scene wiring |
 | T-308 | Retire the inventory system that is not kept | [F03](features/F03-inventory-containers-crafting.md) | P1 | BLOCKED | — | — | Needs T-101 and Q-02. T-203 recommends retiring Inv2 |
 | T-309 | Keep runtime state out of `Item` assets | [F03](features/F03-inventory-containers-crafting.md) | P2 | OPEN | — | — | |
-| T-310 | Merge near-duplicate scripts | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | After F08 audits T-211 to T-218 |
+| T-310 | Merge near-duplicate scripts | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | F08 Audit DONE. Still wait until F08 phase 1 tasks are closed |
 | T-311 | Project layout and naming | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | Last in phase 3; run alone |
 | T-312 | Package audit | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |
 | T-313 | Asset import audit (audio is 130.8 MB) | [F00](features/F00-project-wide.md) | P3 | OPEN | — | — | |

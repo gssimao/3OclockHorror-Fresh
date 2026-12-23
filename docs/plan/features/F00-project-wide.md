@@ -91,13 +91,17 @@ folder layout, and cleanup work that spans several features. Numbers come from [
 - **Files:** The candidates in BASELINE section 7, groups A to C (33 scripts), with their `.meta` files. Group D waits for Q-03. `BackImage` and `Combination` wait for Q-06.
 - **Done when:** Each deleted script was re-checked by GUID and by class name on the day it was deleted, the project compiles, and the log lists every file removed.
 - **Verify:** Compile check; open every build scene and confirm no "missing script" components.
-- **Notes:** README section 5 rule 3. Delete in small groups so a mistake is easy to revert.
+- **Notes:** README section 5 rule 3. Delete in small groups so a mistake is easy to revert. T-218
+  re-checked the F08 subset on 2026-12-23: `riddleOpener`, `mover`, `PhotoPuzzle`, `photoTracker`,
+  and `LockUnlock` still have no attachment; `FrontDoorPuzzle` and `EnterTheHouse` only in disabled
+  `StartScene`; `BackImage` and `Combination` only in the amulet test scene. Repeat the GUID check
+  on the day of deletion. Do not delete group D or the amulet scripts until Q-03 and Q-06.
 
 ### T-307 — Remove or archive scenes that are not in the build
 - **Priority:** P3 · **Phase:** 3 · **Findings:** F00-04
 - **Files:** `Alpha Test/scenes/Test Scenes/**`.
 - **Done when:** The owner has said which test scenes to keep (some may be useful puzzle test beds); the rest are deleted with their `.meta` files.
-- **Notes:** `BLOCKED` until the owner answers Q-03 and Q-06, since `StartScene` and the Amulet scene are part of those questions.
+- **Notes:** `BLOCKED` until the owner answers Q-03 and Q-06, since `StartScene` and the Amulet scene are part of those questions. T-218 recorded `StartScene` front-door wiring and `Amulet Scene` star wiring. Keep or cut those scenes with the owner answers; do not treat the YAML notes as a decision.
 
 ### T-310 — Merge near-duplicate scripts
 - **Priority:** P3 · **Phase:** 3 · **Findings:** F00-07
