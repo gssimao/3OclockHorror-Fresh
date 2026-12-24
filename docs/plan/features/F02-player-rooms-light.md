@@ -273,3 +273,26 @@ unassigned.
   door, a container, and a note using `E`. Hold `Q` until the light reaches its minimum and confirm
   it stops at the small size. Confirm `Q` does not open doors or notes.
 - **Follow-ups:** none. T-401 still owns what the light mechanic should cost and give the player.
+
+### 2026-12-23 22:31 · T-120 · grok-a4n8 · DONE
+- **Changed:** `PlayerMovement.changeRoom` now writes `playerFloor` from the destination room's `floorNum`
+  (`0` → `Basement`, `1` → `FirstFloor`, `2` → `SecondFloor`, `3` → `ThirdFloor`). A null room leaves
+  `playerFloor` unchanged. `roomCntrl` and `DoorTeleport` call `changeRoom` when they enter a room, so stairs,
+  ladders, basement doors, and `DoorTeleport` keep floor audio and the Blind Creep room grid on the floor the
+  player actually entered. Track choice in `FloorAudioController` is unchanged. `FloorChanger` and the disabled
+  `PlaceLadder` already wrote `playerFloor` and were left alone.
+- **Files:** `3OclockHorror/Assets/Alpha Test/Scripts/PlayerMovement.cs`,
+  `3OclockHorror/Assets/Alpha Test/Scripts/Game Managers/roomCntrl.cs`,
+  `3OclockHorror/Assets/Alpha Test/Scripts/Action Scripts/Door Teleport/DoorTeleport.cs`,
+  `docs/plan/features/F02-player-rooms-light.md`, `docs/plan/BOARD.md`
+- **Verified:** `unity recompile` exit 0 with no compiler errors. Play Mode on the already-open `hub` (scene was
+  dirty before this task; it was not saved). Start: `F1HubRoom`, `playerFloor` `FirstFloor`,
+  `FloorAudioController.floor` 1, `Drone` and `Game ST` playing. Moved the player onto `Stairs`: arrived in
+  `F2HubRoom` (`floorNum` 2), `playerFloor` `SecondFloor`, `FloorAudioController.floor` 2, `2nd Floor ST`
+  playing, first-floor tracks stopped. Moved onto `StairsLeft`: arrived in `F1HubRoom`, `playerFloor`
+  `FirstFloor`, `FloorAudioController.floor` 1, `Drone` and `Game ST` playing again. Console had only the known
+  Astar `Insecure connection not allowed` error. The player was placed on the stair triggers with `script eval`;
+  walking was not used. **Not verified:** a live `DoorTeleport` (LadderToF3 / basement Door). Those now call the
+  same `changeRoom` path.
+- **Follow-ups:** T-121 still edits `PlayerMovement.cs`. Blind Creep hit still forces `playerFloor` to
+  `FirstFloor` in `NPC.cs` after `changeRoom`.

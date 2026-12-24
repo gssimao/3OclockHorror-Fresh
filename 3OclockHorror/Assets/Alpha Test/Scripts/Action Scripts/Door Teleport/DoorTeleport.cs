@@ -51,7 +51,7 @@ public class DoorTeleport : GameActions
     {
         //LeanTween.value(BlackBackground.gameObject, 0, 1, transitionTime).;
         if (RoomNum != null)
-            playerObject.GetComponent<PlayerMovement>().myRoom = RoomNum;
+            playerObject.GetComponent<PlayerMovement>().changeRoom(RoomNum);
         LeanTween.value(BlackBackground.gameObject, 0, 1, transitionTime).setEaseInBack().setOnUpdate((float val) =>
         {
             Color newColor = BlackBackground.color;

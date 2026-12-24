@@ -186,6 +186,29 @@ public class PlayerMovement : MonoBehaviour
     public void changeRoom(room room)
     {
         myRoom = room;
+        ApplyFloorFromRoom(room);
+    }
+
+    void ApplyFloorFromRoom(room room)
+    {
+        if (room == null)
+            return;
+
+        switch (room.floorNum)
+        {
+            case 0:
+                playerFloor = "Basement";
+                break;
+            case 1:
+                playerFloor = "FirstFloor";
+                break;
+            case 2:
+                playerFloor = "SecondFloor";
+                break;
+            case 3:
+                playerFloor = "ThirdFloor";
+                break;
+        }
     }
     public void resetState()
     {

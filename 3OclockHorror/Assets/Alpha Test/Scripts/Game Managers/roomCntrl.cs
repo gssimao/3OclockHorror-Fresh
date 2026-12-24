@@ -185,7 +185,7 @@ public class roomCntrl : MonoBehaviour
     IEnumerator ChangeRoom(GameObject playerObject, GameObject entranceP, room RoomNum)
     {
         //LeanTween.value(BlackBackground.gameObject, 0, 1, transitionTime).;
-        playerObject.GetComponent<PlayerMovement>().myRoom = RoomNum;
+        playerObject.GetComponent<PlayerMovement>().changeRoom(RoomNum);
         LeanTween.value(BlackBackground.gameObject, 0, 1, transitionTime).setEaseInBack().setOnUpdate((float val) =>
         {
             Color newColor = BlackBackground.color;
