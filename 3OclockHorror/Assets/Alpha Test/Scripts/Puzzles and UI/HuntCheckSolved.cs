@@ -77,18 +77,22 @@ public class HuntCheckSolved : MonoBehaviour
         timerObject = GameObject.Find("Timer");
         ExitButton = GameObject.Find("ExitButton");
         manager = FindObjectOfType<AudioManager>();
-        if (GameObject.Find("Jumpscare") != null)
-        {
+        // Jumpscare starts inactive, so Find misses it. Keep the Inspector reference when it is set.
+        if (JumpscareCanvas == null)
             JumpscareCanvas = GameObject.Find("Jumpscare");
+        if (JumpscareCanvas != null)
+        {
             JumpscareCanvas.SetActive(false);
-            ExitButton.SetActive(false);
+            if (ExitButton != null)
+                ExitButton.SetActive(false);
         }
-        else
+        else if (ExitButton != null)
         {
             ExitButton.SetActive(true);
         }
         GameObject.Find("SolvedText").SetActive(false);
-        GameObject.Find("BeartrapPuzzle").SetActive(false);
+        // Do not hide BeartrapPuzzle here. This Awake runs the first time that canvas is opened,
+        // and hiding it would close the panel the trap just opened.
 
     }
 

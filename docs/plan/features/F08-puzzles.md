@@ -1710,3 +1710,16 @@ that door.
 - **Follow-ups:** T-181 (StartScene Play Mode, only if Q-03 keeps the scene), T-182 (amulet Play Mode,
   only if Q-06 keeps the puzzle). T-306 still deletes unused scripts after a fresh GUID check.
   T-307 still waits on Q-03 and Q-06.
+
+### 2026-12-23 22:26 · T-176 · opus-r7m2 · DONE
+- **Changed:** The first beartrap now leaves `BeartrapPuzzle` open. `Awake` no longer hides the canvas it sits on.
+  `Jumpscare` is taken from the Inspector reference, because `Find` misses it while it is inactive. The 15-second
+  timer and the fail teleport are unchanged.
+- **Files:** `3OclockHorror/Assets/Alpha Test/Scripts/Puzzles and UI/HuntCheckSolved.cs`,
+  `docs/plan/features/F08-puzzles.md`, `docs/plan/BOARD.md`
+- **Verified:** Before the change, Play Mode confirmed F08-76: clock 1680, first trap left the panel closed, a second
+  trap opened it. After the change, compiles. First trap left the panel open with the timer counting (screenshot).
+  `ExitPuzzle` closed it. A later trap opened it again. Shortening the remaining timer showed `Jumpscare` and
+  moved the player to the basement point. No exceptions in the new log lines.
+- **Not verified:** Traps were opened by calling `Activate`, not by walking onto them. The second trap was turned
+  back on by hand because exit deactivates every trap. Music was not checked by ear. `StartScene` was not played.
