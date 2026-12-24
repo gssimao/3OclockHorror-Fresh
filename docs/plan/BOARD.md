@@ -92,7 +92,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-116 | Report running out of time on the game-over screen | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | Time-out deaths say "You went insane." Shares files with T-104 and T-105 |
 | T-117 | Make the pause menu freeze the run | [F01](features/F01-input-interaction.md) | P2 | OPEN | — | — | Nested with note `timeScale`; see F01 T-117 |
 | T-119 | Make `DoorTeleport` unlock and enter the ending room | [F02](features/F02-player-rooms-light.md) | P0 | VERIFY | grok-a4n8 | 2026-12-23 08:50 | Compiles. Play Mode: Fixed_Ladder on LadderToF3, Crucifix on basement Door; myRoom EndingRoom. Steps in F02 work log |
-| T-120 | Keep `playerFloor` in step with the room the player entered | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-14. Not with T-119 (`DoorTeleport.cs`) |
+| T-120 | Keep `playerFloor` in step with the room the player entered | [F02](features/F02-player-rooms-light.md) | P1 | IN PROGRESS | grok-a4n8 | 2026-12-23 22:28 | F02-14. Not with T-119 (`DoorTeleport.cs`) |
 | T-121 | Play footsteps while walking | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-13. Journal stays active |
 | T-122 | Point candle checks at the candles that actually light | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-17. T-111 must switch WatcherAI after this |
 | T-123 | Door triggers ignore non-players and survive a second body in the doorway | [F02](features/F02-player-rooms-light.md) | P1 | OPEN | — | — | F02-02, F02-18. Confirm in Play Mode first |
