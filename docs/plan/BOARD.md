@@ -33,7 +33,7 @@ Scene files cannot be merged by hand. Take the lock before editing a scene, rele
 | `Ending.unity` | — | — | — |
 | `StartScene.unity` | — | — | — |
 | Prefabs and ScriptableObject assets | — | — | — |
-| Unity editor (Play Mode, or a scene open in the editor) | grok-k7p2 | T-115 | 2026-12-23 22:27 |
+| Unity editor (Play Mode, or a scene open in the editor) | — | — | — |
 
 The prefabs row is one lock for any edit to a `.prefab` or `.asset` file. Name the files in the `Task` column.
 
@@ -88,7 +88,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-112 | Make message triggering consistent | [F04](features/F04-messages-narrative.md) | P2 | OPEN | — | — | Worth doing early: simplifies T-104. T-204: T-104 already guards the sanity callers; `TriggerMessage` still ignores play-once |
 | T-113 | Stop recipes with no result from destroying items | [F03](features/F03-inventory-containers-crafting.md) | P0 | VERIFY | grok-a4n8 | 2026-12-22 18:22 | Compiles. Play Mode: coins survive Mend; crucifix and ladder still craft. Steps in F03 work log |
 | T-114 | Craft only on the workbench that is open | [F03](features/F03-inventory-containers-crafting.md) | P1 | VERIFY | grok-a4n8 | 2026-12-23 11:17 | Compiles. Play Mode: Mend on one bench no longer crafts the other. Walk/click steps in F03 work log |
-| T-115 | Stop WatchCtrl granting gears to the empty slot inventory | [F03](features/F03-inventory-containers-crafting.md) | P1 | IN PROGRESS | grok-k7p2 | 2026-12-23 22:22 | T-213: live watch uses scene gears, not Gear 1–3. Prefer dropping the grant. Open path is T-160. Midnight window is already T-105 |
+| T-115 | Stop WatchCtrl granting gears to the empty slot inventory | [F03](features/F03-inventory-containers-crafting.md) | P1 | VERIFY | grok-k7p2 | 2026-12-23 22:28 | Compiles. Grant dropped. Play Mode: Clock 1680 hid HUD, showed Clock Puzzle, journal stayed empty, no exception. Steps in F03 work log |
 | T-116 | Report running out of time on the game-over screen | [F05](features/F05-clock-sanity-effects.md) | P2 | OPEN | — | — | Time-out deaths say "You went insane." Shares files with T-104 and T-105 |
 | T-117 | Make the pause menu freeze the run | [F01](features/F01-input-interaction.md) | P2 | OPEN | — | — | Nested with note `timeScale`; see F01 T-117 |
 | T-119 | Make `DoorTeleport` unlock and enter the ending room | [F02](features/F02-player-rooms-light.md) | P0 | VERIFY | grok-a4n8 | 2026-12-23 08:50 | Compiles. Play Mode: Fixed_Ladder on LadderToF3, Crucifix on basement Door; myRoom EndingRoom. Steps in F02 work log |

@@ -38,22 +38,6 @@ public class WatchCtrl : MonoBehaviour
             this.transform.GetChild(0).gameObject.SetActive(false);
             disabled = true;
             SetClockPuzzleButtonVisible(true);
-            int c = inv.Count();
-            Debug.Log("c = " + c);
-            if (c < 3)
-            {
-                inv.AddItem(Gear1);
-                inv.AddItem(Gear2);
-                inv.AddItem(Gear3);
-                Debug.Log("Items added to player");
-            }
-            else
-            {
-                workbench.AddStartingItem(Gear1);
-                workbench.AddStartingItem(Gear2);
-                workbench.AddStartingItem(Gear3);
-                Debug.Log("Items added to workbench");
-            }
         }
         if (Clock.Clock > 1680 && pwcheck.solved == true)
         {
