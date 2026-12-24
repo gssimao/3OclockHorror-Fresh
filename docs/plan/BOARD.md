@@ -148,7 +148,7 @@ When an audit task is finished, change `Audit` here and at the top of the featur
 | T-173 | Show the skull riddle for the current stage | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-67. Owner may leave the riddles hidden |
 | T-174 | Put the Library journal line on its own row | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-68, F08-69. T-112 still owns `TriggerMessage` |
 | T-175 | Confirm the skull statues in Play Mode | [F08](features/F08-puzzles.md) | P2 | OPEN | — | — | F08-66, F08-67, F08-71, F08-73. Read-only; steps in F08 |
-| T-176 | Keep the hunt panel open on the first trap | [F08](features/F08-puzzles.md) | P0 | OPEN | — | — | F08-76, F08-86. Confirm F08-76 in T-180 first if Play Mode is available |
+| T-176 | Keep the hunt panel open on the first trap | [F08](features/F08-puzzles.md) | P0 | IN PROGRESS | opus-r7m2 | 2026-12-23 22:24 | F08-76, F08-86. Confirm F08-76 in T-180 first if Play Mode is available |
 | T-177 | Keep the hunt solved after the answer button | [F08](features/F08-puzzles.md) | P0 | OPEN | — | — | F08-77, F08-81, F08-82. `hub.unity` lock if `AnswerButton` wiring changes |
 | T-178 | Stop hunt rerolls while the panel is open and freeze movement | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-78, F08-79, F08-83. Confirm F08-84 in T-180 before changing gear input |
 | T-179 | Make a hunt timeout clear the live traps | [F08](features/F08-puzzles.md) | P1 | OPEN | — | — | F08-80. Do not change the basement teleport or the 3 s jumpscare |
